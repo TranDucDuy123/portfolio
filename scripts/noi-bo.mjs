@@ -5,6 +5,7 @@
 //
 // Đọc  noi-bo-src/<ten>/khung.html, app.js           (giao diện + script, được commit)
 //      noi-bo-src/<ten>/noi-dung/*                    (nội dung thật, KHÔNG commit)
+//      (trang khác dạng lịch: noi-dung/goi.mjs trả về { goi, kiemTra, taiKhoanMau }, dùng thay lich.mjs + sổ tay)
 //      noi-bo-src/<ten>/tai-khoan.json                (tài khoản + mật khẩu, KHÔNG commit)
 // Ghi  public/noi-bo/<ten>.html                       (chỉ chứa bản mã hóa, an toàn để public)
 //
@@ -69,8 +70,14 @@ async function khoaTuMatKhau(matKhau, muoi) {
 }
 
 async function main() {
+  // Trang có goi.mjs tự khai báo nội dung từng gói; trang lịch cũ thì không có file này
+  const fileGoi = resolve(thuMucND, "goi.mjs");
+  const rieng = existsSync(fileGoi)
+    ? await (await import(pathToFileURL(fileGoi).href + `?t=${Date.now()}`)).default()
+    : null;
+
   if (!existsSync(fileTK)) {
-    const mau = [
+    const mau = rieng?.taiKhoanMau || [
       { user: "duy", ten: "Duy · Duy Web", vai: "quan-tri", mat_khau: "" },
       { user: "chihuong", ten: "Chị Hương", vai: "chu-tiem", mat_khau: "" },
       { user: "nhanvien1", ten: "Nhân viên 1", vai: "nhan-vien", mat_khau: "", het_han: "" },
@@ -92,14 +99,21 @@ async function main() {
   if (moi.length) await writeFile(fileTK, JSON.stringify(taiKhoan, null, 2) + "\n");
 
   // Nội dung
-  const lich = (await import(pathToFileURL(resolve(thuMucND, "lich.mjs")).href + `?t=${Date.now()}`)).default;
-  const soTay = await readFile(resolve(thuMucND, "so-tay.html"), "utf8");
-  const soTayChu = await readFile(resolve(thuMucND, "so-tay-chu.html"), "utf8");
   const banDung = new Date().toISOString();
+  let noiDung, kiemTra;
+  if (rieng) {
+    ({ goi: noiDung, kiemTra } = rieng);
+    if (!kiemTra?.length) throw new Error("goi.mjs cần trả về kiemTra (các chuỗi không được lọt ra file public)");
+  } else {
+    const lich = (await import(pathToFileURL(resolve(thuMucND, "lich.mjs")).href + `?t=${Date.now()}`)).default;
+    const soTay = await readFile(resolve(thuMucND, "so-tay.html"), "utf8");
+    const soTayChu = await readFile(resolve(thuMucND, "so-tay-chu.html"), "utf8");
+    noiDung = { nv: { lich, soTay }, chu: { soTayChu, viecChuChot: lich.viecChuChot || [] } };
+    kiemTra = ["Buổi quay gom", "chị Hương", soTay.slice(200, 260)];
+  }
 
   const goi = {
-    nv: { lich, soTay },
-    chu: { soTayChu, viecChuChot: lich.viecChuChot || [] },
+    ...noiDung,
     qt: {
       taiKhoan: taiKhoan.map(({ user, ten, vai, het_han }) => ({ user, ten, vai, het_han: het_han || "" })),
     },
@@ -139,13 +153,13 @@ async function main() {
     .replace("/*__APP__*/", () => app.replace(/<\/script/gi, "<\\/script"));
   if (html.includes("__KHO__") || html.includes("__APP__")) throw new Error("khung.html thiếu chỗ chèn /*__KHO__*/ hoặc /*__APP__*/");
 
-  await mkdir(dirname(ra), { recursive: true });
-  await writeFile(ra, html);
-
-  // Kiểm tra: không có chữ thường của nội dung lọt ra file public
-  for (const mau of [...taiKhoan.map((t) => t.mat_khau), "Buổi quay gom", "chị Hương", soTay.slice(200, 260)]) {
+  // Kiểm tra trước khi ghi: không có chữ thường của nội dung lọt ra file public
+  for (const mau of [...taiKhoan.map((t) => t.mat_khau), ...kiemTra]) {
     if (mau && html.includes(mau)) throw new Error("CẢNH BÁO: file public chứa chữ thường của nội dung/mật khẩu — dừng lại.");
   }
+
+  await mkdir(dirname(ra), { recursive: true });
+  await writeFile(ra, html);
 
   console.log(`✓ ${ra}  (${(html.length / 1024).toFixed(0)} KB, ${taiKhoan.length} tài khoản, bản ${banDung})`);
   if (moi.length) {
