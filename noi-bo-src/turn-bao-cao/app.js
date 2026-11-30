@@ -113,11 +113,11 @@
     const diem = (g, c, n, v) => v == null ? "" : `<button type="button" style="left:${x(v)}%" data-tip="${esc(g.ten + " · " + n + ": " + gon(v))}" aria-label="${esc(g.ten + ", " + n + ": " + gon(v))}"><i class="mk ${c}"></i></button>`;
     $("#view").innerHTML = `
       <section><h1>Tình hình turn tại Việt Nam</h1>
-        <p>Cập nhật ${esc(R.ngay)}. Bảng giá mới là đề xuất, chưa đưa lên Sapo. Tiến độ và nhận xét là của ngày này, không tự cập nhật theo web.</p></section>
+        <p>Cập nhật ${esc(R.ngay)}. Giá bán đã thống nhất cách tính nhưng chưa đưa lên Sapo. Tiến độ và nhận xét là của ngày này, không tự cập nhật theo web.</p></section>
       <div class="kpis">
         <div class="kpi"><b>${t.tong}</b><span>sản phẩm</span><small>${t.hien} đang hiện trên web lúc lập bảng giá</small></div>
-        <div class="kpi"><b>${t.deXuat}</b><span>có giá đề xuất mới</span><small>${t.xacNhan} sản phẩm cần xác nhận trong toàn bảng</small></div>
-        <div class="kpi"><b>${t.coNhap}</b><span>có giá nhập</span><small>${t.dxThieuNhap} giá đề xuất còn thiếu giá nhập</small></div>
+        <div class="kpi"><b>${t.coGia}</b><span>có giá thống nhất</span><small>${t.deXuat} giá đề xuất, ${t.quyDoi} quy đổi từ web Mỹ, ${t.giuTurn} giữ giá TURN</small></div>
+        <div class="kpi"><b>${t.coNhap}</b><span>có giá nhập</span><small>${t.thieuNhap} sản phẩm có giá bán nhưng thiếu giá nhập</small></div>
         <div class="kpi"><b>${lan(t.lanTurn).replace(" lần", "x")}</b><span>giá TURN so với giá nhập</span><small>Mức giữa của các mẫu có đủ hai giá</small></div>
       </div>
       <div class="cols">
@@ -125,7 +125,7 @@
         <section><h2>Tiến độ ra mắt</h2><div class="list">${R.tienDo.map((c) => `<div class="item"><div class="top"><h3>${esc(c.ten)}</h3>${the(c.tt, TT[c.tt])}</div><p>${esc(c.ct)}</p></div>`).join("")}</div></section>
       </div>
       <section><h2>Giá áp dụng của turn so với thị trường</h2>
-        <p class="muted small">So với giá TURN đã đặt (${t.soVoiTurn} sản phẩm so được): ${t.tang} tăng, ${t.giam} giảm trên 10k, ${t.giamNhe} giảm nhẹ tối đa 10k${t.bang ? `, ${t.bang} không đổi` : ""}. Giá áp dụng là giá Duy chốt; nếu chưa chốt thì lấy giá đề xuất.</p>
+        <p class="muted small">So với giá TURN đã đặt (${t.soVoiTurn} sản phẩm so được): ${t.tang} tăng, ${t.giam} giảm trên 10k, ${t.giamNhe} giảm nhẹ tối đa 10k${t.bang ? `, ${t.bang} không đổi` : ""}. Sản phẩm đã so sánh dùng giá đề xuất; chưa so sánh thì quy đổi giá gốc trên turnapparel.me; chưa thấy mẫu khớp thì giữ giá TURN. Biểu đồ chỉ gồm các nhóm đã so sánh.</p>
         <div class="chart"><div class="legend"><span><i class="mk turn"></i>Khoảng giá turn</span><span><i class="mk viet"></i>Mức giữa 5 thương hiệu Việt</span><span><i class="mk mik"></i>MIKENCO</span><span><i class="mk sale"></i>ADLV đang bán</span><span><i class="mk adlv"></i>ADLV niêm yết</span></div>
           ${R.nhom.map((g) => `<div class="row-g"><b>${esc(g.ten)}</b><div class="track"><div class="bar" style="left:${Math.min(x(g.min), 99)}%;width:${x(g.max) - x(g.min)}%"></div>${diem(g, "viet", "Mức giữa 5 thương hiệu Việt", g.viet)}${diem(g, "mik", "MIKENCO", g.mikenco)}${diem(g, "sale", "ADLV đang bán", g.adlvSale)}${diem(g, "adlv", "ADLV niêm yết", g.adlv)}</div><span class="num">${g.min === g.max ? gon(g.min) : gon(g.min) + "–" + gon(g.max)}</span></div>`).join("")}
           <div class="row-g" aria-hidden="true"><b></b><div class="axis">${moc.map((v) => `<i style="left:${x(v)}%">${v ? gon(v) : "0"}</i>`).join("")}</div><span class="muted">Khoảng giá turn</span></div></div>
@@ -141,7 +141,7 @@
     const p = SP[c.a], max = Math.max(p.gia || 0, ...c.doiThu.map((d) => d.ban));
     const chenh = (v) => { const r = p.gia / v - 1; return Math.abs(r) < 0.005 ? "Bằng" : (r > 0 ? "+" : "−") + pt(r); };
     return `<article class="card"><div class="pic">${c.anh ? `<img src="${url(c.anh)}" alt="${esc(p.ten)}" loading="lazy" referrerpolicy="no-referrer">` : ""}
-      <div><div class="price num">${tien(p.gia)}</div><span class="small muted">${p.chot != null ? "Giá Duy chốt" : p.tt.startsWith("Giữ giá") ? "Giữ giá hiện tại" : "Giá đề xuất"}</span></div>
+      <div><div class="price num">${tien(p.gia)}</div><span class="small muted">${esc(p.chot != null ? "Giá sửa tay" : p.nguon)}</span></div>
       <div>${doi(p.dd, p.dp)} <span class="small muted">so với giá TURN</span></div>
       <dl class="num"><dt>Giá TURN đặt</dt><dd>${tien(p.turn)}</dd><dt>Giá nhập</dt><dd>${p.nhap == null ? "Chưa có" : tien(p.nhap)}</dd><dt>So với giá nhập</dt><dd>${lan(p.lan)}</dd><dt>Giá Mỹ quy đổi</dt><dd>${tien(p.my)}</dd></dl></div>
       <div class="body"><div class="hd"><h3>${esc(p.ten)}</h3>${the("", "Mức tương đồng: " + c.khop)}${the(KL[c.ketLuan] || "", c.ketLuan)}</div>
@@ -169,21 +169,22 @@
 
   function veBangGia() {
     const opt = (a) => [...new Set(a)].filter(Boolean).map((x) => `<option>${esc(x)}</option>`).join("");
-    $("#view").innerHTML = `<section><h1>Bảng giá</h1><p>Đủ ${R.sanPham.length} sản phẩm. Lãi gộp chỉ là tạm tính: giá nhập chưa gồm cước, bảo hiểm, thuế và phí hải quan, trừ khi đã điền chi phí về kho trong Excel. Chưa trừ VAT bán ra, phí giao hàng, phí sàn và quảng cáo.</p></section>
+    $("#view").innerHTML = `<section><h1>Bảng giá</h1><p>Giá quy đổi dùng giá gốc (không phải giá sale) trên turnapparel.me đã lưu ngày 25/11, làm tròn lên 10.000đ. Ngày 30/11 chưa kiểm tra lại được vì web Mỹ giới hạn lượt truy cập.</p><p>Đủ ${R.sanPham.length} sản phẩm. Lãi gộp chỉ là tạm tính: giá nhập chưa gồm cước, bảo hiểm, thuế và phí hải quan, trừ khi đã điền chi phí về kho trong Excel. Chưa trừ VAT bán ra, phí giao hàng, phí sàn và quảng cáo.</p></section>
       <div class="filters"><input type="search" id="q" placeholder="Tìm tên sản phẩm" aria-label="Tìm tên sản phẩm">
       <select id="g-nhom" aria-label="Lọc theo nhóm"><option value="">Tất cả nhóm</option>${opt(R.sanPham.map((p) => p.nhom))}</select>
+      <select id="g-ng" aria-label="Lọc theo nguồn giá"><option value="">Tất cả nguồn giá</option>${opt(R.sanPham.map((p) => p.nguon))}</select>
       <select id="g-tt" aria-label="Lọc theo trạng thái"><option value="">Tất cả trạng thái</option>${opt(R.sanPham.map((p) => p.tt))}</select>
       <select id="g-sx" aria-label="Sắp xếp"><option value="">Theo nhóm</option><option value="tang">Tăng nhiều nhất</option><option value="giam">Giảm nhiều nhất</option><option value="lan">Gấp giá nhập ít nhất</option></select><span class="small muted" id="dem" aria-live="polite"></span></div>
-      <div class="scroll" id="bang-gia" tabindex="0" role="region" aria-label="Bảng giá, cuộn ngang để xem thêm"><table><thead><tr><th>Sản phẩm</th><th>Giá nhập</th><th>Giá TURN</th><th>Giá áp dụng</th><th>So với giá TURN</th><th>So với giá nhập</th><th>Lãi gộp tạm tính</th><th>Giá Mỹ quy đổi</th><th>Đang hiện</th><th class="l">Trạng thái</th><th class="l">Ghi chú</th></tr></thead><tbody class="num" id="dong"></tbody></table></div>`;
+      <div class="scroll" id="bang-gia" tabindex="0" role="region" aria-label="Bảng giá, cuộn ngang để xem thêm"><table><thead><tr><th>Sản phẩm</th><th>Giá nhập</th><th>Giá TURN</th><th>Giá áp dụng</th><th>So với giá TURN</th><th>So với giá nhập</th><th>Lãi gộp tạm tính</th><th>Giá Mỹ quy đổi</th><th>Đang hiện</th><th class="l">Nguồn giá</th><th class="l">Trạng thái</th><th class="l">Ghi chú</th></tr></thead><tbody class="num" id="dong"></tbody></table></div>`;
     const cuoi = (a, b, d) => (a == null) - (b == null) || d * (a - b);
     const loc = () => {
-      const q = $("#q").value.trim().toLowerCase(), n = $("#g-nhom").value, t = $("#g-tt").value, s = $("#g-sx").value;
-      const r = R.sanPham.filter((p) => (!q || p.ten.toLowerCase().includes(q)) && (!n || p.nhom === n) && (!t || p.tt === t));
+      const q = $("#q").value.trim().toLowerCase(), n = $("#g-nhom").value, t = $("#g-tt").value, ng = $("#g-ng").value, s = $("#g-sx").value;
+      const r = R.sanPham.filter((p) => (!q || p.ten.toLowerCase().includes(q)) && (!n || p.nhom === n) && (!t || p.tt === t) && (!ng || p.nguon === ng));
       if (s) r.sort((a, b) => s === "tang" ? cuoi(a.dd, b.dd, -1) : s === "giam" ? cuoi(a.dd, b.dd, 1) : cuoi(a.lan, b.lan, 1));
       $("#dem").textContent = r.length + " sản phẩm";
-      $("#dong").innerHTML = r.map((p) => `<tr><td><b>${esc(p.ten)}</b></td><td>${tien(p.nhap)}</td><td>${tien(p.turn)}</td><td><b>${tien(p.gia)}</b></td><td>${doi(p.dd, p.dp)}</td><td>${lan(p.lan)}</td><td>${p.lai == null ? "–" : Math.round(p.lai * 100) + "%"}</td><td>${tien(p.my)}</td><td>${p.hien ? "Có" : "Không"}</td><td class="l">${esc(p.tt)}</td><td class="w muted">${esc(p.ghi)}</td></tr>`).join("") || '<tr><td colspan="11">Không có sản phẩm phù hợp. Hãy đổi bộ lọc.</td></tr>';
+      $("#dong").innerHTML = r.map((p) => `<tr><td><b>${esc(p.ten)}</b></td><td>${tien(p.nhap)}</td><td>${tien(p.turn)}</td><td><b>${tien(p.gia)}</b></td><td>${doi(p.dd, p.dp)}</td><td>${lan(p.lan)}</td><td>${p.lai == null ? "–" : Math.round(p.lai * 100) + "%"}</td><td>${tien(p.my)}</td><td>${p.hien ? "Có" : "Không"}</td><td class="l">${esc(p.chot != null ? "Giá sửa tay" : p.nguon)}</td><td class="l">${esc(p.tt)}</td><td class="w muted">${esc(p.ghi)}</td></tr>`).join("") || '<tr><td colspan="12">Không có sản phẩm phù hợp. Hãy đổi bộ lọc.</td></tr>';
     };
-    $("#q").oninput = $("#g-nhom").onchange = $("#g-tt").onchange = $("#g-sx").onchange = loc; loc();
+    $("#q").oninput = $("#g-nhom").onchange = $("#g-ng").onchange = $("#g-tt").onchange = $("#g-sx").onchange = loc; loc();
   }
 
   function veThuongHieu() {
