@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang chủ DuyGiap Racing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,600;0,700;1,700;1,800;1,900&family=Chakra+Petch:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday brand work: one section (header) handed to design and dev
+   IDEA the logo plate: black carbon, chrome lettering, a yellow slash cut at 38 degrees
+   PICTURE the live header itself, in a laptop frame and a phone frame, with the full-screen menu working
+   COLOUR #0B0D11 ground, chrome #F3F3F7 ink, #FFD000 only on the slash, active item and Zalo button
+   TYPE Saira italic 800 for menu and titles, Be Vietnam Pro for text, Chakra Petch for the phone number
+   LAYOUT short title, laptop frame full width, then phone frames side by side with the spec table */
+:root{color-scheme:dark;--bg:#0B0D11;--card:#16181D;--card2:#1E2127;--line:#2A2D33;--ink:#F3F3F7;--mute:#8A8F98;--y:#FFD000;--y2:#E5B800;--zalo:#0068FF}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:Saira,sans-serif;font-style:italic;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,46px)}
+h2{font-size:clamp(22px,3vw,30px)}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:24px}
+.lead p{max-width:62ch}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:600}
+.carbon{background-color:#0E1015;background-image:linear-gradient(45deg,#ffffff07 25%,transparent 25%,transparent 75%,#ffffff07 75%),linear-gradient(45deg,#ffffff07 25%,transparent 25%,transparent 75%,#ffffff07 75%);background-size:8px 8px;background-position:0 0,4px 4px}
+
+/* device frames */
+.dev{position:relative;border:1px solid #33373e;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px #000}
+.dev .chrome{display:flex;gap:6px;padding:9px 12px;background:#1b1d22}
+.dev .chrome i{width:10px;height:10px;border-radius:50%;background:#3a3e46}
+.stage{position:relative;height:560px;container-type:inline-size}
+.scr{position:absolute;inset:0;overflow-y:auto;container-type:inline-size;scrollbar-width:thin;background:var(--bg)}
+.phone{border:8px solid #22252b;border-radius:34px;width:100%;max-width:375px}
+.phone .stage{height:680px}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,375px)) minmax(0,1fr);gap:28px;align-items:start}
+
+/* header component */
+.topbar{display:flex;justify-content:center;gap:28px;background:var(--y);color:#0B0D11;font-size:13px;font-weight:600;padding:6px 16px;white-space:nowrap;overflow:hidden;transition:margin .25s}
+.topbar b{font-family:"Chakra Petch",sans-serif}
+.cf{background-color:#121316;background-image:linear-gradient(180deg,#ffffff14 0%,#ffffff05 45%,#00000040 100%),linear-gradient(27deg,#08090b 4px,transparent 4px),linear-gradient(207deg,#08090b 4px,transparent 4px),linear-gradient(27deg,#23252a 4px,transparent 4px),linear-gradient(207deg,#23252a 4px,transparent 4px),linear-gradient(90deg,#1a1b1f 8px,transparent 8px),linear-gradient(#1d1f23 25%,#131417 25%,#131417 50%,transparent 50%,transparent 75%,#272a2f 75%,#272a2f);background-size:100% 100%,16px 16px,16px 16px,16px 16px,16px 16px,16px 16px,16px 16px;background-position:0 0,0 4px,8px 0,0 8px,8px 4px,0 0,0 0}
+.hd{position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);box-shadow:0 8px 20px -12px #000}
+.hd-in{display:flex;align-items:center;height:72px;transition:height .25s;position:relative}
+.logo{position:relative;height:100%;display:flex;align-items:center;padding:0 46px 0 max(2vw,16px);flex:none}
+.logo img,.ov-top img{mix-blend-mode:screen}
+.logo img{height:40px;width:auto;transition:height .25s}
+.logo::after{content:"";position:absolute;right:0;top:0;bottom:0;width:34px;background:linear-gradient(135deg,var(--y),var(--y2));clip-path:polygon(60% 0,100% 0,40% 100%,0 100%)}
+.nav{display:flex;align-items:stretch;height:100%;margin-left:12px}
+.nav>div{position:relative;display:flex;flex:none}
+.fit{position:absolute;left:0;top:0;transform-origin:0 0;container-type:inline-size}
+.nav a.it{display:flex;align-items:center;gap:6px;padding:0 16px;color:#C9CDD4;text-decoration:none;font:italic 700 16px Saira,sans-serif;letter-spacing:.01em;position:relative;white-space:nowrap}
+.nav a.it::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.nav a.it:hover,.nav a.it:focus-visible,.nav a.it.on{color:var(--ink);outline:none}
+.nav a.it:hover::after,.nav a.it:focus-visible::after,.nav a.it.on::after{transform:scaleX(1)}
+.nav a.it .hot{font:700 10px "Chakra Petch",sans-serif;background:var(--y);color:#000;padding:1px 5px;font-style:normal}
+.mega{position:absolute;top:100%;left:0;width:min(640px,70cqw);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--y);padding:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s}
+.nav>div:hover .mega,.nav>div:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega a{display:block;text-align:center;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;padding:8px 6px;border:1px solid var(--line);background:var(--bg)}
+.mega a:hover,.mega a:focus-visible{border-color:var(--y);outline:none}
+.mega svg{height:44px;margin:0 auto 6px}
+.mega .all{grid-column:1/-1;text-align:right;border:0;background:none;color:var(--y);padding:2px}
+.act{margin-left:auto;display:flex;align-items:center;gap:10px;padding-right:max(2vw,16px)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;border-radius:3px;flex:none}
+.ib:hover,.ib:focus-visible{border-color:var(--y);color:var(--y);outline:none}
+.ib svg{width:20px;height:20px}
+.srch{display:flex;align-items:center;height:44px;border:1px solid var(--line);background:var(--card);padding:0 10px;gap:8px;width:220px;border-radius:3px}
+.srch input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;outline:none;width:100%}
+.srch svg{width:18px;color:var(--mute);flex:none}
+.srch:focus-within{border-color:var(--y)}
+.tel{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;color:var(--ink);white-space:nowrap}
+.tel small{font-size:11px;color:var(--mute)}
+.tel b{font:700 16px "Chakra Petch",sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;font:700 15px/1 "Be Vietnam Pro",sans-serif;border:0;cursor:pointer;text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);white-space:nowrap;background:var(--y);color:#0B0D11}
+.btn:hover{background:#FFE14D}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.burger{gap:5px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.burger i{display:block;width:20px;height:2px;background:currentColor;transition:.2s}
+.burger i:nth-child(2){width:14px;margin-left:6px}
+.only-m{display:none}
+
+/* shrink on scroll */
+.shrink .topbar{margin-top:-31px}
+.shrink .hd-in{height:56px}
+.shrink .logo img{height:30px}
+.shrink .hd{border-bottom:2px solid var(--y)}
+
+/* full-screen menu */
+.ov{position:absolute;inset:0;z-index:9;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;overflow:hidden}
+.open .ov{opacity:1;visibility:visible}
+.ov::before{content:"";position:absolute;width:520px;height:60px;right:-160px;bottom:60px;background:linear-gradient(90deg,var(--y2),var(--y));transform:rotate(-38deg)}
+.ov-l{padding:20px max(4vw,16px);display:flex;flex-direction:column;gap:18px;overflow-y:auto;position:relative;z-index:1}
+.ov-top{display:flex;align-items:center;justify-content:space-between}
+.ov-top img{height:34px;width:auto}
+.pick b{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chip{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer;border-radius:3px}
+.chip.on{border-color:var(--y);color:var(--y);box-shadow:0 0 14px -4px #FFD000aa}
+.big{list-style:none;margin:0;padding:0;counter-reset:m}
+.big li{border-bottom:1px solid var(--line)}
+.big a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;color:#C9CDD4;text-decoration:none;font:italic 800 clamp(26px,4.2cqw,44px)/1.05 Saira,sans-serif;transition:color .15s,padding .2s}
+.big a span{font:500 13px "Be Vietnam Pro",sans-serif;color:var(--mute);text-align:right}
+.big a:hover,.big a:focus-visible,.big a.on{color:var(--y);padding-left:12px;outline:none}
+.ov-ft{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+.soc{display:flex;gap:8px}
+.soc a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 12px "Chakra Petch",sans-serif;border-radius:50%}
+.soc a:hover{border-color:var(--y);color:var(--y)}
+.ov-r{position:relative;display:grid;place-items:center;padding:40px;background:radial-gradient(70% 60% at 50% 50%,#2a2d35,#0B0D11d0 72%)}
+.ov-r svg{width:100%;max-width:520px;transition:opacity .2s}
+.ov-r p{position:absolute;left:40px;bottom:40px;font:italic 800 22px Saira,sans-serif;max-width:70%}
+.ov-r p small{display:block;font:500 14px "Be Vietnam Pro",sans-serif;color:var(--mute);margin-top:4px}
+
+/* hero placeholder under the header */
+.hero{position:relative;height:680px;overflow:hidden;background:#07080a;isolation:isolate}
+.vid{position:absolute;inset:0;z-index:-2;background:radial-gradient(80% 90% at 68% 58%,#2a2d35,#07080a 70%)}
+.vid svg.bk{position:absolute;right:300px;bottom:110px;width:min(600px,44%);height:auto;filter:drop-shadow(0 30px 30px #000)}
+.speed{position:absolute;inset:0;overflow:hidden}
+.speed i{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:zip 1.6s linear infinite}
+@keyframes zip{from{transform:translateX(110cqw)}to{transform:translateX(-60cqw)}}
+.vid .tag{position:absolute;top:30px;right:84px;font:600 12px "Be Vietnam Pro",sans-serif;color:#C9CDD4;background:#000a;border:1px dashed #555a63;padding:6px 10px}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07080aee 0%,#07080aa8 38%,transparent 70%),linear-gradient(0deg,#07080a 4%,transparent 40%)}
+.stripes{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.stripes b{position:absolute;height:34px;width:360px;background:linear-gradient(90deg,var(--y2),var(--y));transform:rotate(-38deg)}
+.stripes b:nth-child(1){top:40px;left:-150px}
+.stripes b:nth-child(2){top:92px;left:-190px;height:10px;opacity:.7}
+.stripes b:nth-child(3){bottom:170px;right:-160px}
+.h-copy{position:absolute;left:max(4cqw,16px);bottom:150px;max-width:600px;display:grid;gap:16px}
+.kick{display:inline-flex;align-items:center;gap:8px;width:max-content;font:700 13px "Be Vietnam Pro",sans-serif;color:var(--y);border:1px solid #FFD00066;background:#FFD00014;padding:5px 12px 5px 10px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.h-copy h2{font-size:clamp(34px,4.6cqw,60px);line-height:1;letter-spacing:-.015em;text-wrap:balance}
+.h-copy h2 span{color:var(--y)}
+.h-copy p{color:#C9CDD4;font-size:17px;max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.btn-o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #9CA3AF;clip-path:none;border-radius:2px}
+.btn-o:hover{background:transparent;box-shadow:inset 0 0 0 2px var(--y);color:var(--y)}
+.btn svg{width:16px;height:16px}
+.clips{position:absolute;right:max(4cqw,16px);bottom:150px;display:grid;gap:8px;width:250px}
+.clips b.t{font-size:12px;color:var(--mute);font-weight:600}
+.clip{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:8px;background:#0B0D11b0;border:1px solid var(--line);color:var(--ink);font:600 13px/1.3 "Be Vietnam Pro",sans-serif;cursor:pointer;position:relative;overflow:hidden;backdrop-filter:blur(6px)}
+.clip .th{height:40px;background:radial-gradient(#2a2d35,#111);display:grid;place-items:center}
+.clip .th svg{height:30px;width:auto}
+.clip small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.clip.on{border-color:var(--y)}
+.clip.on::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--y);animation:prog 6s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+.clip:focus-visible{outline:2px solid var(--y)}
+.mute-b{position:absolute;right:max(4cqw,16px);top:24px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:#0006;color:#fff;cursor:pointer;display:grid;place-items:center}
+.mute-b svg{width:20px;height:20px}
+.usp{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--y)}
+.usp div{display:flex;align-items:center;gap:12px;padding:18px max(2cqw,16px);border-right:1px solid #ffffff14}
+.usp div:last-child{border-right:0}
+.usp svg{width:30px;height:30px;flex:none;color:var(--y)}
+.usp b{display:block;font:italic 800 16px Saira,sans-serif;line-height:1.1}
+.usp small{color:var(--mute);font-size:12px}
+.cue{position:absolute;left:50%;bottom:104px;width:22px;height:34px;border:2px solid #ffffff55;border-radius:12px;transform:translateX(-50%)}
+.cue::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--y);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(9px);opacity:.3}}
+.sx{padding:56px max(4cqw,16px) 64px;background:var(--bg)}
+.sx-hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
+.ttl{display:flex;align-items:center;gap:10px;font:italic 800 13px Saira,sans-serif;color:var(--y);letter-spacing:.14em;margin-bottom:6px}
+.ttl::before{content:"";width:28px;height:2px;background:var(--y)}
+.sx-hd h2{font-size:40px}
+.sx-hd p{color:var(--mute);margin-top:6px;max-width:52ch}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:#C9CDD4;font:italic 700 15px Saira,sans-serif;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.tab.on{background:var(--y);color:#0B0D11;border-color:var(--y)}
+.tab:focus-visible{outline:2px solid #fff}
+.rail-w{position:relative}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px}
+.bk{flex:0 0 calc((100% - 70px)/6);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);padding:12px 12px 14px;text-align:left;color:var(--ink);cursor:pointer;position:relative;transition:border-color .2s,box-shadow .2s,transform .2s;font:inherit}
+.bk:hover{transform:translateY(-3px);border-color:#4a4e56}
+.bk:focus-visible{outline:2px solid #fff}
+.bk .im{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 60%,#2b2e36,#16181D);margin-bottom:10px}
+.bk .im svg{width:92%}
+.bk b{display:block;font:italic 800 18px Saira,sans-serif;line-height:1.1}
+.bk small{color:var(--mute);font-size:12px}
+.bk.on{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 0 26px -6px #FFD000aa}
+.bk.on::after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;display:grid;place-items:center;background:var(--y);color:#000;font-weight:800;font-size:13px;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+.arw{position:absolute;top:38%;width:44px;height:44px;border:1px solid var(--line);background:#0B0D11e6;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:20px;z-index:1}
+.arw:hover{border-color:var(--y);color:var(--y)}
+.arw.l{left:-16px}.arw.r{right:-16px}
+.res{margin-top:22px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);border-top:3px solid var(--y)}
+.res-l{padding:22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.res-l .big-b{background:radial-gradient(70% 70% at 50% 65%,#2b2e36,transparent 70%);margin:-6px -6px 0}
+.res-l .big-b svg{max-height:130px;margin:0 auto}
+.res-l h3{font-size:30px}
+.res-l h3 small{display:block;font:500 14px "Be Vietnam Pro",sans-serif;color:var(--mute);margin-top:6px}
+.yrs{display:flex;flex-wrap:wrap;gap:6px}
+.yr{min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:#C9CDD4;font:600 13px "Be Vietnam Pro",sans-serif;cursor:pointer;border-radius:3px}
+.yr.on{border-color:var(--y);color:var(--y)}
+.res-l .btn{margin-top:auto;align-self:flex-start}
+.res-r{padding:22px;background:#0B0D1199;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:start}
+.res-r .rt{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--mute)}
+.res-r .rt b{color:var(--ink);font:italic 800 18px Saira,sans-serif}
+.gp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.gp:hover,.gp:focus-visible{border-color:var(--y);outline:none}
+.gp span.i{width:44px;height:44px;background:radial-gradient(#2b2e36,#16181D);display:grid;place-items:center;padding:6px}
+.gp b{display:block;font-size:14px;line-height:1.2}
+.gp small{color:var(--mute);font-size:12px;white-space:nowrap}
+.gp small em{font-style:normal;color:var(--y)}
+.res.flash{animation:fl .5s}
+@keyframes fl{from{opacity:.4}to{opacity:1}}
+
+/* mục 3 danh mục */
+.ct{padding:64px max(4cqw,16px) 72px;background:linear-gradient(180deg,#0E1015,#0B0D11);position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.ct::before{content:"";position:absolute;right:-120px;top:-40px;width:520px;height:46px;background:linear-gradient(90deg,var(--y),var(--y2));transform:rotate(-38deg);opacity:.08}
+.ct-hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:24px;position:relative}
+.ct-hd h2{font-size:40px}
+.ct-hd p{color:var(--mute);margin-top:6px;max-width:52ch}
+.fit-sw{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);border:1px solid var(--line);cursor:pointer;color:var(--ink);font:600 14px "Be Vietnam Pro",sans-serif;text-align:left}
+.fit-sw:focus-visible{outline:2px solid #fff}
+.fit-sw .sw{flex:none;width:42px;height:24px;border-radius:12px;background:#2A2D33;position:relative;transition:background .2s}
+.fit-sw .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#C9CDD4;transition:transform .2s,background .2s}
+.fit-sw[aria-pressed=true] .sw{background:var(--y)}
+.fit-sw[aria-pressed=true] .sw::after{transform:translateX(18px);background:#0B0D11}
+.fit-sw small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.fit-sw em{font-style:normal;color:var(--y)}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:12px;position:relative}
+.tile{position:relative;overflow:hidden;background:radial-gradient(90% 90% at 85% 80%,#2b2e36,#16181D 70%);border:1px solid var(--line);padding:18px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.tile:hover,.tile:focus-visible{border-color:var(--y);outline:none;transform:translateY(-3px)}
+.tile .no{font:700 13px "Chakra Petch",sans-serif;color:var(--y);letter-spacing:.08em}
+.tile h3{font-size:24px;margin-top:4px;position:relative;z-index:1}
+.tile .n{font-size:13px;color:var(--mute);position:relative;z-index:1}
+.tile .n b{font:700 15px "Chakra Petch",sans-serif;color:var(--ink)}
+.tile .pic{position:absolute;right:-10px;bottom:-12px;width:44%;max-width:130px;transition:transform .5s;filter:drop-shadow(0 12px 18px #000)}
+.tile:hover .pic{transform:rotate(-12deg) scale(1.06)}
+.tile .go{position:absolute;left:18px;bottom:16px;display:flex;align-items:center;gap:8px;font:italic 700 14px Saira,sans-serif;color:#C9CDD4;z-index:1}
+.tile .go i{width:30px;height:30px;display:grid;place-items:center;background:#0B0D11;border:1px solid var(--line);font-style:normal;transition:background .2s,color .2s;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.tile:hover .go i{background:var(--y);color:#0B0D11;border-color:var(--y)}
+.tile .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative;z-index:1;max-width:62%}
+.tile .subs span{font-size:12px;padding:4px 9px;border:1px solid var(--line);background:#0B0D11b3;color:#C9CDD4}
+.tile.big{grid-column:span 2;grid-row:span 2;padding:26px}
+.tile.big h3{font-size:44px}
+.tile.big .pic{width:62%;max-width:380px;right:-40px;bottom:-40px}
+.tile.tall{grid-row:span 2}
+.tile.tall h3{font-size:30px}
+.tile.tall .pic{width:96%;max-width:240px;right:-30px;bottom:-10px}
+.tile.tall .subs{max-width:100%}
+.tile.hot::after{content:"Bán chạy";position:absolute;top:18px;right:18px;background:var(--y);color:#0B0D11;font:italic 800 12px Saira,sans-serif;padding:3px 10px;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.ct-more{display:flex;align-items:center;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;position:relative}
+.ct-more b{flex:none;font-size:13px;color:var(--mute);font-weight:600;margin-right:4px}
+.ct-more a{flex:none;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:#C9CDD4;font-size:14px;text-decoration:none}
+.ct-more a:hover{border-color:var(--y);color:var(--ink)}
+.ct-more a.all{margin-left:auto;background:none;border-color:transparent;color:var(--y);font:italic 700 15px Saira,sans-serif}
+.bento.flash,.fres.flash,.bld.flash{animation:fl .5s}
+.fill{height:420px;padding:24px;color:var(--mute);font-size:14px}
+
+
+/* mục 4-11 chung */
+.sec{padding:64px max(4cqw,16px) 72px;position:relative;overflow:hidden}
+.sec.alt{background:#0E1015;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:24px;position:relative}
+.sh h2{font-size:40px}
+.sh p{color:var(--mute);margin-top:6px;max-width:56ch}
+.more{font:italic 700 15px Saira,sans-serif;color:var(--y);text-decoration:none;white-space:nowrap}
+.rail2{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.rail2>*{scroll-snap-align:start}
+/* thẻ sản phẩm */
+.pc{flex:0 0 calc((100% - 48px)/5);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;position:relative;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:#4a4e56;transform:translateY(-3px)}
+.pim{aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 55%,#2b2e36,#16181D);padding:20%;position:relative}
+.pim svg{transition:transform .4s}.pc:hover .pim svg{transform:scale(1.08) rotate(-6deg)}
+.pc .bd{position:absolute;top:10px;left:10px;background:var(--y);color:#0B0D11;font:italic 800 13px Saira,sans-serif;padding:3px 10px;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.pc .bd.h{background:#E10600;color:#fff}
+.pc .lv{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;background:#0B0D11b3;border:1px solid var(--line);color:#C9CDD4;cursor:pointer;font-size:16px}
+.pc .in{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .br{font:700 11px "Chakra Petch",sans-serif;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.pc b{font-size:14px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.pc .pfit{font-size:12px;color:#C9CDD4}.pc .pfit::before{content:"✓ ";color:var(--y);font-weight:800}
+.pc .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pc .pr em{font:700 18px "Chakra Petch",sans-serif;color:var(--y);font-style:normal}
+.pc .pr s{font-size:12px;color:var(--mute)}
+.pc .sold{font-size:12px;color:var(--mute)}
+.pc .bar{height:6px;background:#2A2D33;position:relative}.pc .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--y2),var(--y))}
+.zb{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid var(--y);color:var(--y);font:italic 700 14px Saira,sans-serif;text-decoration:none;transition:background .2s,color .2s}
+.zb:hover,.zb:focus-visible{background:var(--y);color:#0B0D11;outline:none}
+.zi{width:20px;height:20px;border-radius:5px;background:var(--zalo);color:#fff;display:grid;place-items:center;font:800 11px "Be Vietnam Pro",sans-serif;font-style:normal;flex:none}
+.tabs2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+/* mục 5 sale */
+.sale{background:linear-gradient(180deg,#0B0D11,#0B0D11)}
+.sale-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 26px;background:linear-gradient(100deg,var(--y),var(--y2));color:#0B0D11;margin-bottom:16px;position:relative;overflow:hidden}
+.sale-hd::after{content:"";position:absolute;right:220px;top:-20px;bottom:-20px;width:60px;background:#0B0D11;transform:skewX(-38deg);opacity:.12}
+.sale-hd h2{font-size:44px;color:#0B0D11}
+.sale-hd p{font-weight:600;font-size:14px;margin-top:4px}
+.cd{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.cd small{font-weight:700;font-size:13px;margin-right:4px}
+.cd span{display:grid;place-items:center;min-width:58px;height:58px;background:#0B0D11;color:var(--y);font:700 28px "Chakra Petch",sans-serif;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.cd span i{display:block;font:600 10px "Be Vietnam Pro",sans-serif;color:var(--mute);font-style:normal;margin-top:-14px}
+.cd b{font:700 26px "Chakra Petch",sans-serif}
+/* mục 6 tag lọc */
+.flt{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg button{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);color:#C9CDD4;font:italic 700 16px Saira,sans-serif;cursor:pointer;text-align:left}
+.fg button svg{width:30px;height:30px}
+.fg button.on{border-color:var(--y);color:var(--ink);background:linear-gradient(90deg,#FFD00022,var(--card))}
+.fg button:focus-visible,.atag:focus-visible{outline:2px solid #fff}
+.atags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.atags>b{font-size:13px;color:var(--mute);font-weight:600;margin-right:4px}
+.atag{min-height:38px;padding:0 14px;border:1px solid var(--line);background:#0B0D11;color:#C9CDD4;font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer;border-radius:19px}
+.atag.on{background:var(--y);border-color:var(--y);color:#0B0D11}
+.fres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fres .pc{flex:none}
+.fnote{font-size:13px;color:var(--mute);margin-left:auto}
+/* mục 7 xe đã độ */
+.bld{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:240px;gap:12px}
+.bc{position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(80% 80% at 50% 40%,#2b2e36,#111317);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end}
+.bc:first-child{grid-column:span 2;grid-row:span 2}
+.bc .bimg{position:absolute;inset:0 0 auto 0;height:70%;display:grid;place-items:center;padding:6% 10%}
+.bc .bimg svg{width:100%;transition:transform .5s}.bc:hover .bimg svg{transform:scale(1.05)}
+.bc .stl{position:absolute;top:12px;left:12px;background:#0B0D11cc;border:1px solid var(--y);color:var(--y);font:italic 700 12px Saira,sans-serif;padding:3px 10px}
+.bc .bi{position:relative;padding:14px 16px;background:linear-gradient(0deg,#07080a 55%,#07080a00)}
+.bc h3{font-size:20px}.bc:first-child h3{font-size:30px}
+.bc .own{font-size:12px;color:var(--mute)}
+.bc .cost{display:flex;align-items:baseline;gap:8px;margin-top:6px;font-size:12px;color:var(--mute)}
+.bc .cost b{font:700 18px "Chakra Petch",sans-serif;color:var(--y)}
+.bc .parts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.bc .parts span{font-size:11px;padding:3px 8px;border:1px solid var(--line);background:#16181D;color:#C9CDD4}
+.bc .cp{margin-top:10px;font:italic 700 14px Saira,sans-serif;color:var(--y)}
+.bc:not(:first-child) .parts{display:none}
+.bc:not(:first-child) .bimg{height:60%;padding:4% 12%}
+.bc .cost i{font-style:normal}
+.bc:hover{border-color:var(--y)}
+/* mục 8 dịch vụ */
+.svc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-top:3px solid var(--y)}
+.svc-l{padding:30px}
+.svc-l h2{font-size:40px;margin:6px 0 8px}
+.svc-l>p{color:var(--mute);margin-bottom:18px}
+.sv{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.sv .i{width:52px;height:52px;display:grid;place-items:center;background:#0B0D11;border:1px solid var(--line);padding:8px}
+.sv b{display:block;font:italic 800 18px Saira,sans-serif}
+.sv small{color:var(--mute);font-size:13px}
+.sv em{font:700 14px "Chakra Petch",sans-serif;color:var(--y);font-style:normal;text-align:right}
+.svc-r{padding:30px;background:#0B0D11e6;display:flex;flex-direction:column;gap:18px}
+.steps{display:grid;gap:10px;counter-reset:st}
+.steps div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.steps div::before{counter-increment:st;content:counter(st);width:40px;height:40px;display:grid;place-items:center;background:var(--y);color:#0B0D11;font:700 18px "Chakra Petch",sans-serif;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.steps b{display:block;font-size:15px}.steps small{color:var(--mute);font-size:13px}
+.addr{padding:16px;border:1px dashed #3a3e46;font-size:14px;color:#C9CDD4;display:grid;gap:4px}
+.addr b{font:700 18px "Chakra Petch",sans-serif;color:var(--ink)}
+.svc-r .ctas{display:flex;gap:10px;flex-wrap:wrap}
+/* mục 9 mạng xã hội */
+.soc2{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:14px}
+.tt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tv{position:relative;aspect-ratio:9/16;overflow:hidden;border:1px solid var(--line);background:radial-gradient(90% 60% at 50% 40%,#2b2e36,#07080a);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.tv svg.b{position:absolute;left:-10%;width:120%;top:28%}
+.tv .pl{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#0B0D11b3;border:2px solid #fff;display:grid;place-items:center}
+.tv .pl::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.tv .vw{position:absolute;top:10px;left:10px;font:700 12px "Chakra Petch",sans-serif;background:#0B0D11b3;padding:2px 8px}
+.tv p{position:relative;font-size:13px;font-weight:600;line-height:1.35;text-shadow:0 1px 4px #000}
+.tv small{position:relative;font-size:11px;color:#C9CDD4}
+.fb{border:1px solid var(--line);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px}
+.fb .ph{display:flex;align-items:center;gap:12px}
+.fb .av{width:56px;height:56px;border-radius:50%;background:#0B0D11;border:2px solid var(--y);display:grid;place-items:center;padding:6px;flex:none}
+.fb .av img{mix-blend-mode:screen}
+.fb b{font-size:16px}.fb small{color:var(--mute);font-size:13px;display:block}
+.fb .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.fb .nums div{padding:10px 4px;background:#0B0D11;border:1px solid var(--line)}
+.fb .nums b{display:block;font:700 20px "Chakra Petch",sans-serif;color:var(--y)}
+.fb .nums span{font-size:11px;color:var(--mute)}
+.fb .chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto}
+.fb .chs a{display:grid;place-items:center;min-height:40px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 13px "Chakra Petch",sans-serif}
+.fb .chs a:hover{border-color:var(--y);color:var(--y)}
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.rc{border:1px solid var(--line);background:var(--card);padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
+.rc::before{content:"\201C";position:absolute;right:16px;top:-6px;font:italic 800 72px Saira,sans-serif;color:#FFD00033}
+.rc .st{color:var(--y);letter-spacing:2px;font-size:15px}
+.rc p{font-size:14px;color:#D7DAE0;line-height:1.6}
+.rc .who{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:13px}
+.rc .who i{width:36px;height:36px;border-radius:50%;background:#2A2D33;display:grid;place-items:center;font:700 14px "Chakra Petch",sans-serif;font-style:normal;color:var(--y)}
+.rc .who small{display:block;color:var(--mute)}
+/* mục 10 cẩm nang */
+.blog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ar{border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column}
+.ar .aim{aspect-ratio:16/9;display:grid;place-items:center;background:radial-gradient(70% 80% at 60% 60%,#2b2e36,#111317);padding:8% 30%;position:relative}
+.ar .aim span{position:absolute;left:12px;top:12px;background:var(--y);color:#0B0D11;font:italic 800 12px Saira,sans-serif;padding:3px 10px}
+.ar .ai{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ar h3{font-size:20px;line-height:1.2}
+.ar small{color:var(--mute);font-size:13px;margin-top:auto}
+.ar:hover{border-color:var(--y)}
+.brands{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px 34px;flex-wrap:wrap}
+.brands b{font-size:13px;color:var(--mute);font-weight:600}
+.brands span{font:italic 800 20px Saira,sans-serif;color:#5b606a;letter-spacing:.04em;transition:color .2s}
+.brands span:hover{color:#C9CDD4}
+/* mục 11 CTA vàng */
+.fcta{background:linear-gradient(100deg,var(--y),var(--y2));color:#0B0D11;padding:56px max(4cqw,16px);position:relative;overflow:hidden}
+.fcta::before,.fcta::after{content:"";position:absolute;top:-40px;bottom:-40px;width:70px;background:#0B0D11;transform:skewX(-38deg);opacity:.1}
+.fcta::before{right:300px}.fcta::after{right:200px;width:24px}
+.fcta-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;position:relative}
+.fcta h2{font-size:48px;color:#0B0D11}
+.fcta p{font-size:17px;font-weight:500;margin-top:10px;max-width:48ch}
+.fsteps{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.fsteps span{font:italic 700 15px Saira,sans-serif;padding:6px 12px;border:2px solid #0B0D11}
+.fbtns{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.btn-k{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;background:#0B0D11;color:var(--y);font:italic 800 20px Saira,sans-serif;text-decoration:none;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn-k .zi{width:28px;height:28px;font-size:14px}
+.fbtns .hl{display:flex;justify-content:center;gap:10px;align-items:baseline;font-weight:600}
+.fbtns .hl b{font:700 28px "Chakra Petch",sans-serif}
+/* footer */
+.ft{padding:48px max(4cqw,16px) 24px;border-top:3px solid var(--y)}
+.ft-in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+.ft-in img{height:44px;width:auto;mix-blend-mode:screen;margin-bottom:12px}
+.ft-in p,.ft-in li{font-size:14px;color:#C9CDD4}
+.ft-in h4{font:italic 800 16px Saira,sans-serif;margin:0 0 12px;color:var(--ink)}
+.ft-in ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft-in a{color:#C9CDD4;text-decoration:none}.ft-in a:hover{color:var(--y)}
+.ft-in .ct2{display:grid;gap:6px;margin-top:12px;font-size:14px}
+.ft-in .ct2 b{font:700 20px "Chakra Petch",sans-serif;color:var(--y)}
+.map{aspect-ratio:16/10;border:1px solid var(--line);background:repeating-linear-gradient(45deg,#16181D 0 10px,#121418 10px 20px);display:grid;place-items:center;color:var(--mute);font-size:13px;margin-top:10px}
+.ft-b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.mbar{display:none}
+
+/* soi đồ trên xe mẫu */
+.look{background:radial-gradient(60% 70% at 30% 50%,#1b1e25,#0B0D11 70%)}
+.lk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.stg{position:relative;border:1px solid var(--line);background:radial-gradient(70% 60% at 50% 62%,#2b2e36,#111317 75%);padding:40px 30px 56px;overflow:hidden}
+.stg::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 60px),linear-gradient(0deg,#07080a,transparent);}
+.stg .tagx{position:absolute;left:16px;top:14px;font:italic 700 13px Saira,sans-serif;color:var(--y)}
+.stg .hint{position:absolute;right:16px;top:14px;font-size:12px;color:var(--mute)}
+.bkw{position:relative;aspect-ratio:400/220}
+.bkw>svg{width:100%;height:100%}
+.hs{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #0B0D11;background:var(--y);color:#0B0D11;font:700 14px "Chakra Petch",sans-serif;cursor:pointer;display:grid;place-items:center;z-index:2;transition:transform .2s,background .2s}
+.hs::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--y);opacity:.6;animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.hs:hover,.hs:focus-visible,.hs.on{transform:scale(1.18);background:#fff;outline:none}
+.hs.on::before{border-color:#fff}
+.hs.off{background:#2A2D33;color:#8A8F98}.hs.off::before{display:none}
+.pop{position:absolute;z-index:3;width:250px;background:#0B0D11f2;border:1px solid var(--y);padding:12px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;box-shadow:0 20px 40px -10px #000;pointer-events:auto}
+.pop .pi{width:56px;height:56px;background:radial-gradient(#2b2e36,#16181D);padding:6px}
+.pop small{display:block;font:700 11px "Chakra Petch",sans-serif;color:var(--mute);letter-spacing:.08em}
+.pop b{display:block;font-size:14px;line-height:1.3}
+.pop em{display:block;font:700 16px "Chakra Petch",sans-serif;color:var(--y);font-style:normal;margin-top:2px}
+.pop .pa{grid-column:1/-1;display:flex;gap:6px}
+.pop .pa a,.pop .pa button{flex:1;min-height:34px;display:grid;place-items:center;font:italic 700 13px Saira,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.pop .pa button{background:var(--y);color:#0B0D11;border-color:var(--y)}
+.pop .x{position:absolute;right:4px;top:2px;background:none;border:0;color:var(--mute);font-size:18px;cursor:pointer}
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:12px;position:relative}
+.strip button{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);background:#0B0D11;color:#C9CDD4;font:600 13px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.strip button i{width:20px;height:20px;border-radius:50%;background:var(--y);color:#0B0D11;font:700 11px "Chakra Petch",sans-serif;font-style:normal;display:grid;place-items:center}
+.strip button.on{border-color:var(--y);color:var(--ink)}
+.kit{border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.kit-h{padding:16px 18px;border-bottom:1px solid var(--line)}
+.kit-h h3{font-size:22px}
+.kit-h small{color:var(--mute);font-size:13px}
+.kl{list-style:none;margin:0;padding:6px 0;max-height:420px;overflow-y:auto}
+.kl li{display:grid;grid-template-columns:24px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 18px;cursor:pointer;border-left:3px solid transparent;transition:background .15s}
+.kl li:hover,.kl li.on{background:#0B0D11;border-left-color:var(--y)}
+.kl li .n{width:24px;height:24px;border-radius:50%;background:var(--y);color:#0B0D11;font:700 12px "Chakra Petch",sans-serif;display:grid;place-items:center}
+.kl li.off .n{background:#2A2D33;color:#8A8F98}
+.kl li.off b,.kl li.off em{opacity:.45;text-decoration:line-through}
+.kl li svg{width:28px;height:28px}
+.kl li b{font-size:14px;font-weight:600;display:block;line-height:1.25}
+.kl li small{font-size:11px;color:var(--mute)}
+.kl li em{font:700 14px "Chakra Petch",sans-serif;color:var(--y);font-style:normal;text-align:right}
+.kl li label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mute);cursor:pointer;margin-top:2px}
+.kl li input{accent-color:#FFD000;width:14px;height:14px;margin:0}
+.kit-f{margin-top:auto;padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:10px;background:#0B0D11}
+.kit-f .tt2{display:flex;justify-content:space-between;align-items:baseline}
+.kit-f .tt2 span{font-size:13px;color:var(--mute)}
+.kit-f .tt2 b{font:700 26px "Chakra Petch",sans-serif;color:var(--y)}
+.kit-f .btn{justify-content:center;width:100%}
+.kit-f small{font-size:12px;color:var(--mute);text-align:center}
+
+/* phone layout via container query: same markup, narrow frame */
+@container (max-width:1180px){.tel{display:none}}
+@container (max-width:960px){
+  .nav,.tel,.srch,.only-d{display:none}
+  .only-m{display:grid}
+  .hd-in{height:56px;justify-content:space-between}
+  .logo{position:absolute;left:50%;transform:translateX(-50%);background:none;padding:0}
+  .logo::after{display:none}
+  .logo img{height:30px}
+  .hd{border-bottom:2px solid var(--y)}
+  .act{margin-left:0;padding-right:12px;gap:6px}
+  .lead-m{padding-left:12px}
+  .topbar{justify-content:flex-start;font-size:12px;gap:20px}
+  .topbar .d2{display:none}
+  .ov{grid-template-columns:minmax(0,1fr)}
+  .ov-r{display:none}
+  .big a{font-size:30px}
+  .big a span{display:none}
+  .ov::before{width:260px;height:30px;right:-90px;bottom:24px}
+  .hero{height:620px}
+  .vid svg.bk{width:108%;right:-22%;bottom:360px}
+  .shade{background:linear-gradient(0deg,#07080a 30%,#07080acc 52%,transparent 80%)}
+  .vid .tag{top:24px;right:64px;font-size:11px}
+  .h-copy{left:16px;right:16px;bottom:96px;max-width:none;gap:12px}
+  .h-copy h2{font-size:34px}
+  .h-copy p{font-size:15px}
+  .ctas .btn{flex:1}
+  .clips,.cue{display:none}
+  .mute-b{top:14px;right:12px}
+  .stripes b:nth-child(3){display:none}
+  .usp{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .usp div{flex:none;width:62%;scroll-snap-align:start;padding:12px 14px}
+  .usp svg{width:24px;height:24px}
+  .sx{padding:36px 14px 44px}
+  .sx-hd h2{font-size:30px}
+  .sx-hd p{font-size:14px}
+  .tabs{width:100%}
+  .bk{flex-basis:40%;padding:8px 8px 10px}
+  .bk b{font-size:15px}
+  .arw{display:none}
+  .res{grid-template-columns:minmax(0,1fr)}
+  .res-l{padding:16px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 12px;align-items:center}
+  .res-l .big-b{grid-row:span 2;margin:0}
+  .res-l h3{font-size:22px}
+  .res-l h3 small{font-size:12px;margin-top:2px}
+  .res-l .yrs{grid-column:1/-1}
+  .res-l .btn{grid-column:1/-1;align-self:stretch;margin-top:4px}
+  .res-r{padding:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .gp{grid-template-columns:36px minmax(0,1fr);padding:8px;gap:8px}
+  .gp span.i{width:36px;height:36px}
+  .ct{padding:40px 14px 48px}
+  .ct-hd h2{font-size:30px}
+  .ct-hd p{font-size:14px}
+  .fit-sw{width:100%}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:8px}
+  .tile{padding:14px}
+  .tile h3{font-size:19px}
+  .tile .pic{width:62%}
+  .tile .go{left:14px;bottom:12px;font-size:13px}
+  .tile .go span{display:none}
+  .tile .subs{display:none}
+  .tile.big{grid-row:span 1;min-height:190px;padding:18px 18px 58px}
+  .tile.tall .v{display:none}
+  .tile.big h3{font-size:30px}
+  .tile.big .subs{display:flex;max-width:58%}
+  .tile.big .pic{width:56%;right:-26px;bottom:-26px}
+  .tile.tall{grid-row:span 1}
+  .tile.tall h3{font-size:19px}
+  .tile.tall .pic{width:62%;right:-14px;bottom:-14px}
+  .tile.hot::after{top:12px;right:12px;font-size:11px}
+  .ct-more a.all{margin-left:0}
+  .sec{padding:40px 14px 48px}
+  .sh h2{font-size:30px}.sh p{font-size:14px}
+  .pc{flex-basis:46%}
+  .pc .in{padding:10px}.pc .pr em{font-size:16px}
+  .zb{font-size:13px}
+  .sale-hd{grid-template-columns:minmax(0,1fr);padding:18px;gap:12px}
+  .sale-hd::after{right:40px}
+  .sale-hd h2{font-size:32px}
+  .cd span{min-width:48px;height:48px;font-size:22px}
+  .flt{grid-template-columns:minmax(0,1fr)}
+  .fg{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .fg button{flex:none;font-size:14px;padding:8px 10px}
+  .fg button svg{width:22px;height:22px}
+  .atags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .atag{flex:none}.fnote{display:none}
+  .fres{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bld{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:8px}
+  .bc:first-child{grid-column:span 2;grid-row:span 1;min-height:300px}
+  .bc:not(:first-child) .own,.bc:not(:first-child) .cp,.bc:not(:first-child) .cost i{display:none}
+  .bc:not(:first-child) .bimg{height:62%;padding:10% 4% 0}
+  .bc:first-child h3{font-size:24px}
+  .bc h3{font-size:16px}
+  .bc .bi{padding:10px}
+  .bc:not(:first-child) .cost b{font-size:14px}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .svc-l,.svc-r{padding:18px}
+  .svc-l h2{font-size:28px}
+  .sv{grid-template-columns:44px minmax(0,1fr);gap:10px}
+  .sv .i{width:44px;height:44px}
+  .sv em{grid-column:2;text-align:left}
+  .svc-r .ctas .btn{flex:1}
+  .soc2{grid-template-columns:minmax(0,1fr)}
+  .tt{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .tv{flex:0 0 44%;scroll-snap-align:start}
+  .rv{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .rc{flex:0 0 84%;scroll-snap-align:start}
+  .blog{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .ar{flex:0 0 80%;scroll-snap-align:start}
+  .brands{gap:8px 20px}.brands span{font-size:16px}
+  .fcta{padding:40px 16px}
+  .fcta::before{right:60px}.fcta::after{right:20px}
+  .fcta-in{grid-template-columns:minmax(0,1fr)}
+  .fcta h2{font-size:32px}.fcta p{font-size:15px}
+  .ft{padding:36px 16px 96px}
+  .ft-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .ft-in>div:first-child{grid-column:1/-1}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;position:sticky;bottom:0;z-index:3;border-top:1px solid var(--line);box-shadow:0 -10px 24px -10px #000}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;text-decoration:none;font:italic 800 16px Saira,sans-serif}
+  .mbar a.call{background:#16181D;color:var(--ink)}
+  .mbar a.call svg{width:20px;height:20px;color:var(--y)}
+  .mbar a.zl{background:var(--y);color:#0B0D11}
+  .tile:last-child{grid-column:span 2}
+  .lk{grid-template-columns:minmax(0,1fr);gap:12px}
+  .stg{padding:34px 0 30px}
+  .bkw{margin:0 -3%}
+  .stg .hint{display:none}
+  .hs{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px}
+  .hs::before{inset:-6px}
+  .pop{position:static;width:auto;margin-top:10px}
+  .kl{max-height:none}
+  .kl li{padding:9px 14px}
+}
+
+/* spec */
+.spec{display:grid;gap:0}
+.spec div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.spec div b{color:var(--mute);font-weight:600}
+.note{background:var(--card);border-left:3px solid var(--y);padding:14px 16px;font-size:14px;margin-top:16px}
+@media(max-width:900px){.phones{grid-template-columns:minmax(0,375px);justify-content:center}.stage{height:520px}}
+@media(max-width:600px){.desk{display:none}.spec div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F3F7"/><stop offset="1" stop-color="#8E949E"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE14D"/><stop offset="1" stop-color="#C99A00"/></linearGradient>
+  </defs>
+  <symbol id="disc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="url(#chrome)"/><g fill="#16181D"><circle cx="50" cy="14" r="4"/><circle cx="50" cy="86" r="4"/><circle cx="14" cy="50" r="4"/><circle cx="86" cy="50" r="4"/><circle cx="25" cy="25" r="4"/><circle cx="75" cy="75" r="4"/><circle cx="75" cy="25" r="4"/><circle cx="25" cy="75" r="4"/></g><circle cx="50" cy="50" r="22" fill="url(#gold)"/><circle cx="50" cy="50" r="9" fill="#16181D"/><path d="M78 26 q14 24 0 48 l-10 -6 q10 -18 0 -36z" fill="#E10600"/></symbol>
+  <symbol id="shock" viewBox="0 0 100 100"><rect x="42" y="4" width="16" height="16" rx="3" fill="url(#chrome)"/><rect x="45" y="18" width="10" height="68" fill="#C9CDD4"/><path d="M30 26h40M30 34h40M30 42h40M30 50h40M30 58h40M30 66h40M30 74h40" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/><rect x="36" y="80" width="28" height="16" rx="4" fill="url(#chrome)"/><rect x="62" y="30" width="10" height="34" rx="3" fill="#E10600"/></symbol>
+  <symbol id="pipe" viewBox="0 0 100 100"><path d="M6 72 q14 -2 22 -14" fill="none" stroke="#8E949E" stroke-width="7" stroke-linecap="round"/><rect x="24" y="30" width="62" height="30" rx="15" transform="rotate(-18 55 45)" fill="url(#chrome)"/><ellipse cx="86" cy="34" rx="7" ry="14" transform="rotate(-18 86 34)" fill="#16181D" stroke="url(#gold)" stroke-width="3"/></symbol>
+  <symbol id="wheel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#111317" stroke="#2a2d33" stroke-width="6"/><circle cx="50" cy="50" r="36" fill="none" stroke="url(#gold)" stroke-width="4"/><g stroke="url(#chrome)" stroke-width="6" stroke-linecap="round"><path d="M50 50 L50 16"/><path d="M50 50 L82 40"/><path d="M50 50 L70 78"/><path d="M50 50 L30 78"/><path d="M50 50 L18 40"/></g><circle cx="50" cy="50" r="9" fill="url(#chrome)"/></symbol>
+  <symbol id="wrench2" viewBox="0 0 100 100"><path d="M64 10a24 24 0 0 0-22 32L12 72a10 10 0 0 0 14 14l30-30a24 24 0 0 0 32-22l-14 8-12-8V20z" fill="url(#chrome)"/><circle cx="19" cy="79" r="4" fill="#16181D"/><path d="M40 60l-8 8" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/></symbol>
+  <symbol id="bolt" viewBox="0 0 100 100"><path d="M30 8h40l12 20-12 20H30L18 28z" fill="url(#chrome)"/><path d="M38 20h24l6 8-6 8H38l-6-8z" fill="#9CA3AF"/><rect x="40" y="46" width="20" height="46" rx="3" fill="url(#gold)"/><path d="M40 54h20M40 62h20M40 70h20M40 78h20M40 86h20" stroke="#8a6a00" stroke-width="2.5"/></symbol>
+  <symbol id="rack" viewBox="0 0 100 100"><path d="M10 40h70q10 0 10 10v6H10z" fill="url(#chrome)"/><path d="M20 40v-10h50l10 10" fill="none" stroke="url(#chrome)" stroke-width="6" stroke-linejoin="round"/><path d="M26 56l14 34M70 56l-6 34" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/><path d="M14 48h72" stroke="#16181D" stroke-width="2"/></symbol>
+  <symbol id="grab" viewBox="0 0 100 100"><path d="M10 70 C20 30 60 20 88 34" fill="none" stroke="url(#chrome)" stroke-width="12" stroke-linecap="round"/><path d="M10 70 C20 30 60 20 88 34" fill="none" stroke="#16181D" stroke-width="3" stroke-dasharray="2 10"/><path d="M30 46l8 40M64 32l4 52" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/></symbol>
+  <symbol id="lamp" viewBox="0 0 100 100"><path d="M4 50l30-18v36z" fill="#FFD000" opacity=".25"/><ellipse cx="56" cy="50" rx="30" ry="34" fill="url(#chrome)"/><ellipse cx="54" cy="50" rx="22" ry="26" fill="#16181D"/><circle cx="54" cy="50" r="14" fill="url(#gold)"/><circle cx="50" cy="46" r="5" fill="#fff"/><path d="M84 50h12" stroke="#8E949E" stroke-width="8" stroke-linecap="round"/></symbol>
+  <symbol id="tool" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="url(#gold)" stroke-width="6"/><path d="M30 70 L62 38" stroke="url(#chrome)" stroke-width="12" stroke-linecap="round"/><circle cx="66" cy="34" r="12" fill="url(#chrome)"/><circle cx="66" cy="34" r="5" fill="#16181D"/></symbol>
+  <symbol id="bike" viewBox="0 0 400 220">
+    <ellipse cx="200" cy="210" rx="190" ry="8" fill="#000" opacity=".6"/>
+    <circle cx="80" cy="160" r="48" fill="#111317" stroke="#2a2d33" stroke-width="10"/><circle cx="80" cy="160" r="26" fill="url(#chrome)"/><circle cx="80" cy="160" r="20" fill="none" stroke="#E10600" stroke-width="5"/>
+    <circle cx="320" cy="160" r="48" fill="#111317" stroke="#2a2d33" stroke-width="10"/><circle cx="320" cy="160" r="26" fill="url(#chrome)"/><circle cx="320" cy="160" r="20" fill="none" stroke="#E10600" stroke-width="5"/>
+    <path d="M300 160 L262 66" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M120 150 C140 110 180 100 230 104 L262 78 L292 84 L272 112 C264 140 236 156 200 158 Z" style="fill:var(--bc,#D7DAE0)"/>
+    <path d="M120 150 C140 110 180 100 230 104 L240 112 C200 114 160 124 136 152 Z" style="fill:var(--bs,#9CA3AF)"/>
+    <path d="M60 104 C90 84 150 80 190 92 L178 104 C140 98 100 102 76 118 Z" fill="#15171c"/>
+    <path d="M170 108 L236 104 L224 120 L176 124 Z" fill="#FFD000"/>
+    <path d="M118 166 L196 166 L210 182 L130 182 Z" fill="url(#chrome)"/>
+    <path d="M256 60 L286 46 L296 52 L266 70 Z" fill="#2a2d33"/><path d="M286 50 l18 -8" stroke="#C9CDD4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M292 84 l16 4 l-8 12 l-14 -4z" fill="#fff" opacity=".85"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<section class="band carbon">
+  <div class="wrap">
+    <div class="lead">
+      <h1>Trang chủ DuyGiap Racing</h1>
+      <p class="mute">Toàn bộ trang chủ: header, 11 mục, footer và thanh dưới trên điện thoại. Mới thêm: mục "Soi đồ trên xe mẫu" (sau mục 7), khung mở sẵn ở mục này; cuộn lên xuống để xem hết. Các tab, bộ lọc, đếm ngược đều bấm thử được.</p>
+    </div>
+    <div class="desk">
+      <p class="lbl">Máy tính · thiết kế ở 1280px, thu nhỏ cho vừa khung</p>
+      <div class="dev"><div class="chrome"><i></i><i></i><i></i></div><div class="stage" data-f data-w="1280" data-jump></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap phones">
+    <div><p class="lbl">Điện thoại · toàn trang</p><div class="dev phone"><div class="stage" data-f data-jump></div></div></div>
+    <div><p class="lbl">Điện thoại · menu mở</p><div class="dev phone"><div class="stage open" data-f data-open></div></div></div>
+    <div>
+      <h2 style="margin-bottom:14px">Mục 4 đến 11 · footer</h2>
+      <div class="spec">
+        <div><b>4 · Bán chạy</b><span>Tab Bán chạy tuần · Mới về · Hợp xe đã chọn. Thẻ sản phẩm: ảnh, nhãn HOT hoặc -%, hãng, tên, "✓ Vừa [xe]", giá, đã bán, nút "Đặt qua Zalo". Máy tính 5 thẻ một hàng có mũi tên.</span></div>
+        <div><b>5 · Sale</b><span>Dải vàng "Sale sốc trong ngày" với đồng hồ đếm ngược tới 0 giờ. Thẻ có thanh "Đã bán x/y suất".</span></div>
+        <div><b>6 · Lọc nhanh</b><span>Cột trái chọn dòng phụ kiện, hàng tag chọn đúng 1 đặc điểm (Bình dầu, 8 cây, Ống tròn…), lưới 4 sản phẩm đổi theo.</span></div>
+        <div><b>7 · Xe đã độ</b><span>Tab phong cách: Racing, Đen nhám, Thái, Zin sang. Xe đầu tiên ô lớn, có đồ đã lắp, tổng chi phí và "Độ giống xe này".</span></div>
+        <div><b>7b · Soi đồ trên xe</b><span>Xe mẫu lớn có 8 điểm vàng nhấp nháy trên từng món (mâm, đĩa, phuộc, pô, đèn, tay lái, ốc, baga). Bấm điểm: hiện thẻ món kèm hãng, giá, "Xem chi tiết", "Bỏ khỏi bộ". Bên phải là danh sách cả bộ, bỏ tick món không lấy, tổng tiền tự tính, nút "Đặt cả bộ qua Zalo". Tab đổi xe mẫu. Điện thoại: thẻ món hiện ngay dưới xe, có dải chip số 1–8 để bấm.</span></div>
+        <div><b>8 · Dịch vụ</b><span>4 dịch vụ kèm giá, đặt lịch 3 bước, hotline, giờ mở cửa, nút "Đặt lịch qua Zalo" và "Chỉ đường".</span></div>
+        <div><b>9 · Cộng đồng</b><span>4 video TikTok dọc có lượt xem, khung Facebook với số theo dõi và đánh giá, 3 đánh giá của khách.</span></div>
+        <div><b>10 · Cẩm nang</b><span>3 bài viết và dải chữ thương hiệu màu xám (không làm trọng tâm).</span></div>
+        <div><b>11 · CTA cuối</b><span>Dải vàng "Chưa biết xe mình hợp đồ gì?", nút đen "Gửi ảnh xe qua Zalo", hotline.</span></div>
+        <div><b>Footer</b><span>Nền carbon, logo, hotline, giờ mở cửa, cột Mua sắm, Hỗ trợ, bản đồ.</span></div>
+        <div><b>Thanh dưới</b><span>Chỉ trên điện thoại, dính đáy màn hình: Gọi | Đặt qua Zalo.</span></div>
+      </div>
+      <p class="note">Cần shop gửi: ảnh sản phẩm thật, ảnh xe khách đã độ, link TikTok/Facebook, địa chỉ shop và đánh giá thật. Giá, lượt xem, số theo dõi trong khung là mẫu.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const LOGO="data:image/webp;base64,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";
+const XE=[["Vario 160","bike"],["SH 160","bike"],["Exciter 155","bike"],["Winner X","bike"],["NVX 155","bike"],["Air Blade","bike"],["Raider 150","bike"],["Vision","bike"]];
+const PK=[["Mâm","wheel"],["Phuộc","shock"],["Phanh, đĩa","disc"],["Pô","pipe"],["Ốc","tool"],["Cảng, baga","tool"],["Tay thắng","tool"],["Đèn","tool"]];
+const CLIPS=[["Lắp phuộc RCB cho Vario 160","0:08","shock"],["Độ full Exciter 155","0:10","bike"],["Thay mâm cho SH 160","0:07","wheel"]];
+const BIKES=[
+ {n:"Vario 160",h:"Honda",c:"#E9ECF1",d:"#9CA3AF",y:["2022","2023","2024","2025"],q:128},
+ {n:"SH 160",h:"Honda",c:"#2E3138",d:"#16181D",y:["2020–2022","2023–2025"],q:96},
+ {n:"Winner X",h:"Honda",c:"#C8102E",d:"#7d0a1d",y:["2019–2021","2022–2024"],q:84},
+ {n:"Air Blade 160",h:"Honda",c:"#5B6270",d:"#3a3f48",y:["2023","2024","2025"],q:72},
+ {n:"Vision",h:"Honda",c:"#F2E7D5",d:"#bfb39d",y:["2021–2025"],q:45},
+ {n:"Exciter 155",h:"Yamaha",c:"#1F4FBF",d:"#13306f",y:["2021","2022","2023","2024"],q:142},
+ {n:"NVX 155",h:"Yamaha",c:"#FFD000",d:"#b89500",y:["2021–2025"],q:67},
+ {n:"Raider 150",h:"Suzuki",c:"#1d1f23",d:"#0b0c0e",y:["2017–2025"],q:58},
+ {n:"Satria 150",h:"Suzuki",c:"#0F6FD1",d:"#0a4686",y:["2017–2025"],q:51}];
+const GROUPS=[["Mâm","wheel",.14,"1.850.000đ"],["Phuộc","shock",.12,"890.000đ"],["Pô","pipe",.1,"1.200.000đ"],["Phanh, đĩa","disc",.13,"450.000đ"],["Ốc titan","tool",.2,"35.000đ"],["Baga","tool",.06,"320.000đ"],["Cảng","tool",.07,"280.000đ"],["Đèn","tool",.11,"250.000đ"]];
+const CATS=[
+ {n:"Mâm",i:"wheel",t:320,k:.14,s:["Mâm RCB","Mâm 5 cây","Mâm đúc","Mâm căm"],c:"big hot"},
+ {n:"Phuộc",i:"shock",t:186,k:.12,s:["Phuộc RCB","Ohlins","YSS","Phuộc bình dầu"],c:"tall"},
+ {n:"Pô",i:"pipe",t:142,k:.1},
+ {n:"Phanh, đĩa",i:"disc",t:210,k:.13},
+ {n:"Ốc titan",i:"bolt",t:460,k:.2},
+ {n:"Baga",i:"rack",t:64,k:.06},
+ {n:"Cảng",i:"grab",t:58,k:.07},
+ {n:"Đèn",i:"lamp",t:120,k:.11}];
+const MORE=["Gương","Tay thắng","Bao tay","Gác chân","Dàn áo","Tem xe","Nhông sên dĩa","Đồ bảo hộ"];
+const PR=[["Phuộc RCB MB2 bình dầu","RCB","shock","2.350.000đ","2.650.000đ",312],["Mâm RCB 8 cây","RCB","wheel","4.900.000đ","",128],["Pô Kitaco ống tròn","Kitaco","pipe","1.650.000đ","1.900.000đ",96],["Đĩa thắng Brembo 260mm","Brembo","disc","1.450.000đ","",204],["Ốc titan GR5 đầu dù","DuyGiap","bolt","45.000đ","",1250],["Baga sau inox 304","DuyGiap","rack","420.000đ","490.000đ",88],["Cảng sau CNC","Rizoma","grab","690.000đ","",54],["Đèn trợ sáng L4X","L4X","lamp","850.000đ","990.000đ",143]];
+const SALE=[["Phuộc YSS G-Sport","YSS","shock","1.890.000đ","2.450.000đ",34,50],["Mâm đúc 5 cây","RCB","wheel","2.990.000đ","3.600.000đ",12,20],["Pô Takegawa","Takegawa","pipe","1.290.000đ","1.700.000đ",41,60],["Bộ ốc titan dàn áo","DuyGiap","bolt","390.000đ","520.000đ",88,100],["Đèn bi cầu mini","L4X","lamp","650.000đ","890.000đ",19,40],["Heo dầu 4 piston","RCB","disc","1.150.000đ","1.450.000đ",27,30]];
+const FT={"Phuộc":{i:"shock",a:["Bình dầu","Chỉnh độ cứng","Ty vàng","Dài 330mm"]},"Mâm":{i:"wheel",a:["8 cây","5 cây","Đúc","Căm"]},"Pô":{i:"pipe",a:["Ống tròn","Ống vuông","Full titan"]},"Phanh, đĩa":{i:"disc",a:["Đĩa 260mm","Đĩa 220mm","Heo 4 piston"]},"Ốc titan":{i:"bolt",a:["Đầu dù","Đầu trụ","Xanh lửa","Vàng"]}};
+const BLD=[{n:"Vario 160 Racing",o:"Anh Tuấn · Q.12",st:"Racing",c:"#E9ECF1",d:"#9CA3AF",cost:"18.500.000đ",p:["Phuộc RCB","Mâm 8 cây","Pô Kitaco","Đĩa Brembo"]},{n:"Exciter 155 đen nhám",o:"Anh Long · Bình Dương",st:"Đen nhám",c:"#2E3138",d:"#16181D",cost:"12.800.000đ",p:["Mâm đúc","Ốc titan"]},{n:"Winner X kiểng Thái",o:"Anh Phát · Thủ Đức",st:"Thái",c:"#C8102E",d:"#7d0a1d",cost:"9.600.000đ",p:["Baga","Tem Thái"]},{n:"SH 160 zin sang",o:"Chị Ngọc · Q.7",st:"Zin sang",c:"#F2E7D5",d:"#bfb39d",cost:"6.900.000đ",p:["Đèn L4X","Gương"]},{n:"NVX 155 Racing",o:"Anh Khoa · Q.Gò Vấp",st:"Racing",c:"#FFD000",d:"#b89500",cost:"15.200.000đ",p:["Phuộc YSS","Pô"]},{n:"Air Blade 160 đen nhám",o:"Anh Vũ · Q.Bình Tân",st:"Đen nhám",c:"#5B6270",d:"#3a3f48",cost:"7.400.000đ",p:["Ốc titan","Đèn L4X"]}];
+const SVC=[["wrench2","Lắp đồ miễn phí","Mua đồ tại shop, lắp ngay 15–45 phút","Miễn phí"],["bike","Độ full theo yêu cầu","Lên phong cách, báo giá trọn gói","Báo giá"],["shock","Bảo dưỡng phuộc, thắng","Thay nhớt phuộc, vệ sinh heo dầu","từ 150.000đ"],["bolt","Thay ốc titan dàn áo","Thay trọn bộ, giữ nguyên tem","từ 200.000đ"]];
+const TT=[["Lắp phuộc RCB cho Vario 160 trong 20 phút","125K","#E9ECF1"],["Exciter 155 lên full đen nhám","98K","#2E3138"],["Test pô Kitaco: tiếng có lớn?","210K","#1F4FBF"],["Thay mâm 8 cây cho SH 160","76K","#F2E7D5"]];
+const RV=[["Lắp phuộc cho Vario mất 20 phút, thợ chỉnh lại độ cứng theo cân nặng mình. Đi êm hẳn.","Minh Hoàng","Vario 160 · Q.12"],["Đặt qua Zalo, gửi ảnh xe là được tư vấn mâm hợp màu. Ship COD ra Đà Nẵng 2 ngày.","Quốc Bảo","Exciter 155 · Đà Nẵng"],["Ốc titan đúng hàng GR5, giá mềm hơn chỗ khác. Bảo hành có phiếu rõ ràng.","Thanh Tâm","Winner X · Bình Dương"]];
+const BL=[["Chọn phuộc cho Vario 160: RCB hay YSS?","So sánh","shock",6],["Mâm 8 cây có làm xe nặng hơn không?","Hỏi đáp","wheel",4],["Ốc titan GR5 thật và giả khác nhau thế nào","Mẹo","bolt",5]];
+const pcard=(x,sale,fit)=>{const pct=x[4]?Math.round((1-parseInt(x[3].replace(/\D/g,""))/parseInt(x[4].replace(/\D/g,"")))*100):0;
+  return `<div class="pc"><span class="pim">${ico(x[2])}</span>${pct?`<span class="bd">-${pct}%</span>`:(x[5]>200?`<span class="bd h">HOT</span>`:"")}<button class="lv" type="button" aria-label="Lưu">♡</button><div class="in"><span class="br">${x[1]}</span><b>${x[0]}</b><span class="pfit">Vừa ${fit||"Vario 160"}</span><span class="pr"><em>${x[3]}</em>${x[4]?`<s>${x[4]}</s>`:""}</span>${sale?`<span class="bar"><i style="width:${Math.round(x[5]/x[6]*100)}%"></i></span><span class="sold">Đã bán ${x[5]}/${x[6]} suất</span>`:`<span class="sold">Đã bán ${x[5].toLocaleString("vi-VN")}</span>`}<a class="zb" href="#"><i class="zi">Z</i>Đặt qua Zalo</a></div></div>`};
+const HS=[["Mâm sau","wheel",80,160],["Đĩa + heo dầu","disc",332,148],["Phuộc trước","shock",283,114],["Pô","pipe",168,176],["Đèn pha","lamp",302,92],["Tay lái, gương","grab",291,49],["Ốc titan dàn áo","bolt",214,112],["Baga sau","rack",70,100]];
+const LOOKS=[
+ {n:"Vario 160 Racing",c:"#E9ECF1",d:"#9CA3AF",st:"Racing · Anh Tuấn, Q.12",p:[["Mâm RCB 8 cây","RCB",4900000],["Đĩa Brembo 260 + heo 4 piston","Brembo",2600000],["Phuộc RCB MB2 bình dầu","RCB",2350000],["Pô Kitaco ống tròn","Kitaco",1650000],["Đèn bi cầu mini","L4X",650000],["Tay lái CNC + gương gù","Rizoma",890000],["Bộ ốc titan GR5 dàn áo","DuyGiap",390000],["Baga sau inox 304","DuyGiap",420000]]},
+ {n:"Exciter 155 đen nhám",c:"#2E3138",d:"#16181D",st:"Đen nhám · Anh Long, Bình Dương",p:[["Mâm đúc 5 cây đen","RCB",2990000],["Đĩa RCB 220 + heo","RCB",1450000],["Phuộc YSS G-Sport","YSS",1890000],["Pô Takegawa","Takegawa",1290000],["Đèn trợ sáng L4X","L4X",850000],["Gương chiếu hậu CNC","Rizoma",590000],["Ốc titan đen","DuyGiap",320000],["Cảng sau CNC","Rizoma",690000]]},
+ {n:"SH 160 zin sang",c:"#F2E7D5",d:"#bfb39d",st:"Zin sang · Chị Ngọc, Q.7",p:[["Mâm zin sơn lại","DuyGiap",1200000],["Đĩa Frando 260","Frando",950000],["Phuộc Ohlins chính hãng","Ohlins",8900000],["Ống pô inox bọc","DuyGiap",450000],["Đèn LED trợ sáng","L4X",650000],["Gương tròn chrome","Rizoma",520000],["Ốc titan vàng","DuyGiap",360000],["Baga giữa gập","DuyGiap",380000]]}];
+const vnd=v=>v.toLocaleString("vi-VN")+"đ";
+const MENU=[["Đồ theo xe","Chọn xe, xem đồ lắp được","bike"],["Phụ kiện","Mâm, ốc, cảng, baga, phuộc…","wheel"],["Xe khách đã độ","Mẫu, giá và phong cách","bike"],["Dịch vụ","Lắp, độ full, bảo dưỡng","tool"],["Sale","Giá tốt, có hạn","disc"],["Cẩm nang","Mẹo chọn đồ cho xe","shock"],["Liên hệ","Địa chỉ, giờ mở cửa","pipe"]];
+const ico=(id,c="")=>`<svg viewBox="0 0 ${id==="bike"?"400 220":"100 100"}" ${c}><use href="#${id}"/></svg>`;
+const mega=(arr,all)=>`<div class="mega">${arr.map(x=>`<a href="#">${ico(x[1])}${x[0]}</a>`).join("")}<a class="all" href="#">${all} →</a></div>`;
+const tpl=open=>`
+<div class="scr">
+  <div class="topbar"><span>Lắp miễn phí tại shop</span><span class="d2">Ship COD toàn quốc</span><span class="d2">Bảo hành chính hãng</span><span>Hotline <b>0969 689 093</b></span></div>
+  <header class="hd cf">
+    <div class="hd-in">
+      <button class="ib burger only-m lead-m" type="button" aria-label="Mở menu" data-burger><i></i><i></i><i></i></button>
+      <a class="logo" href="#" aria-label="DuyGiap Racing Store, trang chủ"><img src="${LOGO}" alt="DuyGiap Racing Store"></a>
+      <nav class="nav" aria-label="Menu chính">
+        <div><a class="it on" href="#">Đồ theo xe ▾</a>${mega(XE,"Xem tất cả dòng xe")}</div>
+        <div><a class="it" href="#">Phụ kiện ▾</a>${mega(PK,"Xem tất cả phụ kiện")}</div>
+        <div><a class="it" href="#">Xe đã độ</a></div>
+        <div><a class="it" href="#">Dịch vụ</a></div>
+        <div><a class="it" href="#">Sale <span class="hot">HOT</span></a></div>
+      </nav>
+      <div class="act">
+        <label class="srch"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><input type="search" placeholder="Tìm phuộc, mâm, pô…" aria-label="Tìm sản phẩm"></label>
+        <a class="tel" href="#"><small>Hotline</small><b>0969 689 093</b></a>
+        <a class="btn only-d" href="#">Zalo</a>
+        <button class="ib only-m" type="button" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></button>
+        <button class="ib burger only-d" type="button" aria-label="Mở menu" data-burger><i></i><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <section class="hero" data-hero>
+    <div class="vid"><div class="speed">${Array.from({length:9},(_,k)=>`<i style="top:${8+k*10}%;width:${120+(k*53)%220}px;animation-delay:-${(k*0.37).toFixed(2)}s;animation-duration:${1.2+(k%4)*0.35}s"></i>`).join("")}</div>${ico("bike",'class="bk"')}<span class="tag" data-cliptag>Video: ${CLIPS[0][0]}</span></div>
+    <div class="shade"></div>
+    <div class="stripes"><b></b><b></b><b></b></div>
+    <button class="mute-b" type="button" aria-label="Bật âm thanh" data-mute><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l4 6M21 9l-4 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-x/></svg></button>
+    <div class="h-copy">
+      <span class="kick">Đồ chơi xe máy chính hãng</span>
+      <h2>Đồ chơi chính hãng cho <span>đúng chiếc xe</span> của bạn</h2>
+      <p>Phuộc, mâm, pô, phanh, ốc, baga… lắp miễn phí tại shop, bảo hành theo hãng.</p>
+      <div class="ctas"><a class="btn" href="#">Chọn xe của bạn</a><a class="btn btn-o" href="#"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Xem video lắp đặt</a></div>
+    </div>
+    <div class="clips"><b class="t">Đang phát</b>${CLIPS.map((c,k)=>`<button class="clip${k?"":" on"}" type="button" data-k="${k}"><span class="th">${ico(c[2])}</span><span>${c[0]}<small>${c[1]}</small></span></button>`).join("")}</div>
+    <div class="usp">
+      <div><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Chính hãng 100%</b><small>Có tem, hoá đơn</small></span></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg><span><b>Bảo hành theo hãng</b><small>Đổi mới nếu lỗi</small></span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Lắp miễn phí</b><small>Tại shop, lấy liền</small></span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg><span><b>Ship COD</b><small>Toàn quốc</small></span></div>
+    </div>
+  </section>
+  <section class="sx" data-sx>
+    <div class="sx-hd">
+      <div><div class="ttl">Bước 1</div><h2>Chọn xe của bạn</h2><p>Chọn đúng dòng xe đang đi, web chỉ hiện đồ chơi lắp vừa xe đó.</p></div>
+      <div class="tabs" role="tablist">${["Tất cả","Honda","Yamaha","Suzuki"].map((t,k)=>`<button class="tab${k?"":" on"}" type="button" role="tab" data-b="${t}">${t}</button>`).join("")}</div>
+    </div>
+    <div class="rail-w"><button class="arw l" type="button" aria-label="Xe trước" data-arw="-1">‹</button><div class="rail" data-rail></div><button class="arw r" type="button" aria-label="Xe sau" data-arw="1">›</button></div>
+    <div class="res cf" data-res></div>
+  </section>
+  <section class="ct" data-cat>
+    <div class="ct-hd">
+      <div><div class="ttl">Danh mục</div><h2>Đồ chơi theo nhóm</h2><p>Mâm, phuộc, pô, ốc, cảng, baga… chọn nhóm là ra đủ mẫu, giá và hãng.</p></div>
+      <button class="fit-sw" type="button" aria-pressed="true" data-fit><span class="sw"></span><span>Chỉ đồ lắp vừa <em data-fitn>Vario 160</em><small>Tắt để xem toàn bộ cửa hàng</small></span></button>
+    </div>
+    <div class="bento" data-bento></div>
+    <div class="ct-more"><b>Nhóm khác</b>${MORE.map(m=>`<a href="#">${m}</a>`).join("")}<a class="all" href="#">Tất cả danh mục →</a></div>
+  </section>
+  <section class="sec" data-hot>
+    <div class="sh"><div><div class="ttl">Đang hot</div><h2>Sản phẩm bán chạy</h2><p>Món được khách đặt nhiều nhất tuần này, có sẵn tại shop.</p></div>
+      <div class="tabs2" role="tablist">${["Bán chạy tuần","Mới về","Hợp Vario 160"].map((t,k)=>`<button class="tab${k?"":" on"}" type="button" role="tab" data-ht="${k}">${t}</button>`).join("")}</div></div>
+    <div class="rail-w"><button class="arw l" type="button" aria-label="Trước" data-g="-1">‹</button><div class="rail2" data-hrail></div><button class="arw r" type="button" aria-label="Sau" data-g="1">›</button></div>
+  </section>
+  <section class="sec sale cf">
+    <div class="sale-hd"><div><h2>Sale sốc trong ngày</h2><p>Giá chỉ áp dụng đến hết hôm nay hoặc khi hết suất.</p></div>
+      <div class="cd" data-cd><small>Kết thúc sau</small><span data-h>00</span><b>:</b><span data-m>00</span><b>:</b><span data-s>00</span></div></div>
+    <div class="rail-w"><div class="rail2">${SALE.map(x=>pcard(x,1)).join("")}</div></div>
+  </section>
+  <section class="sec alt" data-flt>
+    <div class="sh"><div><div class="ttl">Lọc nhanh</div><h2>Tìm theo đặc điểm</h2><p>Chọn dòng phụ kiện, bấm một đặc điểm là ra đúng mẫu cần tìm.</p></div><a class="more" href="#">Bộ lọc đầy đủ →</a></div>
+    <div class="flt"><div class="fg" data-fg>${Object.keys(FT).map((g,k)=>`<button type="button" class="${k?"":"on"}" data-g2="${g}">${ico(FT[g].i)}${g}</button>`).join("")}</div>
+      <div><div class="atags" data-at></div><div class="fres" data-fr></div></div></div>
+  </section>
+  <section class="sec" data-bld>
+    <div class="sh"><div><div class="ttl">Xe khách đã độ</div><h2>Độ tại DuyGiap</h2><p>Xe thật của khách, kèm phong cách, đồ đã lắp và tổng chi phí.</p></div>
+      <div class="tabs2">${["Tất cả","Racing","Đen nhám","Thái","Zin sang"].map((t,k)=>`<button class="tab${k?"":" on"}" type="button" data-st="${t}">${t}</button>`).join("")}</div></div>
+    <div class="bld" data-bgrid></div>
+  </section>
+  <section class="sec look" data-look>
+    <div class="sh"><div><div class="ttl">Soi đồ trên xe</div><h2>Xe mẫu lắp gì, giá bao nhiêu?</h2><p>Bấm vào từng điểm vàng trên xe để xem đúng món phụ kiện, hãng và giá. Chọn món muốn lấy rồi đặt cả bộ qua Zalo.</p></div>
+      <div class="tabs2">${LOOKS.map((l,k)=>`<button class="tab${k?"":" on"}" type="button" data-lk="${k}">${l.n}</button>`).join("")}</div></div>
+    <div class="lk">
+      <div><div class="stg"><span class="tagx" data-lkt></span><span class="hint">Bấm điểm vàng để xem món</span><div class="bkw" data-bkw></div></div>
+        <div class="strip" data-strip></div></div>
+      <div class="kit"><div class="kit-h"><h3 data-kn></h3><small data-ks></small></div><ul class="kl" data-kl></ul>
+        <div class="kit-f"><div class="tt2"><span data-kc></span><b data-kt></b></div><a class="btn" href="#"><i class="zi">Z</i>Đặt cả bộ qua Zalo</a><small>Lắp miễn phí tại shop · Bảo hành theo hãng</small></div></div>
+    </div>
+  </section>
+  <section class="sec alt">
+    <div class="svc cf">
+      <div class="svc-l"><div class="ttl">Dịch vụ tại shop</div><h2>Lắp tại shop, lấy liền</h2><p>Thợ lắp chuyên từng dòng xe, đồ lắp xong chạy thử mới giao.</p>
+        ${SVC.map(v=>`<div class="sv"><span class="i">${ico(v[0])}</span><span><b>${v[1]}</b><small>${v[2]}</small></span><em>${v[3]}</em></div>`).join("")}</div>
+      <div class="svc-r"><h3 style="font-size:22px">Đặt lịch 3 bước</h3>
+        <div class="steps"><div><span><b>Gửi ảnh xe + món muốn lắp</b><small>Qua Zalo, thợ báo giá và thời gian</small></span></div><div><span><b>Chọn giờ tới shop</b><small>Giữ chỗ, không phải chờ</small></span></div><div><span><b>Lắp xong, chạy thử, thanh toán</b><small>Bảo hành theo hãng, có phiếu</small></span></div></div>
+        <div class="addr"><span>Hotline · Zalo</span><b>0969 689 093</b><span>Mở cửa 8:00 – 21:00, cả Chủ nhật</span><span class="mute">Địa chỉ shop: (shop cập nhật)</span></div>
+        <div class="ctas"><a class="btn" href="#"><i class="zi">Z</i>Đặt lịch qua Zalo</a><a class="btn btn-o" href="#">Chỉ đường</a></div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sh"><div><div class="ttl">Cộng đồng</div><h2>Xem DuyGiap lắp đồ</h2><p>Video lắp thực tế trên TikTok, Facebook và đánh giá của khách.</p></div><a class="more" href="#">Kênh TikTok →</a></div>
+    <div class="soc2"><div class="tt">${TT.map(v=>`<a class="tv" href="#"><svg class="b" viewBox="0 0 400 220" style="--bc:${v[2]};--bs:#3a3f48"><use href="#bike"/></svg><span class="vw">▶ ${v[1]}</span><span class="pl"></span><p>${v[0]}</p><small>@duygiapracing</small></a>`).join("")}</div>
+      <div class="fb"><div class="ph"><span class="av"><img src="${LOGO}" alt=""></span><span><b>DuyGiap Racing Store</b><small>Đồ chơi xe máy chính hãng</small></span></div>
+        <div class="nums"><div><b>48K</b><span>Theo dõi FB</span></div><div><b>126K</b><span>TikTok</span></div><div><b>4.9★</b><span>1.2K đánh giá</span></div></div>
+        <p class="mute" style="font-size:14px">Mỗi ngày lên video lắp đồ mới, livestream tối thứ 7.</p>
+        <div class="chs"><a href="#">Facebook</a><a href="#">TikTok</a><a href="#">YouTube</a></div></div></div>
+    <div class="rv">${RV.map(r=>`<div class="rc"><span class="st">★★★★★</span><p>${r[0]}</p><span class="who"><i>${r[1][0]}</i><span>${r[1]}<small>${r[2]}</small></span></span></div>`).join("")}</div>
+  </section>
+  <section class="sec alt">
+    <div class="sh"><div><div class="ttl">Cẩm nang</div><h2>Mẹo chọn đồ cho xe</h2></div><a class="more" href="#">Tất cả bài viết →</a></div>
+    <div class="blog">${BL.map(b=>`<a class="ar" href="#"><span class="aim"><span>${b[1]}</span>${ico(b[2])}</span><span class="ai"><h3>${b[0]}</h3><small>${b[3]} phút đọc</small></span></a>`).join("")}</div>
+    <div class="brands"><b>Thương hiệu phân phối</b>${["RCB","Ohlins","YSS","Brembo","Kitaco","Takegawa","Daytona","Rizoma","Nitron"].map(x=>`<span>${x}</span>`).join("")}</div>
+  </section>
+  <section class="fcta">
+    <div class="fcta-in"><div><h2>Chưa biết xe mình hợp đồ gì?</h2><p>Gửi ảnh xe qua Zalo, thợ tư vấn trong 5 phút, báo giá trọn gói kèm phí lắp.</p>
+      <div class="fsteps"><span>1 · Chụp xe</span><span>2 · Gửi Zalo</span><span>3 · Nhận báo giá</span></div></div>
+      <div class="fbtns"><a class="btn-k" href="#"><i class="zi">Z</i>Gửi ảnh xe qua Zalo</a><div class="hl">Hoặc gọi <b>0969 689 093</b></div></div></div>
+  </section>
+  <footer class="ft cf">
+    <div class="ft-in">
+      <div><img src="${LOGO}" alt="DuyGiap Racing Store"><p>Đồ chơi xe máy chính hãng, lắp miễn phí tại shop, ship COD toàn quốc.</p>
+        <div class="ct2"><span>Hotline · Zalo</span><b>0969 689 093</b><span>Mở cửa 8:00 – 21:00 mỗi ngày</span><span>Địa chỉ: (shop cập nhật)</span></div></div>
+      <div><h4>Mua sắm</h4><ul><li><a href="#">Đồ theo xe</a></li><li><a href="#">Phụ kiện</a></li><li><a href="#">Sale HOT</a></li><li><a href="#">Xe khách đã độ</a></li><li><a href="#">Cẩm nang</a></li></ul></div>
+      <div><h4>Hỗ trợ</h4><ul><li><a href="#">Chính sách bảo hành</a></li><li><a href="#">Đổi trả</a></li><li><a href="#">Vận chuyển, COD</a></li><li><a href="#">Hướng dẫn đặt qua Zalo</a></li></ul></div>
+      <div><h4>Đường tới shop</h4><div class="map">Bản đồ Google Maps</div></div>
+    </div>
+    <div class="ft-b"><span>© 2026 DuyGiap Racing Store</span><span>Facebook · TikTok · YouTube</span></div>
+  </footer>
+  <div class="mbar"><a class="call" href="#"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Gọi</a><a class="zl" href="#"><i class="zi">Z</i>Đặt qua Zalo</a></div>
+</div>
+<div class="ov cf" role="dialog" aria-label="Menu">
+  <div class="ov-l">
+    <div class="ov-top"><img src="${LOGO}" alt="DuyGiap Racing Store"><button class="ib" type="button" aria-label="Đóng menu" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="pick"><b>Xe của bạn</b><div class="chips">${XE.map((x,i)=>`<button class="chip${i===0?" on":""}" type="button">${x[0]}</button>`).join("")}</div></div>
+    <ul class="big">${MENU.map((m,i)=>`<li><a href="#" data-i="${i}" class="${i===0?"on":""}">${m[0]}<span>${m[1]}</span></a></li>`).join("")}</ul>
+    <div class="ov-ft"><a class="btn" href="#">Đặt qua Zalo</a><a class="tel" href="#"><small>Hotline</small><b>0969 689 093</b></a><div class="soc"><a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="TikTok">TT</a><a href="#" aria-label="YouTube">YT</a></div></div>
+  </div>
+  <div class="ov-r">${ico("bike",'data-pic')}<p data-cap>${MENU[0][0]}<small>${MENU[0][1]}</small></p></div>
+</div>`;
+
+document.querySelectorAll("[data-f]").forEach(f=>{
+  if(f.hasAttribute("data-w")){
+    f.innerHTML=`<div class="fit">${tpl(false)}</div>`;
+    const fit=f.querySelector(".fit"),W=+f.dataset.w;
+    const sizeIt=()=>{const s=Math.min(1,f.clientWidth/W);fit.style.width=W+"px";fit.style.height=(f.clientHeight/s)+"px";fit.style.transform=`scale(${s})`};
+    const fitRO=new ResizeObserver(sizeIt);fitRO.observe(f);sizeIt();
+  } else f.innerHTML=tpl(f.hasAttribute("data-open"));
+  const scr=f.querySelector(".scr");
+  const onScroll=()=>f.classList.toggle("shrink",scr.scrollTop>40);
+  scr.addEventListener("scroll",onScroll,{passive:true});
+  f.querySelectorAll("[data-burger]").forEach(b=>b.addEventListener("click",()=>f.classList.add("open")));
+  f.querySelector("[data-close]").addEventListener("click",()=>f.classList.remove("open"));
+  f.addEventListener("keydown",e=>{if(e.key==="Escape")f.classList.remove("open")});
+  const pic=f.querySelector("[data-pic]"),cap=f.querySelector("[data-cap]"),links=f.querySelectorAll(".big a");
+  const pickItem=a=>{const m=MENU[+a.dataset.i];links.forEach(l=>l.classList.toggle("on",l===a));
+    pic.setAttribute("viewBox",m[2]==="bike"?"0 0 400 220":"0 0 100 100");pic.innerHTML=`<use href="#${m[2]}"/>`;
+    cap.innerHTML=`${m[0]}<small>${m[1]}</small>`;};
+  links.forEach(a=>{a.addEventListener("mouseenter",()=>pickItem(a));a.addEventListener("focus",()=>pickItem(a));a.addEventListener("click",e=>e.preventDefault())});
+  f.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>f.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c))));
+  f.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+  const sx=f.querySelector("[data-sx]");
+  if(sx){
+    const rail=sx.querySelector("[data-rail]"),res=sx.querySelector("[data-res]");
+    let brand="Tất cả",sel="Vario 160",yr=0;
+    try{sel=localStorage.getItem("dg-xe")||sel}catch(e){}
+    const bikeSvg=b=>`<svg viewBox="0 0 400 220" style="--bc:${b.c};--bs:${b.d}"><use href="#bike"/></svg>`;
+    const drawRail=()=>{const list=BIKES.filter(b=>brand==="Tất cả"||b.h===brand);
+      rail.innerHTML=list.map(b=>`<button class="bk${b.n===sel?" on":""}" type="button" data-n="${b.n}" aria-pressed="${b.n===sel}"><span class="im">${bikeSvg(b)}</span><b>${b.n}</b><small>${b.h} · ${b.q} món</small></button>`).join("")+`<button class="bk" type="button" data-zalo><span class="im" style="color:var(--y);font:italic 800 40px Saira,sans-serif">?</span><b>Xe khác?</b><small>Gửi ảnh xe qua Zalo</small></button>`;};
+    const drawRes=()=>{const b=BIKES.find(x=>x.n===sel)||BIKES[0];
+      res.innerHTML=`<div class="res-l"><div class="big-b">${bikeSvg(b)}</div><h3>${b.n}<small>${b.h} · ${b.q} món lắp vừa</small></h3><div class="yrs">${b.y.map((y,k)=>`<button class="yr${k===yr?" on":""}" type="button" data-y="${k}">Đời ${y}</button>`).join("")}</div><a class="btn" href="#">Xem tất cả ${b.q} món cho ${b.n}</a></div>
+      <div class="res-r"><div class="rt"><b>Phụ kiện cho ${b.n} đời ${b.y[yr]||b.y[0]}</b><span>8 nhóm</span></div>${GROUPS.map(g=>`<a class="gp" href="#"><span class="i">${ico(g[1])}</span><span><b>${g[0]}</b><small>${Math.max(3,Math.round(b.q*g[2]))} món · từ <em>${g[3]}</em></small></span></a>`).join("")}</div>`;
+      res.classList.remove("flash");void res.offsetWidth;res.classList.add("flash");
+      res.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener("click",e=>e.preventDefault()));};
+    rail.addEventListener("click",e=>{const c=e.target.closest(".bk");if(!c||c.hasAttribute("data-zalo"))return;sel=c.dataset.n;yr=0;try{localStorage.setItem("dg-xe",sel)}catch(x){}f.dispatchEvent(new CustomEvent("xe",{detail:sel}));
+      rail.querySelectorAll(".bk").forEach(x=>{const on=x.dataset.n===sel;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});drawRes();
+      f.querySelectorAll(".chip").forEach(ch=>ch.classList.toggle("on",ch.textContent.trim()===sel.split(" ")[0]+" "+(sel.split(" ")[1]||"")));});
+    res.addEventListener("click",e=>{const y=e.target.closest(".yr");if(!y)return;yr=+y.dataset.y;drawRes()});
+    sx.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{brand=t.dataset.b;sx.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));drawRail()}));
+    sx.querySelectorAll("[data-arw]").forEach(a=>a.addEventListener("click",()=>rail.scrollBy({left:+a.dataset.arw*rail.clientWidth*.66,behavior:"smooth"})));
+    drawRail();drawRes();
+    if(f.hasAttribute("data-jump"))f.querySelector(".scr").scrollTop=sx.offsetTop-80;
+  }
+  const ct=f.querySelector("[data-cat]");
+  if(ct){
+    const bento=ct.querySelector("[data-bento]"),sw=ct.querySelector("[data-fit]"),fn=ct.querySelector("[data-fitn]");
+    let xe="Vario 160",only=true;
+    try{xe=localStorage.getItem("dg-xe")||xe}catch(e){}
+    const drawCat=()=>{const b=BIKES.find(x=>x.n===xe)||BIKES[0];fn.textContent=b.n;
+      bento.innerHTML=CATS.map((c,k)=>{const n=only?Math.max(3,Math.round(b.q*c.k)):c.t;
+        return `<a class="tile ${c.c||""}" href="#"><span class="no">${String(k+1).padStart(2,"0")}</span><h3>${c.n}</h3><span class="n"><b>${n}</b> sản phẩm${only&&c.s?`<span class="v"> vừa ${b.n}</span>`:""}</span>${c.s?`<span class="subs">${c.s.map(x=>`<span>${x}</span>`).join("")}</span>`:""}<span class="pic">${ico(c.i)}</span><span class="go"><i>→</i><span>Xem nhóm</span></span></a>`}).join("");
+      bento.classList.remove("flash");void bento.offsetWidth;bento.classList.add("flash");
+      bento.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));};
+    sw.addEventListener("click",()=>{only=!only;sw.setAttribute("aria-pressed",only);drawCat()});
+    f.addEventListener("xe",e=>{xe=e.detail;drawCat()});
+    drawCat();
+  }
+  const hot=f.querySelector("[data-hot]");
+  if(hot){const hr=hot.querySelector("[data-hrail]");
+    const order=[[0,1,2,3,4,5,6,7],[6,7,5,2,1,0,3,4],[0,1,3,4,2,5,7,6]];
+    const dh=k=>{hr.innerHTML=order[k].map(i=>pcard(PR[i],0)).join("");hr.scrollLeft=0};
+    hot.querySelectorAll("[data-ht]").forEach(t=>t.addEventListener("click",()=>{hot.querySelectorAll("[data-ht]").forEach(x=>x.classList.toggle("on",x===t));dh(+t.dataset.ht)}));dh(0);}
+  f.querySelectorAll("[data-g]").forEach(a=>a.addEventListener("click",()=>{const r=a.closest(".rail-w").querySelector(".rail2");r.scrollBy({left:+a.dataset.g*r.clientWidth*.6,behavior:"smooth"})}));
+  const cd=f.querySelector("[data-cd]");
+  if(cd){const tick=()=>{const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);let d=Math.max(0,Math.floor((e-n)/1000));const z=v=>String(v).padStart(2,"0");
+    cd.querySelector("[data-h]").textContent=z(Math.floor(d/3600));cd.querySelector("[data-m]").textContent=z(Math.floor(d%3600/60));cd.querySelector("[data-s]").textContent=z(d%60)};tick();setInterval(tick,1000)}
+  const fl=f.querySelector("[data-flt]");
+  if(fl){const at=fl.querySelector("[data-at]"),fr=fl.querySelector("[data-fr]");let g="Phuộc",a=0;
+    const pool={"Phuộc":["RCB","YSS","Ohlins","Nitron"],"Mâm":["RCB","Racing Boy","RCB","Kitaco"],"Pô":["Kitaco","Takegawa","Daytona","DuyGiap"],"Phanh, đĩa":["Brembo","RCB","Nissin","Frando"],"Ốc titan":["DuyGiap","Salaya","DuyGiap","Rizoma"]};
+    const prices=["1.250.000đ","2.350.000đ","890.000đ","3.100.000đ"];
+    const da=()=>{const A=FT[g].a;at.innerHTML=`<b>Đặc điểm</b>`+A.map((x,k)=>`<button class="atag${k===a?" on":""}" type="button" data-a="${k}">${x}</button>`).join("")+`<span class="fnote">${8+((a*5+g.length)%9)} sản phẩm</span>`;
+      fr.innerHTML=pool[g].map((br,k)=>pcard([`${g} ${A[a].toLowerCase()} ${br}`,br,FT[g].i,g==="Ốc titan"?["45.000đ","60.000đ","38.000đ","75.000đ"][k]:prices[(k+a)%4],"",40+k*37]),0).join("");
+      fr.classList.remove("flash");void fr.offsetWidth;fr.classList.add("flash")};
+    fl.querySelectorAll("[data-g2]").forEach(b=>b.addEventListener("click",()=>{g=b.dataset.g2;a=0;fl.querySelectorAll("[data-g2]").forEach(x=>x.classList.toggle("on",x===b));da()}));
+    at.addEventListener("click",e=>{const t=e.target.closest(".atag");if(!t)return;a=+t.dataset.a;da()});da();}
+  const bl=f.querySelector("[data-bld]");
+  if(bl){const bg=bl.querySelector("[data-bgrid]");
+    const db=st=>{bg.innerHTML=BLD.filter(b=>st==="Tất cả"||b.st===st).map(b=>`<a class="bc" href="#"><span class="bimg"><svg viewBox="0 0 400 220" style="--bc:${b.c};--bs:${b.d}"><use href="#bike"/></svg></span><span class="stl">${b.st}</span><span class="bi"><h3>${b.n}</h3><span class="own">${b.o}</span><span class="cost"><i>Tổng chi phí</i> <b>${b.cost}</b></span><span class="parts">${b.p.map(x=>`<span>${x}</span>`).join("")}</span><span class="cp">Độ giống xe này →</span></span></a>`).join("")||`<p class="mute">Chưa có xe phong cách này.</p>`;
+      bg.classList.remove("flash");void bg.offsetWidth;bg.classList.add("flash")};
+    bl.querySelectorAll("[data-st]").forEach(t=>t.addEventListener("click",()=>{bl.querySelectorAll("[data-st]").forEach(x=>x.classList.toggle("on",x===t));db(t.dataset.st)}));db("Tất cả");}
+  f.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+  const lk=f.querySelector("[data-look]");
+  if(lk){let L=0,cur=-1,off=new Set();
+    const bw=lk.querySelector("[data-bkw]"),kl=lk.querySelector("[data-kl]"),strip=lk.querySelector("[data-strip]");
+    const total=()=>{const l=LOOKS[L];const on=l.p.filter((_,i)=>!off.has(i));lk.querySelector("[data-kc]").textContent=`Đã chọn ${on.length}/${l.p.length} món`;lk.querySelector("[data-kt]").textContent=vnd(on.reduce((a,x)=>a+x[2],0))};
+    const pick=i=>{cur=i;bw.querySelectorAll(".hs").forEach((h,k)=>h.classList.toggle("on",k===i));kl.querySelectorAll("li").forEach((li,k)=>li.classList.toggle("on",k===i));strip.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i));
+      const old=lk.querySelector(".pop");if(old)old.remove();if(i<0)return;const l=LOOKS[L],x=l.p[i],h=HS[i];
+      const pop=document.createElement("div");pop.className="pop";pop.innerHTML=`<button class="x" type="button" aria-label="Đóng">×</button><span class="pi">${ico(h[1])}</span><span><small>${i+1} · ${h[0].toUpperCase()} · ${x[1]}</small><b>${x[0]}</b><em>${vnd(x[2])}</em></span><span class="pa"><a href="#">Xem chi tiết</a><button type="button" data-tg>${off.has(i)?"Thêm vào bộ":"Bỏ khỏi bộ"}</button></span>`;
+      const narrow=f.querySelector(".scr").clientWidth<960;
+      if(narrow){lk.querySelector(".strip").after(pop)}else{const W=bw.clientWidth,Hh=bw.clientHeight;let x0=h[2]/400*W+26,y0=h[3]/220*Hh-40;if(x0+250>W)x0=h[2]/400*W-276;y0=Math.max(-20,Math.min(y0,Hh-110));pop.style.left=x0+"px";pop.style.top=y0+"px";bw.appendChild(pop)}
+      pop.querySelector(".x").addEventListener("click",()=>pick(-1));pop.querySelector("a").addEventListener("click",e=>e.preventDefault());
+      pop.querySelector("[data-tg]").addEventListener("click",()=>{off.has(i)?off.delete(i):off.add(i);drawList();pick(i)});};
+    const drawList=()=>{const l=LOOKS[L];
+      kl.innerHTML=l.p.map((x,i)=>`<li class="${off.has(i)?"off":""}" data-i="${i}"><span class="n">${i+1}</span>${ico(HS[i][1])}<span><b>${x[0]}</b><small>${HS[i][0]} · ${x[1]}</small><label><input type="checkbox" ${off.has(i)?"":"checked"} data-c="${i}">Lấy món này</label></span><em>${vnd(x[2])}</em></li>`).join("");
+      bw.querySelectorAll(".hs").forEach((h,k)=>h.classList.toggle("off",off.has(k)));strip.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===cur));kl.querySelectorAll("li").forEach((li,k)=>li.classList.toggle("on",k===cur));total()};
+    const drawLook=()=>{const l=LOOKS[L];off=new Set();cur=-1;
+      bw.innerHTML=`<svg viewBox="0 0 400 220" style="--bc:${l.c};--bs:${l.d}"><use href="#bike"/></svg>`+HS.map((h,i)=>`<button class="hs" type="button" style="left:${h[2]/4}%;top:${h[3]/2.2}%" data-h="${i}" aria-label="${h[0]}: ${l.p[i][0]}">${i+1}</button>`).join("");
+      strip.innerHTML=HS.map((h,i)=>`<button type="button" data-s="${i}"><i>${i+1}</i>${h[0]}</button>`).join("");
+      lk.querySelector("[data-lkt]").textContent=l.st;lk.querySelector("[data-kn]").textContent="Bộ đồ trên "+l.n;lk.querySelector("[data-ks]").textContent=`${l.p.length} món · bấm từng dòng để soi trên xe`;
+      drawList();pick(window.innerWidth>0&&f.querySelector(".scr").clientWidth>=960?2:-1)};
+    bw.addEventListener("click",e=>{const h=e.target.closest(".hs");if(h)pick(+h.dataset.h===cur?-1:+h.dataset.h)});
+    strip.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)pick(+b.dataset.s)});
+    kl.addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c){const i=+c.dataset.c;c.checked?off.delete(i):off.add(i);drawList();if(cur===i)pick(i);return}const li=e.target.closest("li");if(li)pick(+li.dataset.i)});
+    lk.querySelectorAll("[data-lk]").forEach(t=>t.addEventListener("click",()=>{L=+t.dataset.lk;lk.querySelectorAll("[data-lk]").forEach(x=>x.classList.toggle("on",x===t));drawLook()}));
+    drawLook();if(f.hasAttribute("data-jump"))f.querySelector(".scr").scrollTop=lk.offsetTop-60;}
+  const hero=f.querySelector("[data-hero]");
+  if(hero){
+    const clips=hero.querySelectorAll(".clip"),tag=hero.querySelector("[data-cliptag]");let cur=0,timer;
+    const play=k=>{cur=k;clips.forEach((c,x)=>{c.classList.remove("on");if(x===k){void c.offsetWidth;c.classList.add("on")}});tag.textContent="Video: "+CLIPS[k][0];clearTimeout(timer);timer=setTimeout(()=>play((cur+1)%CLIPS.length),6000)};
+    clips.forEach(c=>c.addEventListener("click",()=>play(+c.dataset.k)));
+    play(0);
+    const mb=hero.querySelector("[data-mute]");let muted=true;
+    mb.addEventListener("click",()=>{muted=!muted;mb.querySelector("[data-x]").style.display=muted?"":"none";mb.setAttribute("aria-label",muted?"Bật âm thanh":"Tắt âm thanh")});
+    hero.querySelector(".ctas .btn").addEventListener("click",()=>{const sc=f.querySelector(".scr");sc.scrollTo({top:(sx?sx.offsetTop:hero.offsetTop+hero.offsetHeight)-60,behavior:"smooth"})});
+  }
+});
+}
+</script>
+</body>
+</html>

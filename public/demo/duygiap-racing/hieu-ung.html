@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiệu ứng đề xuất · DuyGiap Racing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=Saira:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0D11;--card:#16181D;--line:#2A2D33;--ink:#F3F3F7;--mute:#8A8F98;--y:#FFD000;--y2:#E5B800;--zalo:#0068FF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:Saira,sans-serif;font-style:italic;font-weight:800;line-height:1.05;margin:0}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{padding:48px 0 28px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#14161b,var(--bg))}
+.top h1{font-size:clamp(30px,4.4vw,48px)}
+.top p{color:var(--mute);max-width:70ch;margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:13px;color:#C9CDD4;align-items:center}
+.pr{display:inline-flex;align-items:center;gap:6px;font:italic 700 12px Saira,sans-serif;padding:3px 10px;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.pr.a{background:var(--y);color:#0B0D11}.pr.b{background:#2A2D33;color:#F3F3F7}.pr.c{background:#3a1212;color:#ff8a8a}
+.rm{margin-left:auto;display:flex;align-items:center;gap:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;font:600 13px "Be Vietnam Pro",sans-serif}
+.rm .sw{width:36px;height:20px;border-radius:10px;background:#2A2D33;position:relative}.rm .sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#C9CDD4;transition:transform .2s}
+.rm[aria-pressed=true] .sw{background:var(--y)}.rm[aria-pressed=true] .sw::after{transform:translateX(16px);background:#0B0D11}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:28px 0 20px}
+.fx{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.fx-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.fx-h .no{font:700 13px "Chakra Petch",sans-serif;color:var(--y)}
+.fx-h h3{font-size:20px;flex:1}
+.demo{position:relative;height:250px;overflow:hidden;background:radial-gradient(70% 70% at 50% 55%,#22252c,#0E1015 75%);display:grid;place-items:center}
+.again{position:absolute;right:10px;bottom:10px;z-index:9;border:1px solid var(--line);background:#0B0D11d9;color:#C9CDD4;font:600 12px "Be Vietnam Pro",sans-serif;padding:6px 10px;cursor:pointer}
+.again:hover{border-color:var(--y);color:var(--y)}
+.meta{display:grid;gap:6px;padding:14px 16px;font-size:14px;color:#C9CDD4}
+.meta div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}
+.meta b{color:var(--mute);font-weight:600;font-size:13px}
+.no-list{padding:4px 0 40px}
+.no-list h2{font-size:26px;margin-bottom:12px}
+.no-list ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.no-list li{padding:12px 14px;border:1px solid #3a1212;background:#1a0f10;font-size:14px;color:#e8c8c8}
+.no-list li b{color:#ff8a8a}
+@media(max-width:860px){.grid,.no-list ul{grid-template-columns:minmax(0,1fr)}.rm{margin-left:0}}
+
+/* chung */
+.logo{width:min(320px,70%)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;font:italic 800 17px Saira,sans-serif;text-decoration:none;cursor:pointer;border:0;position:relative;overflow:hidden;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.zi{width:22px;height:22px;border-radius:6px;background:var(--zalo);color:#fff;display:grid;place-items:center;font:800 12px "Be Vietnam Pro",sans-serif;font-style:normal;flex:none}
+
+/* 1 intro */
+.d1 .logo{clip-path:inset(0 100% 0 0)}
+.d1 .slash{position:absolute;top:-20%;bottom:-20%;width:90px;left:-30%;background:linear-gradient(90deg,var(--y2),var(--y));transform:skewX(-38deg)}
+.d1.play .slash{animation:slash .9s cubic-bezier(.7,0,.2,1) forwards}
+.d1.play .logo{animation:rv .9s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes slash{to{left:130%}}
+@keyframes rv{to{clip-path:inset(0 0 0 0)}}
+/* 2 hero title */
+.d2{place-items:center start;padding:0 26px}
+.d2 h2{font-size:clamp(28px,3.6vw,40px)}
+.d2 h2 span{display:block;overflow:hidden}
+.d2 h2 i{display:inline-block;font-style:inherit;transform:translateY(110%) skewX(-12deg);opacity:0}
+.d2.play h2 i{animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.d2.play h2 span:nth-child(2) i{animation-delay:.12s}.d2.play h2 span:nth-child(3) i{animation-delay:.24s}
+@keyframes up{to{transform:none;opacity:1}}
+.d2 em{color:var(--y);font-style:inherit}
+.spd{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:spd 1.4s linear infinite}
+@keyframes spd{from{transform:translateX(120%)}to{transform:translateX(-160%)}}
+/* 3 chrome */
+.chrome{font:italic 800 clamp(44px,6vw,68px) Saira,sans-serif;letter-spacing:.02em;background:linear-gradient(100deg,#8E949E 0%,#F3F3F7 30%,#9CA3AF 42%,#fff 50%,#9CA3AF 58%,#F3F3F7 70%,#8E949E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 4s ease-in-out infinite}
+@keyframes sweep{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+.d3 .btn{background:linear-gradient(135deg,var(--y),var(--y2));color:#0B0D11;margin-top:14px}
+.d3 .btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffffaa,transparent);transform:skewX(-20deg);transition:left .6s}
+.d3 .btn:hover::after{left:130%}
+.d3 .col{display:flex;flex-direction:column;align-items:center}
+/* 4 nút */
+.d4 .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+.b-fill{background:#16181D;color:var(--ink);box-shadow:inset 0 0 0 1px var(--y)}
+.b-fill::before{content:"";position:absolute;inset:0;background:var(--y);transform:translateX(-101%) skewX(-20deg);transform-origin:left;transition:transform .35s cubic-bezier(.7,0,.2,1);z-index:-1}
+.b-fill{z-index:0;isolation:isolate;transition:color .35s}
+.b-fill:hover,.b-fill:focus-visible{color:#0B0D11;outline:none}.b-fill:hover::before,.b-fill:focus-visible::before{transform:translateX(0) skewX(0)}
+.b-fill .ar{transition:transform .3s}.b-fill:hover .ar{transform:translateX(5px)}
+.b-zl{background:var(--y);color:#0B0D11;overflow:visible;clip-path:none}
+.b-zl::after{content:"";position:absolute;inset:-2px;border:2px solid var(--y);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.18,1.5)}}
+.b-zl:active{transform:scale(.96)}
+/* 5 tilt */
+.d5{perspective:900px}
+.card{width:200px;background:var(--card);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s,border-color .2s;position:relative}
+.card:hover{border-color:#4a4e56}
+.card .im{height:150px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 55%,#2b2e36,#16181D)}
+.card .im svg{width:110px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card:hover .im svg{transform:rotate(360deg)}
+.card .in{padding:10px 12px}.card b{display:block;font-size:14px}.card em{font:700 17px "Chakra Petch",sans-serif;color:var(--y);font-style:normal}
+.card .gl{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff22,transparent 45%);opacity:0;transition:opacity .2s}
+.card:hover .gl{opacity:1}
+/* 6 scroll reveal */
+.d6{place-items:stretch}
+.scr{overflow-y:auto;padding:16px;display:grid;gap:12px;scrollbar-width:thin}
+.blk{min-height:120px;border:1px solid var(--line);background:linear-gradient(120deg,#1c1f25,#121418);padding:16px;clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.blk.in{clip-path:polygon(0 0,130% 0,100% 100%,-30% 100%)}
+.blk h4{margin:0;font:italic 800 20px Saira,sans-serif}.blk p{margin:4px 0 0;color:var(--mute);font-size:13px}
+.blk small{font:700 12px "Chakra Petch",sans-serif;color:var(--y)}
+/* 7 odometer */
+.odo{display:flex;align-items:flex-end;font:700 44px/1 "Chakra Petch",sans-serif;color:var(--y);height:48px;overflow:hidden}
+.odo .c{display:inline-block;height:48px;overflow:hidden}
+.odo .c span{display:flex;flex-direction:column;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.odo .c span b{height:48px;line-height:48px;font-weight:700}
+.odo .s{height:48px;line-height:48px}
+.d7 .col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.d7 .tg{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.d7 .tg label{display:flex;gap:6px;align-items:center;font-size:13px;padding:6px 10px;border:1px solid var(--line);background:#0B0D11;cursor:pointer}
+.d7 .tg input{accent-color:#FFD000}
+/* 8 sale */
+.d8 .col{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(360px,90%)}
+.cd{display:flex;gap:8px;align-items:center}
+.cd .dg{position:relative;width:56px;height:62px;perspective:300px}
+.cd .dg b{position:absolute;inset:0;display:grid;place-items:center;background:#0B0D11;color:var(--y);font:700 30px "Chakra Petch",sans-serif;border:1px solid var(--line);backface-visibility:hidden}
+.cd .dg.flip b{animation:flip .45s ease-in}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.cd i{font:700 26px "Chakra Petch",sans-serif;font-style:normal}
+.bar{width:100%;height:10px;background:#2A2D33;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(-45deg,var(--y) 0 10px,var(--y2) 10px 20px);background-size:28px 100%;animation:mv 1s linear infinite;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+@keyframes mv{to{background-position:28px 0}}
+.d8 .lab{display:flex;justify-content:space-between;width:100%;font-size:13px;color:var(--mute)}
+.hotb{font:italic 800 13px Saira,sans-serif;background:#E10600;color:#fff;padding:3px 10px;display:inline-block}
+.d8.play .hotb{animation:shake .6s 1.4s 2}
+@keyframes shake{25%{transform:translateX(-3px) rotate(-3deg)}75%{transform:translateX(3px) rotate(3deg)}}
+/* 9 hotspot */
+.d9 .bk{width:88%;position:relative}
+.d9 .bk>svg{width:100%}
+.hs{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--y);color:#0B0D11;font:700 13px "Chakra Petch",sans-serif;display:grid;place-items:center;border:2px solid #0B0D11;cursor:pointer;z-index:2}
+.hs::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--y);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.hs.on{background:#fff}
+.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ln path{fill:none;stroke:var(--y);stroke-width:2;stroke-dasharray:300;stroke-dashoffset:300}
+.ln.on path{animation:draw .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tip{position:absolute;left:4%;top:4%;background:#0B0D11f2;border:1px solid var(--y);padding:8px 12px;font-size:13px;opacity:0;transform:translateY(8px);transition:opacity .25s .35s,transform .25s .35s;z-index:3}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block}.tip em{font:700 15px "Chakra Petch",sans-serif;color:var(--y);font-style:normal}
+/* 10 marquee */
+.d10{place-items:center stretch}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq .tr{display:flex;gap:46px;width:max-content;animation:mq 22s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mq span{font:italic 800 30px Saira,sans-serif;color:#5b606a;transition:color .2s;white-space:nowrap}.mq span:hover{color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq.y{background:var(--y);padding:10px 0;margin-top:22px;transform:rotate(-2deg) scale(1.04)}
+.mq.y .tr{animation-duration:16s;animation-direction:reverse;gap:28px}
+.mq.y span{color:#0B0D11;font-size:20px}
+/* 11 trước sau */
+.ba{position:relative;width:88%;aspect-ratio:400/220;user-select:none}
+.ba svg{position:absolute;inset:0;width:100%;height:100%}
+.ba .af{clip-path:inset(0 0 0 var(--p,50%))}
+.ba .ln2{position:absolute;top:-6%;bottom:-6%;left:var(--p,50%);width:3px;margin-left:-1px;background:var(--y);pointer-events:none}
+.ba .ln2::after{content:"⇆";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--y);color:#0B0D11;display:grid;place-items:center;font-weight:800}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lb{position:absolute;top:-4%;font:italic 800 13px Saira,sans-serif;padding:2px 10px;z-index:2}
+.ba .lb.l{left:0;background:#2A2D33}.ba .lb.r{right:0;background:var(--y);color:#0B0D11}
+/* 12 fly to kit */
+.d12 .row{display:flex;gap:30px;align-items:center}
+.kitb{position:relative;width:70px;height:70px;border:1px solid var(--line);background:#0B0D11;display:grid;place-items:center;font-size:28px}
+.kitb i{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;border-radius:12px;background:var(--y);color:#0B0D11;font:700 13px "Chakra Petch",sans-serif;font-style:normal;display:grid;place-items:center;padding:0 5px}
+.kitb.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.mini{display:flex;flex-direction:column;gap:8px;align-items:center}
+.mini .im{width:110px;height:110px;display:grid;place-items:center;background:radial-gradient(#2b2e36,#16181D);border:1px solid var(--line)}
+.mini .im svg{width:80px}
+.dotfly{position:fixed;width:18px;height:18px;border-radius:50%;background:var(--y);z-index:99;pointer-events:none;box-shadow:0 0 18px var(--y)}
+
+/* giảm chuyển động */
+body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!important;transition:none!important}
+body.reduce .d1 .logo,body.reduce .blk{clip-path:none}
+body.reduce .d2 h2 i{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F3F7"/><stop offset="1" stop-color="#8E949E"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE14D"/><stop offset="1" stop-color="#C99A00"/></linearGradient></defs>
+ <symbol id="bike" viewBox="0 0 400 220"><ellipse cx="200" cy="210" rx="190" ry="8" fill="#000" opacity=".6"/><circle cx="80" cy="160" r="48" fill="#111317" stroke="#2a2d33" stroke-width="10"/><circle cx="80" cy="160" r="26" fill="url(#ch)"/><circle cx="80" cy="160" r="20" fill="none" stroke="#E10600" stroke-width="5"/><circle cx="320" cy="160" r="48" fill="#111317" stroke="#2a2d33" stroke-width="10"/><circle cx="320" cy="160" r="26" fill="url(#ch)"/><circle cx="320" cy="160" r="20" fill="none" stroke="#E10600" stroke-width="5"/><path d="M300 160 L262 66" stroke="url(#gd)" stroke-width="9" stroke-linecap="round"/><path d="M120 150 C140 110 180 100 230 104 L262 78 L292 84 L272 112 C264 140 236 156 200 158 Z" style="fill:var(--bc,#D7DAE0)"/><path d="M120 150 C140 110 180 100 230 104 L240 112 C200 114 160 124 136 152 Z" style="fill:var(--bs,#9CA3AF)"/><path d="M60 104 C90 84 150 80 190 92 L178 104 C140 98 100 102 76 118 Z" fill="#15171c"/><path d="M170 108 L236 104 L224 120 L176 124 Z" style="fill:var(--ac,#FFD000)"/><path d="M118 166 L196 166 L210 182 L130 182 Z" fill="url(#ch)"/><path d="M256 60 L286 46 L296 52 L266 70 Z" fill="#2a2d33"/><path d="M286 50 l18 -8" stroke="#C9CDD4" stroke-width="5" stroke-linecap="round"/><path d="M292 84 l16 4 l-8 12 l-14 -4z" fill="#fff" opacity=".85"/></symbol>
+ <symbol id="wheel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#111317" stroke="#2a2d33" stroke-width="6"/><circle cx="50" cy="50" r="36" fill="none" stroke="url(#gd)" stroke-width="4"/><g stroke="url(#ch)" stroke-width="6" stroke-linecap="round"><path d="M50 50 L50 16"/><path d="M50 50 L82 40"/><path d="M50 50 L70 78"/><path d="M50 50 L30 78"/><path d="M50 50 L18 40"/></g><circle cx="50" cy="50" r="9" fill="url(#ch)"/></symbol>
+ <symbol id="shock" viewBox="0 0 100 100"><rect x="42" y="4" width="16" height="16" rx="3" fill="url(#ch)"/><rect x="45" y="18" width="10" height="68" fill="#C9CDD4"/><path d="M30 26h40M30 34h40M30 42h40M30 50h40M30 58h40M30 66h40M30 74h40" stroke="url(#gd)" stroke-width="6" stroke-linecap="round"/><rect x="36" y="80" width="28" height="16" rx="4" fill="url(#ch)"/><rect x="62" y="30" width="10" height="34" rx="3" fill="#E10600"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+  <h1>Hiệu ứng đề xuất cho DuyGiap Racing</h1>
+  <p>12 hiệu ứng hợp tinh thần racing: nhanh, gọn, vát chéo 38° như logo, vàng làm điểm nhấn. Bấm "Chạy lại", rê chuột, kéo thử từng ô. Mỗi ô ghi rõ dùng ở đâu trên trang chủ và thời lượng.</p>
+  <div class="legend"><span class="pr a">Nên dùng</span>làm ngay, nhẹ, tăng chuyển đổi <span class="pr b">Tuỳ chọn</span>làm khi có thời gian
+    <button class="rm" type="button" aria-pressed="false" data-rm><span class="sw"></span>Xem khi khách bật "giảm chuyển động"</button></div>
+</div></header>
+
+<main class="wrap">
+<div class="grid">
+
+<section class="fx"><div class="fx-h"><span class="no">01</span><h3>Vệt vàng mở logo</h3><span class="pr b">Tuỳ chọn</span></div>
+  <div class="demo d1" data-play><span class="slash"></span><img class="logo" src="data:image/png;base64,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" alt="DuyGiap Racing Store"><button class="again" type="button">↻ Chạy lại</button></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Lần đầu vào web (1 lần mỗi phiên), chuyển trang.</span></div><div><b>Thời lượng</b><span>0,9 giây, không chặn thao tác.</span></div><div><b>Vì sao</b><span>Lặp lại sọc vàng vát 38° trên logo, tạo dấu ấn thương hiệu ngay từ đầu.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">02</span><h3>Tiêu đề hero lao vào</h3><span class="pr a">Nên dùng</span></div>
+  <div class="demo d2" data-play><span class="spd" style="top:30%;width:260px;right:0"></span><span class="spd" style="top:62%;width:180px;right:10%;animation-delay:.5s"></span><span class="spd" style="top:80%;width:320px;right:0;animation-delay:.9s"></span>
+    <h2><span><i>Đồ chơi chính hãng</i></span><span><i>cho <em>đúng chiếc xe</em></i></span><span><i>của bạn</i></span></h2><button class="again" type="button">↻ Chạy lại</button></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Tiêu đề hero, tiêu đề lớn mỗi mục khi cuộn tới.</span></div><div><b>Thời lượng</b><span>0,7 giây, từng dòng cách nhau 0,12 giây. Vệt tốc độ chạy nền.</span></div><div><b>Vì sao</b><span>Chữ nghiêng trượt lên như xe vào cua, đọc được ngay, không phải chờ.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">03</span><h3>Ánh crôm lướt qua</h3><span class="pr a">Nên dùng</span></div>
+  <div class="demo d3"><div class="col"><div class="chrome">DUYGIAP</div><a class="btn" href="#" data-noop>Chọn xe của bạn</a></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Chữ lớn nền tối (hero, CTA), nút vàng chính khi rê chuột.</span></div><div><b>Thời lượng</b><span>Ánh chữ 4 giây/lượt, nút 0,6 giây khi rê.</span></div><div><b>Vì sao</b><span>Gợi chất bạc crôm của logo, sang mà không rối.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">04</span><h3>Nút vát chéo và nút Zalo</h3><span class="pr a">Nên dùng</span></div>
+  <div class="demo d4"><div class="row"><a class="btn b-fill" href="#" data-noop>Xem tất cả <span class="ar">→</span></a><a class="btn b-zl" href="#" data-noop><i class="zi">Z</i>Đặt qua Zalo</a></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Nút viền: "Xem tất cả", "Xem nhóm". Nút Zalo: thanh dưới điện thoại, CTA cuối.</span></div><div><b>Thời lượng</b><span>Nền vàng trượt vào 0,35 giây. Vòng sáng Zalo 2,4 giây/lượt.</span></div><div><b>Vì sao</b><span>Vòng sáng kéo mắt về nút đặt hàng, nhưng chỉ dùng cho 1 nút để không loạn.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">05</span><h3>Thẻ nghiêng theo chuột, mâm quay</h3><span class="pr a">Nên dùng</span></div>
+  <div class="demo d5"><div class="card" data-tilt><span class="gl"></span><div class="im"><svg viewBox="0 0 100 100"><use href="#wheel"/></svg></div><div class="in"><b>Mâm RCB 8 cây</b><em>4.900.000đ</em></div></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Thẻ sản phẩm, ô danh mục. Ảnh mâm quay 1 vòng, phuộc nhún, pô rung nhẹ.</span></div><div><b>Thời lượng</b><span>Nghiêng tối đa 8°, theo chuột. Điện thoại tắt nghiêng, chỉ giữ phóng nhẹ khi chạm.</span></div><div><b>Vì sao</b><span>Món đồ "sống" lên, khách muốn bấm vào xem.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">06</span><h3>Cuộn tới, khối mở theo đường chéo</h3><span class="pr a">Nên dùng</span></div>
+  <div class="demo d6"><div class="scr" data-scr>
+    <div class="blk"><small>01</small><h4>Chọn xe của bạn</h4><p>Cuộn xuống trong khung này để xem các khối mở ra.</p></div>
+    <div class="blk"><small>02</small><h4>Đồ chơi theo nhóm</h4><p>Mép vát 38° quét từ trái sang.</p></div>
+    <div class="blk"><small>03</small><h4>Sản phẩm bán chạy</h4><p>Mỗi khối chỉ chạy 1 lần.</p></div>
+    <div class="blk"><small>04</small><h4>Xe khách đã độ</h4><p>Thẻ trong khối lần lượt hiện, cách nhau 60ms.</p></div>
+    <div class="blk"><small>05</small><h4>Dịch vụ tại shop</h4><p>Hết.</p></div></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Mọi mục từ mục 2 trở đi khi cuộn vào màn hình.</span></div><div><b>Thời lượng</b><span>0,8 giây, chạy khi khối vào 15% màn hình.</span></div><div><b>Vì sao</b><span>Cùng ngôn ngữ vát chéo của logo, trang dài mà không nhàm.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">07</span><h3>Số chạy như đồng hồ xe</h3><span class="pr a">Nên dùng</span></div>
+  <div class="demo d7"><div class="col"><div class="odo" data-odo></div><div class="tg" data-tg>
+    <label><input type="checkbox" checked value="4900000">Mâm</label><label><input type="checkbox" checked value="2350000">Phuộc</label><label><input type="checkbox" checked value="1650000">Pô</label><label><input type="checkbox" value="390000">Ốc titan</label></div></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Tổng tiền ở mục "Soi đồ trên xe", số đã bán, số theo dõi TikTok/Facebook.</span></div><div><b>Thời lượng</b><span>0,8 giây mỗi lần đổi số.</span></div><div><b>Vì sao</b><span>Giống công-tơ-mét, khách thấy rõ tiền đổi khi bỏ hoặc thêm món.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">08</span><h3>Sale: số lật, thanh suất chạy</h3><span class="pr a">Nên dùng</span></div>
+  <div class="demo d8" data-play><div class="col"><div class="cd" data-cd><span class="dg"><b>12</b></span><i>:</i><span class="dg"><b>35</b></span><i>:</i><span class="dg"><b>08</b></span></div>
+    <div class="bar"><i data-bar></i></div><div class="lab"><span>Đã bán 41/50 suất</span><span class="hotb">Sắp hết</span></div></div><button class="again" type="button">↻ Chạy lại</button></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Mục 5 Sale trong ngày.</span></div><div><b>Thời lượng</b><span>Số giây lật mỗi giây. Thanh chạy 1,4 giây khi cuộn tới. Nhãn "Sắp hết" rung 2 lần khi còn dưới 20%.</span></div><div><b>Vì sao</b><span>Tạo cảm giác gấp, đúng chỗ cần chốt đơn.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">09</span><h3>Điểm vàng nối dây tới thẻ món</h3><span class="pr a">Nên dùng</span></div>
+  <div class="demo d9"><div class="bk" data-hsw><svg viewBox="0 0 400 220"><use href="#bike"/></svg><svg class="ln" data-ln viewBox="0 0 400 220" preserveAspectRatio="none"><path d=""/></svg>
+    <div class="tip" data-tip><b>Phuộc RCB MB2</b><em>2.350.000đ</em></div></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Mục "Soi đồ trên xe". Bấm điểm: dây vàng tự vẽ từ món tới thẻ.</span></div><div><b>Thời lượng</b><span>Dây vẽ 0,5 giây, thẻ hiện sau 0,35 giây.</span></div><div><b>Vì sao</b><span>Khách hiểu ngay thẻ đang nói món nào, dù điểm nằm sát nhau.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">10</span><h3>Dải chạy thương hiệu, dải vàng nghiêng</h3><span class="pr b">Tuỳ chọn</span></div>
+  <div class="demo d10"><div><div class="mq"><div class="tr" data-dup><span>RCB</span><span>Ohlins</span><span>YSS</span><span>Brembo</span><span>Kitaco</span><span>Takegawa</span><span>Daytona</span><span>Rizoma</span><span>Nitron</span></div></div>
+    <div class="mq y"><div class="tr" data-dup><span>LẮP MIỄN PHÍ TẠI SHOP ✦</span><span>SHIP COD TOÀN QUỐC ✦</span><span>BẢO HÀNH THEO HÃNG ✦</span><span>ĐẶT QUA ZALO 0969 689 093 ✦</span></div></div></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Dải chữ xám: thương hiệu ở mục 10. Dải vàng nghiêng: giữa hero và mục 2, hoặc trên CTA cuối.</span></div><div><b>Thời lượng</b><span>Chạy liên tục, dừng khi rê chuột.</span></div><div><b>Vì sao</b><span>Thương hiệu có mặt mà không chiếm chỗ, đúng yêu cầu "không trọng tâm".</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">11</span><h3>Kéo so sánh xe zin và xe đã độ</h3><span class="pr b">Tuỳ chọn</span></div>
+  <div class="demo d11"><div class="ba" data-ba><svg viewBox="0 0 400 220" style="--bc:#9CA3AF;--bs:#6b7078;--ac:#6b7078"><use href="#bike"/></svg><svg class="af" viewBox="0 0 400 220" style="--bc:#1d1f23;--bs:#0b0c0e;--ac:#FFD000"><use href="#bike"/></svg>
+    <span class="lb l">Xe zin</span><span class="lb r">Sau khi độ</span><span class="ln2"></span><input type="range" min="0" max="100" value="50" aria-label="Kéo so sánh trước và sau"></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>Mục 7 Xe khách đã độ, trang chi tiết từng xe.</span></div><div><b>Thời lượng</b><span>Theo tay kéo, không tự chạy.</span></div><div><b>Vì sao</b><span>Khách thấy rõ đồ chơi làm xe khác thế nào, dễ quyết "độ giống xe này". Cần shop chụp 2 ảnh cùng góc.</span></div></div></section>
+
+<section class="fx"><div class="fx-h"><span class="no">12</span><h3>Bấm thêm, món bay vào bộ</h3><span class="pr b">Tuỳ chọn</span></div>
+  <div class="demo d12"><div class="row"><div class="mini"><div class="im"><svg viewBox="0 0 100 100"><use href="#shock"/></svg></div><a class="btn b-fill" href="#" data-fly style="min-height:40px;font-size:14px;padding:0 16px">+ Thêm vào bộ</a></div><div class="kitb" data-kit>🧰<i>3</i></div></div></div>
+  <div class="meta"><div><b>Dùng ở</b><span>"Thêm vào bộ" ở mục Soi đồ, nút lưu trên thẻ sản phẩm.</span></div><div><b>Thời lượng</b><span>Chấm bay 0,6 giây, hộp nảy 0,4 giây.</span></div><div><b>Vì sao</b><span>Khách biết chắc món đã vào bộ trước khi gửi Zalo.</span></div></div></section>
+
+</div>
+<section class="no-list"><h2>Không nên dùng</h2><ul>
+  <li><b>Màn chờ tải dài, logo xoay.</b> Khách vào từ quảng cáo sẽ thoát trước khi thấy hàng.</li>
+  <li><b>Con trỏ chuột tuỳ biến.</b> Không có trên điện thoại, máy yếu bị giật.</li>
+  <li><b>Hero tự phát tiếng, video nặng trên 4G.</b> Video hero để tắt tiếng, bản điện thoại dùng clip ngắn nén nhỏ.</li>
+  <li><b>Xe 3D xoay 360° (WebGL) trên trang chủ.</b> Đẹp nhưng nặng; để dành cho trang chi tiết xe nếu shop có mô hình.</li>
+</ul></section>
+</main>
+
+<script>
+{
+const rm=document.querySelector("[data-rm]");
+rm.addEventListener("click",()=>{const on=rm.getAttribute("aria-pressed")!=="true";rm.setAttribute("aria-pressed",on);document.body.classList.toggle("reduce",on)});
+document.querySelectorAll("[data-noop]").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+// play/replay
+const play=d=>{d.classList.remove("play");void d.offsetWidth;d.classList.add("play");if(d.classList.contains("d8"))fillBar()};
+document.querySelectorAll("[data-play]").forEach(d=>{d.querySelector(".again").addEventListener("click",()=>play(d))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll("[data-play]").forEach(d=>io.observe(d));
+// 5 tilt
+const card=document.querySelector("[data-tilt]"),d5=card.parentElement;
+d5.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||document.body.classList.contains("reduce"))return;const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  card.style.transform=`rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*16}deg) translateZ(10px)`;card.style.setProperty("--gx",x*100+"%");card.style.setProperty("--gy",y*100+"%")});
+d5.addEventListener("pointerleave",()=>{card.style.transform=""});
+// 6 reveal in box
+const scr=document.querySelector("[data-scr]");
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}}),{root:scr,threshold:.15});
+scr.querySelectorAll(".blk").forEach(b=>io2.observe(b));
+// 7 odometer
+const odo=document.querySelector("[data-odo]"),tg=document.querySelector("[data-tg]");
+const setOdo=v=>{const s=v.toLocaleString("vi-VN")+"đ";if(odo.dataset.len!=s.length){odo.innerHTML=[...s].map(ch=>/\d/.test(ch)?`<span class="c"><span>${[...Array(10).keys()].map(n=>`<b>${n}</b>`).join("")}</span></span>`:`<span class="s">${ch}</span>`).join("");odo.dataset.len=s.length;void odo.offsetWidth}
+  let k=0;const cols=odo.querySelectorAll(".c span");[...s].forEach(ch=>{if(/\d/.test(ch)){cols[k].style.transform=`translateY(${-ch*48}px)`;k++}})};
+const sum=()=>[...tg.querySelectorAll("input:checked")].reduce((a,i)=>a+ +i.value,0);
+tg.addEventListener("change",()=>setOdo(sum()));setOdo(0);setTimeout(()=>setOdo(sum()),300);
+// 8 countdown flip + bar
+const dgs=document.querySelectorAll("[data-cd] .dg");let t=12*3600+35*60+8;
+setInterval(()=>{t=Math.max(0,t-1);const v=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(x=>String(x).padStart(2,"0"));
+  dgs.forEach((d,i)=>{const b=d.querySelector("b");if(b.textContent!==v[i]){b.textContent=v[i];d.classList.remove("flip");void d.offsetWidth;d.classList.add("flip")}})},1000);
+const bar=document.querySelector("[data-bar]");function fillBar(){bar.style.transition="none";bar.style.width="0";void bar.offsetWidth;bar.style.transition="";bar.style.width="82%"}
+// 9 hotspot + line
+const hw=document.querySelector("[data-hsw]"),ln=hw.querySelector("[data-ln]"),tip=hw.querySelector("[data-tip]");
+const HS=[[283,114,"Phuộc RCB MB2","2.350.000đ"],[80,160,"Mâm RCB 8 cây","4.900.000đ"],[168,176,"Pô Kitaco ống tròn","1.650.000đ"],[332,148,"Đĩa Brembo 260","2.600.000đ"]];
+HS.forEach((h,i)=>{const b=document.createElement("button");b.className="hs";b.type="button";b.textContent=i+1;b.style.left=h[0]/4+"%";b.style.top=h[1]/2.2+"%";b.setAttribute("aria-label",h[2]);hw.appendChild(b);
+  b.addEventListener("click",()=>{hw.querySelectorAll(".hs").forEach(x=>x.classList.toggle("on",x===b));const tx=i===1||i===2?250:40,ty=10;tip.style.left=tx/4+"%";tip.style.top=ty/2.2+"%";tip.style.right="auto";
+    ln.querySelector("path").setAttribute("d",`M${h[0]} ${h[1]} L${h[0]} ${ty+30} L${tx+(i===1||i===2?0:110)} ${ty+30}`);
+    ln.classList.remove("on");tip.classList.remove("on");void ln.getBoundingClientRect();ln.classList.add("on");tip.querySelector("b").textContent=h[2];tip.querySelector("em").textContent=h[3];tip.classList.add("on")})});
+setTimeout(()=>hw.querySelector(".hs").click(),600);
+// 10 marquee duplicate
+document.querySelectorAll("[data-dup]").forEach(t=>t.innerHTML+=t.innerHTML);
+// 11 before/after
+const ba=document.querySelector("[data-ba]");ba.querySelector("input").addEventListener("input",e=>ba.style.setProperty("--p",e.target.value+"%"));
+// 12 fly
+const kit=document.querySelector("[data-kit]");let n=3;
+document.querySelector("[data-fly]").addEventListener("click",e=>{e.preventDefault();const s=e.currentTarget.parentElement.querySelector(".im").getBoundingClientRect(),k=kit.getBoundingClientRect();
+  const d=document.createElement("span");d.className="dotfly";d.style.left=s.left+s.width/2-9+"px";d.style.top=s.top+s.height/2-9+"px";document.body.appendChild(d);
+  const dx=k.left+k.width/2-(s.left+s.width/2),dy=k.top+k.height/2-(s.top+s.height/2);
+  const done=()=>{d.remove();n++;kit.querySelector("i").textContent=n;kit.classList.remove("bump");void kit.offsetWidth;kit.classList.add("bump")};
+  if(document.body.classList.contains("reduce")||!d.animate){done();return}
+  d.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${dx*.5}px,${dy-80}px) scale(1.2)`},{transform:`translate(${dx}px,${dy}px) scale(.4)`}],{duration:600,easing:"cubic-bezier(.5,0,.5,1)"}).onfinish=done});
+}
+</script>
+</body>
+</html>
