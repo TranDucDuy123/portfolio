@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Home, Lightbulb, Wrench, BookOpen, Code, Map, Server, FileText, Eye, MessageCircle } from "lucide-react";
+import { ArrowRight, Home, Lightbulb, Wrench, BookOpen, Code, Map, Server, LayoutDashboard, FileText, Eye, MessageCircle } from "lucide-react";
 import Meta from "../components/Meta";
 import { socialConfig } from "../config/social";
 
@@ -26,6 +26,7 @@ export default function About() {
     { icon: BookOpen, title: "Viết kiến thức", description: "Giải thích web, SEO, tên miền, hosting bằng ví dụ đời thường trong Cafe Số và Blog." },
     { icon: Code, title: "Làm website & SEO", description: "Tự code website nhẹ, nhanh, chuẩn SEO, may theo cách khách hàng của từng ngành tìm và chọn." },
     { icon: Map, title: "Lên kế hoạch đa kênh", description: "Sắp xếp vai trò của web, Facebook, TikTok, Zalo, Google Maps để các kênh cùng dẫn khách về một nơi." },
+    { icon: LayoutDashboard, title: "Hệ thống quản lý", description: "Gom đơn hàng, khách hàng, công việc đang nằm rải rác trên Zalo và Excel về một màn hình, nhân viên mở điện thoại là dùng được." },
     { icon: Server, title: "Tư vấn hạ tầng", description: "Chọn tên miền, hosting, email theo đúng nhu cầu, không mua thừa và không để rủi ro mất dữ liệu." }
   ];
 
@@ -40,8 +41,8 @@ export default function About() {
   return (
     <div className="bg-white min-h-screen">
       <Meta
-        title="Về Đức Duy - người làm web kể chuyện web cho chủ doanh nghiệp"
-        description="Mình là Đức Duy, người làm web. Mình viết kiến thức web dễ hiểu cho chủ doanh nghiệp và đồng hành làm website, SEO, kế hoạch đa kênh."
+        title="Về Đức Duy - làm website và hệ thống công nghệ cho doanh nghiệp"
+        description="Mình là Đức Duy, làm website và hệ thống công nghệ cho doanh nghiệp. Mình viết chuyện web, kinh doanh, vận hành dễ hiểu và đồng hành làm website, SEO, hệ thống quản lý."
         slug="about"
       />
 
@@ -83,6 +84,9 @@ export default function About() {
           </div>
           <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
             Nên ngoài việc làm web, mình bắt đầu viết lại những gì mình biết: website là gì, khác Facebook ra sao, SEO hoạt động thế nào, nên đầu tư cái gì trước. Bạn có thể đọc miễn phí, tự làm nếu muốn, và tìm mình khi cần một người làm cùng.
+          </p>
+          <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+            Ngoài làm web, mình thích thử: thử một nghề lạ, thử một công cụ mới, ngồi cả buổi ở cửa hàng của khách để xem họ bán hàng thế nào. Nhìn chuyện gì mình cũng hay hỏi: quy trình ở đây là gì, chỗ nào đứt, sửa thế nào. Những chuyện đó mình viết lại trong <Link to="/blog" className="text-brand-primary font-semibold underline underline-offset-2">Blog</Link>.
           </p>
         </div>
       </section>

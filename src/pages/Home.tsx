@@ -14,7 +14,7 @@ export default function Home() {
     <div className="bg-white">
       <Meta
         title="Chuyện web cho chủ doanh nghiệp"
-        description="Mình là Đức Duy, người làm web. Mình giải thích website, tên miền, hosting, SEO bằng lời dễ hiểu để chủ doanh nghiệp tự quyết định đúng, và đồng hành làm web khi bạn cần."
+        description="Mình là Đức Duy, làm website và hệ thống công nghệ cho doanh nghiệp. Mình kể chuyện web, kinh doanh và vận hành bằng lời dễ hiểu, để chủ doanh nghiệp tự quyết đúng."
       />
 
       {/* Hero Section */}
@@ -25,7 +25,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
             <span className="inline-flex items-center px-4 py-1.5 rounded-sm text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-primary/5 border border-brand-primary/20 mb-8 font-mono">
-              👋 Mình là Đức Duy, người làm web
+              👋 Mình là Đức Duy, làm website và hệ thống công nghệ cho doanh nghiệp
             </span>
 
             <h1 className="font-display font-black text-[28px] sm:text-5xl md:text-6xl text-brand-dark tracking-tighter uppercase leading-[1.05] mb-8">
