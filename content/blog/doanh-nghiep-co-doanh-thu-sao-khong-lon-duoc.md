@@ -4,6 +4,7 @@ summary: "Đơn vẫn về, khách vẫn có, nhưng năm nay giống hệt năm
 category: "Business Strategy"
 tags: ["Vận hành", "Hệ thống", "Chủ doanh nghiệp"]
 date: "2026-12-09"
+image: "/blog-images/doanh-nghiep-co-doanh-thu-sao-khong-lon-duoc/cover.jpg"
 ---
 
 Mình hay gặp một kiểu chủ doanh nghiệp: bán được hàng, khách quen nhiều, nhân viên đủ dùng. Hỏi chuyện thì họ nói "cũng ổn". Hỏi thêm câu nữa, "vậy năm sau khác năm nay ở đâu?", thì họ im một lúc.
@@ -16,6 +17,8 @@ Bài này không nói về quảng cáo hay chạy thêm kênh bán. Nó nói v�
 
 Thử tự trả lời ba câu này, thật lòng:
 
+![Chủ doanh nghiệp ngồi giữa, mọi việc từ đơn hàng, giao hàng tới công nợ đều nối vào một người lúc 11 giờ đêm](/blog-images/doanh-nghiep-co-doanh-thu-sao-khong-lon-duoc/chu-la-nut-co-chai.jpg)
+
 1. **Bạn nghỉ 1 tuần, có bao nhiêu việc phải dừng lại chờ bạn?** Duyệt giá, chốt đơn lớn, trả lời khách khó, nhớ khách nào còn nợ.
 2. **Hỏi "tháng này đơn nào chưa giao?", có ai trả lời được trong 5 phút mà không lục Zalo?**
 3. **Nhân viên giỏi nhất nghỉ, phần việc của họ còn lại gì?** Hay mọi thứ nằm trong đầu và trong điện thoại riêng của họ?
@@ -26,6 +29,8 @@ Nếu bạn ngập ngừng ở 2 trên 3 câu, doanh nghiệp đang bị giới 
 
 Lúc mới làm, cách "chủ nắm hết" là cách nhanh nhất. Năm người, một nhóm Zalo, một cuốn sổ, chủ nhớ mặt từng khách. Không ai cần quy trình.
 
+![Bên trái nhóm nhỏ dùng chung một cuốn sổ, bên phải tin nhắn trôi và ba file Excel chồng nhau khi doanh nghiệp lớn lên](/blog-images/doanh-nghiep-co-doanh-thu-sao-khong-lon-duoc/nho-on-lon-vo.jpg)
+
 Rắc rối bắt đầu khi đơn tăng gấp đôi. Nhóm Zalo trôi tin, file Excel có ba bản khác nhau, hai nhân viên báo hai con số tồn kho. Chủ phải đứng giữa làm "bộ nhớ chung" cho cả công ty. Bán thêm được, nhưng sai sót và mệt mỏi cũng tăng theo, nên chủ tự phanh lại.
 
 Nói gọn: **thứ giúp bạn đi từ 0 lên 1 không phải thứ giúp bạn đi từ 1 lên 3.**
@@ -33,6 +38,8 @@ Nói gọn: **thứ giúp bạn đi từ 0 lên 1 không phải thứ giúp bạ
 ### "Hệ thống" không có nghĩa là mua phần mềm to
 
 Khi mình nói hệ thống, nhiều anh chị nghĩ ngay tới phần mềm ERP vài trăm triệu. Không phải vậy. Một hệ thống tối thiểu chỉ cần ba thứ:
+
+![Ba cột chống đỡ tăng trưởng: quy trình viết ra, một nơi lưu dữ liệu chung, người chịu trách nhiệm](/blog-images/doanh-nghiep-co-doanh-thu-sao-khong-lon-duoc/3-thu-he-thong-toi-thieu.jpg)
 
 | Thứ cần có | Câu hỏi nó trả lời | Bắt đầu đơn giản nhất |
 |---|---|---|
@@ -49,6 +56,8 @@ Khi ba thứ này rõ, việc mới đi qua tay chủ ít dần. Lúc đó mới
 1. Ngồi với người đang làm việc đó, ghi lại họ làm thế nào, từng bước.
 2. Gom thông tin của việc đó về một chỗ duy nhất.
 3. Chạy thử 2 tuần, bạn chỉ nhìn kết quả, không nhúng tay.
+
+![Chủ doanh nghiệp ngồi uống cà phê trong khi việc tự chạy qua các bước, lịch 14 ngày khoanh ô cuối](/blog-images/doanh-nghiep-co-doanh-thu-sao-khong-lon-duoc/thu-2-tuan.jpg)
 
 Hai tuần sau, nếu việc đó chạy được mà không cần bạn, bạn vừa lấy lại được vài giờ mỗi tuần. Đó là vài giờ để nghĩ chuyện lớn lên, thay vì chữa cháy.
 
