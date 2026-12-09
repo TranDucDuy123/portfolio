@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kết nối TikTok | Đức Duy Web</title>
+<style>
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F3ECE0;color:#141414;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+  .k{max-width:560px;background:#fff;border-top:4px solid #BC0202;padding:28px;border-radius:4px}
+  h1{font-size:22px;margin:0 0 12px}
+  p{line-height:1.6;margin:0 0 12px}
+  code{background:#F3ECE0;padding:2px 6px;border-radius:3px;word-break:break-all}
+  .loi{color:#BC0202;font-weight:600}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="k">
+  <h1>Kết nối TikTok</h1>
+  <p id="ok" hidden>Đã nhận mã từ TikTok. <b>Chép nguyên địa chỉ trên thanh địa chỉ</b> của trình duyệt, dán vào cửa sổ lệnh đang chờ trên máy.</p>
+  <p id="loi" class="loi" hidden></p>
+  <p id="khong" hidden>Trang này chỉ dùng khi kết nối công cụ đăng video với TikTok.</p>
+  <p><a href="/">Về duyweb.info.vn</a> · <a href="/chinh-sach-rieng-tu">Chính sách riêng tư</a></p>
+</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  if (q.get("code")) document.getElementById("ok").hidden = false;
+  else if (q.get("error")) { var e = document.getElementById("loi"); e.hidden = false; e.textContent = "TikTok báo lỗi: " + (q.get("error_description") || q.get("error")); }
+  else document.getElementById("khong").hidden = false;
+</script>
+</body>
+</html>

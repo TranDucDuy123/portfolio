@@ -20,6 +20,8 @@ export const routes = [
   "/du-an-mau",
   ...sampleProjects.map((p) => `/du-an-mau/${p.slug}`),
   "/connect",
+  "/chinh-sach-rieng-tu",
+  "/dieu-khoan",
   "/case-study",
   ...caseStudies.map((c) => `/case-study/${c.slug}`),
   "/solutions",

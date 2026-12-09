@@ -9,6 +9,7 @@ import Breadcrumbs from "./components/Breadcrumbs";
 // Page imports
 import Home from "./pages/Home";
 import About from "./pages/About";
+import { ChinhSachRiengTu, DieuKhoan } from "./pages/Legal";
 import CafeSo from "./pages/CafeSo";
 import CaseStudies from "./pages/CaseStudies";
 import Projects from "./pages/Projects";
@@ -128,6 +129,8 @@ export function AppShell() {
             <Route path="/resources" element={<Resources />} />
             <Route path="/services" element={<Services />} />
             <Route path="/connect" element={<Connect />} />
+            <Route path="/chinh-sach-rieng-tu" element={<ChinhSachRiengTu />} />
+            <Route path="/dieu-khoan" element={<DieuKhoan />} />
             <Route path="/bao-gia" element={<Pricing />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/bao-gia/coach-tran-cong" element={<BaoGiaTranCong />} />

@@ -70,6 +70,8 @@ export default function Footer() {
         ]}
         copyright={`© ${currentYear} Đức Duy Web. Thiết kế và code bởi Đức Duy.`}
         legal={[
+          { label: "Chính sách riêng tư", href: "/chinh-sach-rieng-tu" },
+          { label: "Điều khoản", href: "/dieu-khoan" },
           { label: "Robots.txt", href: "/robots.txt" },
           { label: "Sitemap.xml", href: "/sitemap.xml" },
         ]}
