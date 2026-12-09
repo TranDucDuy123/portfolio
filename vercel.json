@@ -2,6 +2,9 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/pricing", "destination": "/bao-gia", "permanent": true },
+    { "source": "/chinh-sach-rieng-tu", "destination": "/kenh-cua-anh-chi", "permanent": true },
+    { "source": "/dieu-khoan", "destination": "/cach-lam-viec", "permanent": true },
+    { "source": "/ket-noi-tiktok", "destination": "/kenh-cua-duy", "permanent": true },
     { "source": "/chien-luoc/tu-van-hosting.html", "destination": "/cafe-so/hosting-la-gi", "permanent": true },
     { "source": "/chien-luoc/tu-van-hosting", "destination": "/cafe-so/hosting-la-gi", "permanent": true }
   ],
@@ -24,10 +27,6 @@
     {
       "source": "/video",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
-    },
-    {
-      "source": "/ket-noi-tiktok",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }, { "key": "Cache-Control", "value": "no-store" }]
     },
     {
       "source": "/ke-hoach/(.*)",

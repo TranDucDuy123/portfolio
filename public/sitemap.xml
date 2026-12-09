@@ -151,15 +151,21 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://duyweb.info.vn/chinh-sach-rieng-tu</loc>
+    <loc>https://duyweb.info.vn/cach-lam-viec</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://duyweb.info.vn/dieu-khoan</loc>
+    <loc>https://duyweb.info.vn/kenh-cua-duy</loc>
     <lastmod>2026-12-09</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://duyweb.info.vn/kenh-cua-anh-chi</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

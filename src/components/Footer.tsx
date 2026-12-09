@@ -50,8 +50,10 @@ export default function Footer() {
             title: "Làm việc cùng Duy",
             links: [
               { label: "Mình làm những gì", href: "/services" },
+              { label: "Cách Duy làm việc", href: "/cach-lam-viec" },
               { label: "Bảng giá tham khảo", href: "/bao-gia" },
               { label: "Về Duy", href: "/about" },
+              { label: "Duy trên các kênh", href: "/kenh-cua-duy" },
               { label: "Liên hệ trực tiếp", href: "/connect" },
             ],
           },
@@ -70,8 +72,6 @@ export default function Footer() {
         ]}
         copyright={`© ${currentYear} Đức Duy Web. Thiết kế và code bởi Đức Duy.`}
         legal={[
-          { label: "Chính sách riêng tư", href: "/chinh-sach-rieng-tu" },
-          { label: "Điều khoản", href: "/dieu-khoan" },
           { label: "Robots.txt", href: "/robots.txt" },
           { label: "Sitemap.xml", href: "/sitemap.xml" },
         ]}
