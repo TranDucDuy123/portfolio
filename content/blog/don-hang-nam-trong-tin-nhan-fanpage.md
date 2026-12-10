@@ -1,6 +1,6 @@
 ---
 title: "Đơn hàng nằm trong tin nhắn fanpage: gom lại thế nào?"
-summary: "Khách nhắn \"lấy như lần trước nha\" lúc 9 giờ tối, sáng ra không ai nhớ lần trước là gì. Cách mình giúp một tiệm gom đơn từ tin nhắn, và chỗ nào mới cần tới AI."
+summary: "Khách nhắn \"lấy như lần trước nha\", không ai nhớ lần trước là gì. Cách gom đơn từ tin nhắn và gọi nhớ ngay khách nào, lần trước lấy gì, giao đâu."
 category: "Business Strategy"
 tags: ["Vận hành", "AI", "Fanpage", "Chủ doanh nghiệp"]
 date: "2026-12-10"
@@ -30,37 +30,60 @@ Hậu quả thường gặp:
 
 Một khách của mình bán hàng qua fanpage nhiều năm, trang có khoảng 2.000 cuộc trò chuyện. Phần lớn đơn đến qua tin nhắn, điện thoại và Zalo.
 
-Mình không bắt khách của tiệm đổi thói quen. Mình chỉ thêm vài lớp để tin nhắn tự lộ ra đâu là đơn.
+Mình không bắt khách của tiệm đổi thói quen. Khách cứ nhắn "như lần trước", việc của mình là làm sao để người lên đơn **nhìn vào là nhớ ra ngay**: khách này là ai, lần trước lấy gì, giao đi đâu.
 
-**1. Đặt quy tắc nhận ra tin có đơn.** Một tin được coi là "có thể là đơn" khi có ít nhất 2 trong các dấu hiệu: số điện thoại, số lượng, tên sản phẩm của tiệm, hoặc các chữ như "lấy", "đặt", "chốt". Một dấu hiệu thì chưa đủ, vì người hỏi giá cũng hay nhắc tên sản phẩm.
+#### Bước 1: nhận ra tin nào là đơn
 
-**2. Đánh dấu khách cũ.** Người nhắn lại sau hơn 30 ngày kể từ lần nhắn trước được gắn nhãn khách cũ. Nhìn vào là biết đây là người từng mua, cần trả lời kỹ hơn.
+Một tin được coi là "có thể là đơn" khi có ít nhất 2 trong các dấu hiệu: số điện thoại, số lượng, tên sản phẩm của tiệm, hoặc các chữ như "lấy", "đặt", "chốt". Một dấu hiệu thì chưa đủ, vì người hỏi giá cũng hay nhắc tên sản phẩm.
 
-**3. Cho khách cũ một lối đặt lại riêng.** Trong phần câu hỏi thường gặp của fanpage có thêm nút "Tôi đã mua rồi, muốn đặt lại". Khách gõ "đặt lại", "lấy thêm", "như cũ" thì trang trả lời ngay và báo người phụ trách. Khách mới thì nhận link sản phẩm trên website để tự xem trước.
+Khách gõ "đặt lại", "lấy thêm", "như cũ" thì fanpage trả lời ngay một câu ngắn và báo người phụ trách. Trong phần câu hỏi thường gặp có sẵn nút "Tôi đã mua rồi, muốn đặt lại" cho khách cũ bấm.
 
-**4. Cuối ngày ra một danh sách.** Thay vì lướt lại toàn bộ hộp thư, người lên đơn chỉ xem danh sách tin có dấu hiệu đơn, kiểm từng tin rồi ghi vào một chỗ chung.
+#### Bước 2: gọi nhớ lại khách và đơn cũ
+
+Đây là phần quan trọng nhất. Mỗi tin có đơn đi kèm một **thẻ gợi nhớ**, ghép từ lịch sử trò chuyện và các đơn đã chốt trước đó:
+
+| Trên thẻ | Ví dụ (dữ liệu mẫu) |
+|---|---|
+| Khách là ai | Chị Lan · tên Facebook "Lan Nguyễn" · số điện thoại 09xx xxx 123 |
+| Khách mới hay cũ | Khách cũ, mua lần thứ 4, lần gần nhất cách đây 5 tuần |
+| Lần trước lấy gì | 2 phần món A, 1 phần món B |
+| Giá đã báo lần trước | Theo bảng giá tháng trước, có giảm phí giao |
+| Giao đi đâu | Địa chỉ cũ ở quận 7, dặn "gọi trước khi tới" |
+| Ai bán lần trước | Bạn Minh |
+
+Nhìn thẻ, người lên đơn không phải kéo ngược tin nhắn nữa. Chỉ cần nhắn lại một câu xác nhận:
+
+> "Dạ chị Lan, vẫn 2 phần món A và 1 phần món B, giao địa chỉ cũ ở quận 7 như lần trước phải không chị?"
+
+Khách chỉ việc trả lời "đúng rồi em". Khách thấy mình được nhớ, tiệm thấy mình không sót.
+
+Thẻ này chỉ hiện được khi **các đơn cũ đã được ghi vào một chỗ chung**, đủ mấy thông tin trên. Nên với tiệm này, việc đầu tiên không phải là cài thêm gì, mà là gom lịch sử đơn cũ về một bảng.
+
+#### Bước 3: cuối ngày ra một danh sách lên đơn
+
+Thay vì lướt lại toàn bộ hộp thư, người lên đơn mở danh sách tin có đơn, mỗi dòng đã kèm thẻ gợi nhớ. Kiểm từng dòng, xác nhận với khách, rồi chốt vào bảng đơn chung. Đơn vừa chốt lại thành lịch sử cho lần sau.
 
 Có một chuyện nhỏ đáng kể: bản trả lời tự động đầu tiên mình soạn bị chủ tiệm chê "nghe máy móc quá". Mình sửa lại cho ngắn, giọng như người trong tiệm đang nhắn. Khách nhắn để mua hàng, không cần đọc một đoạn văn chào mừng trang trọng.
 
 ### Vậy AI nằm ở đâu?
 
-Nói thật: mấy bước trên **chưa cần AI**. Chỉ là quy tắc đơn giản, đếm dấu hiệu, so ngày. Và nó gom được phần lớn tin có đơn.
+Nói thật: nhận ra tin có đơn và tra lại khách cũ **chưa cần AI**. Chỉ là quy tắc đơn giản: đếm dấu hiệu, so số điện thoại, so tên Facebook.
 
-AI hợp với phần còn lại, phần mà quy tắc chịu thua:
+AI hợp với phần quy tắc chịu thua:
 
-* Tin mơ hồ kiểu "lấy 2 bịch loại hôm bữa nha" hay "như cũ". AI đọc lịch sử trò chuyện và đoán món nào, bao nhiêu.
-* Tin dài, khách vừa hỏi vừa đặt vừa kể chuyện. AI tóm lại thành một dòng đơn.
-* Gom các câu khách hay hỏi để tiệm soạn sẵn câu trả lời.
+* Tin mơ hồ kiểu "lấy 2 bịch loại hôm bữa nha". AI đọc thẻ gợi nhớ và lịch sử trò chuyện để đoán "loại hôm bữa" là món nào.
+* Soạn sẵn câu xác nhận đơn như ví dụ trên, đúng giọng của tiệm, người lên đơn chỉ việc đọc lại rồi gửi.
+* Tin dài, khách vừa hỏi vừa đặt vừa kể chuyện. AI tóm lại thành một dòng đơn nháp.
 
-Nhưng AI đoán là đoán. **Người lên đơn vẫn phải kiểm trước khi chốt**, nhất là số lượng và địa chỉ. Và tin nhắn khách có số điện thoại, địa chỉ: đừng dán cả hộp thư vào một ứng dụng AI lạ chỉ để thử cho vui.
+Nhưng AI đoán là đoán. **Người lên đơn vẫn phải xác nhận với khách trước khi chốt**, nhất là số lượng và địa chỉ. Và lịch sử đơn có số điện thoại, địa chỉ của khách: đừng dán cả bảng vào một ứng dụng AI lạ chỉ để thử cho vui.
 
-> Thứ tự đúng là: quy tắc gom phần dễ, AI đỡ phần khó, người kiểm phần cuối.
+> Thứ tự đúng là: quy tắc gom phần dễ, lịch sử đơn giúp nhớ, AI soạn nháp, người xác nhận phần cuối.
 
 ### Bắt đầu từ mai, chưa cần công cụ gì
 
 1. **Đếm trong một tuần.** Mỗi tối ghi tay: hôm nay có bao nhiêu đơn đến từ tin nhắn, có đơn nào phát hiện trễ không. Chưa đếm thì chưa biết chuyện này lớn hay nhỏ.
-2. **Chọn một chỗ ghi đơn chung.** Một bảng tính chung là đủ. Đơn từ tin nhắn, điện thoại, Zalo đều vào đúng một chỗ, ai ghi cũng được, ai xem cũng thấy.
-3. **Soạn sẵn câu trả lời cho khách đặt lại.** Một câu ngắn, giọng của tiệm, hỏi lại món và địa chỉ để chắc chắn. Đỡ được lỗi "như cũ" mà không ai nhớ cũ là gì.
+2. **Chọn một chỗ ghi đơn chung, đủ 5 cột.** Một bảng tính là đủ, mỗi đơn một dòng: khách (tên Facebook + số điện thoại), món và số lượng, giá đã báo, địa chỉ giao, người bán. Đơn từ tin nhắn, điện thoại, Zalo đều vào đúng chỗ này. Bảng này chính là "trí nhớ" cho lần khách nhắn "như cũ".
+3. **Soạn sẵn câu xác nhận cho khách đặt lại.** Tra bảng, rồi nhắn lại đúng món, số lượng, địa chỉ lần trước để khách chỉ cần trả lời "đúng rồi". Đỡ được lỗi "như cũ" mà không ai nhớ cũ là gì.
 
 Làm xong ba bước này mà vẫn thấy ngộp, lúc đó mới tính tới công cụ gom tự động hay AI. Khi đó anh chị cũng đã biết rõ mình cần gom cái gì.
 
