@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kế hoạch Hana Uniform</title>
-<meta name="description" content="Kế hoạch triển khai Marketing online 8 tuần và dự toán khởi tạo 15 triệu cho Hana Uniform.">
+<meta name="description" content="Kế hoạch Marketing online 8 tuần, luồng đơn và kinh phí 15 triệu/năm cho Hana Uniform.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="canonical" href="https://duyweb.info.vn/de-xuat/hana-uniform-marketing-m3p8tz">
 <meta property="og:title" content="Kế hoạch Marketing online · Hana Uniform">
-<meta property="og:description" content="Đồng phục đội nhóm là hướng doanh thu chính. Lộ trình 8 tuần, dự toán khởi tạo 15 triệu.">
+<meta property="og:description" content="Đồng phục đội nhóm là hướng doanh thu chính. Lộ trình 8 tuần, kinh phí hệ thống 15 triệu/năm.">
 <meta property="og:url" content="https://duyweb.info.vn/de-xuat/hana-uniform-marketing-m3p8tz">
 <link rel="icon" href="/duyweb-favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +74,7 @@ nav.toc a:hover{color:var(--ink);border-color:var(--ink)}
 section.sec{margin-top:48px;scroll-margin-top:56px}
 .sec>h2{font-size:clamp(1.35rem,3.6vw,1.8rem);font-weight:800}
 .sec>.lead{margin-top:8px;color:var(--muted);max-width:66ch}
-.sec .n{display:inline-block;min-width:1.6em;color:var(--accent)}
+.sec .n{display:inline-block;min-width:1.6em;margin-right:.3em;color:var(--accent)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
 .grid{display:grid;gap:12px;margin-top:18px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -155,6 +155,48 @@ td.c{text-align:center}
 .close h2{font-size:1.3rem}
 .close p{margin-top:8px;opacity:.9;max-width:66ch}
 .foot{margin:28px 0 40px;font-size:13px;color:var(--muted);text-align:center}
+
+/* cost calculator */
+.calcbox{margin-top:14px;display:grid;gap:14px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 14px;font-weight:600;font-size:13.5px}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.cin h4{margin:0 0 8px;font-size:14.5px}
+.chk{display:flex;gap:8px;align-items:baseline;font-size:14px;padding:5px 0}
+.chk .num{margin-left:auto;color:var(--muted);font-size:13px}
+.cin select{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.cin input[type=number]{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.cin input[type=range]{width:100%;accent-color:var(--accent)}
+.cin output{color:var(--accent-ink)}
+.result{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.rcell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:2px}
+.rcell span{font-size:13px;color:var(--muted)}
+.rcell b{font-size:1.4rem;font-weight:800}
+.rcell.big{background:var(--ink);border-color:var(--ink)}
+.rcell.big span{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.rcell.big b{color:var(--lime)}
+
+/* order flow */
+.flow{display:grid;gap:12px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.lane{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:8px;align-content:start}
+.lane.own{background:var(--lime-soft);border-color:color-mix(in srgb,var(--lime) 55%,var(--line))}
+.lane.mkt{background:var(--sunk)}
+.lane-t{font-weight:800;font-size:14.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.srcs{display:grid;gap:8px}
+.src,.hub{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.src b,.hub b{font-size:14.5px}
+.src span,.hub span{font-size:13.5px;color:var(--muted)}
+.hub{border:2px solid var(--ink)}
+.hub.ops{border-color:var(--accent)}
+.hub.after{border-style:dashed}
+.rules2{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.arr{text-align:center;font-size:20px;line-height:1;color:var(--muted)}
+.merge{grid-column:1/-1;display:grid;gap:8px;max-width:640px;justify-self:center;width:100%}
+.months{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))}
+.mo{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--muted)}
+.mo.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.mo select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 
 /* part headers */
 .part{margin-top:56px;padding:18px 20px;border-radius:var(--r);background:var(--sunk);display:grid;gap:4px}
@@ -246,7 +288,8 @@ td.c{text-align:center}
     <a href="#tu-cham">Tự chấm 60 điểm</a>
     <a href="#dinh-huong">Định hướng</a>
     <a href="#kenh">Vai trò kênh</a>
-    <a href="#ngan-sach">Ngân sách</a>
+    <a href="#luong-don">Luồng đơn</a>
+    <a href="#ngan-sach">Kinh phí</a>
     <a href="#lo-trinh">Lộ trình 8 tuần</a>
     <a href="#noi-dung">Nội dung</a>
     <a href="#kpi">KPI</a>
@@ -263,10 +306,10 @@ td.c{text-align:center}
     <h1>Hana bán giải pháp đồng phục cho đội nhóm thể thao, không chỉ bán áo.</h1>
     <p class="sub">Doanh thu chính đến từ đơn đồng phục câu lạc bộ, đội thi đấu, nhóm chạy. Sàn thương mại điện tử dùng để bán lẻ, phủ sản phẩm và gom đánh giá. Làm theo thứ tự: nền tảng thương hiệu, hệ thống bán online, nội dung, thu hút khách, rồi tối ưu doanh thu.</p>
     <div class="stats">
-      <div class="stat"><b class="num">15 triệu</b><span>ngân sách khởi tạo (website + setup kênh)</span></div>
+      <div class="stat"><b class="num">15 triệu/năm</b><span>cả hệ thống: website, 3 kênh, vận hành nội dung</span></div>
       <div class="stat"><b>8 tuần</b><span>từ chốt chiến lược đến có số liệu thật</span></div>
       <div class="stat"><b>4 kênh</b><span>Website, Facebook, TikTok Shop, Shopee</span></div>
-      <div class="stat"><b>2 hướng</b><span>đẩy mạnh sau nền tảng: KOC bằng sản phẩm, Ads nhận diện và bám đuổi</span></div>
+      <div class="stat"><b class="num">1–2 triệu</b><span>quảng cáo mỗi tháng khi cần, theo giai đoạn</span></div>
     </div>
   </header>
 
@@ -274,10 +317,11 @@ td.c{text-align:center}
     <h2>Founder cần duyệt trong buổi họp này</h2>
     <ol>
       <li><b>Chủ trương:</b> lấy đơn đồng phục đội nhóm làm hướng doanh thu chính, bán lẻ đi kèm.</li>
-      <li><b>Ngân sách khởi tạo 15.000.000đ</b> cho website và setup 3 kênh.</li>
+      <li><b>Kinh phí hệ thống 15.000.000đ/năm</b> gồm website, 3 kênh và Duy vận hành nội dung, Marketing (<a href="#ngan-sach">chi tiết</a>).</li>
+      <li><b>Luồng đơn:</b> đơn ngoài sàn gom về web hệ thống, phí giao hàng người mua trả, từ 10 áo miễn phí (<a href="#luong-don">sơ đồ</a>).</li>
       <li><b>Lộ trình 8 tuần</b> và cơ chế báo cáo tuần, tháng.</li>
       <li><b>Mẫu sản phẩm thứ tư</b> và 7 hạng mục còn lại trong mục <a href="#can-chot">Cần chốt</a>, hạn cuối tuần 1.</li>
-      <li><b>Hướng đẩy mạnh sau nền tảng:</b> KOC bằng sản phẩm, Ads nhận diện và bám đuổi, hoặc cả hai (<a href="#hai-huong">so sánh</a>). Ngân sách chốt riêng, ngoài 15 triệu.</li>
+      <li><b>Hướng đẩy mạnh sau nền tảng:</b> KOC bằng sản phẩm, Ads nhận diện và bám đuổi, hoặc cả hai (<a href="#hai-huong">so sánh</a>). Quảng cáo 1–2 triệu/tháng theo giai đoạn; áo KOC tính vào chi phí sản phẩm.</li>
       <li><b>Cùng Duy chấm điểm thực trạng</b> theo <a href="#tu-cham">bảng 60 điểm</a> trước khi chi tiền đẩy mạnh.</li>
     </ol>
   </div>
@@ -490,7 +534,7 @@ td.c{text-align:center}
     </div>
 
     <h4 class="sub3" id="hai-huong" style="scroll-margin-top:56px">Hai hướng đẩy mạnh sau khi có nền tảng</h4>
-    <p class="muted" style="font-size:14.5px;margin-top:4px;max-width:68ch">15 triệu chỉ dùng để xây nền tảng. Khi muốn đẩy mạnh, có hai hướng chi tiền. Founder có thể chọn một hoặc cả hai, ngân sách chốt riêng theo hướng đã chọn.</p>
+    <p class="muted" style="font-size:14.5px;margin-top:4px;max-width:68ch">15 triệu/năm giữ hệ thống chạy. Khi muốn đẩy mạnh, có hai hướng: quảng cáo 1–2 triệu/tháng, và áo tặng KOC tính vào chi phí sản phẩm. Founder có thể chọn một hoặc cả hai.</p>
 
     <div class="grid g2">
       <div class="card" style="border-top:4px solid var(--lime)">
@@ -511,7 +555,7 @@ td.c{text-align:center}
         <ul>
           <li><b>Lớp nhận diện:</b> video ngắn tới người quan tâm pickleball, cầu lông, chạy bộ trong khu vực. Mục tiêu là lượt xem rẻ và tạo tệp người đã biết Hana.</li>
           <li><b>Lớp bám đuổi:</b> nhắm lại người đã xem video, tương tác Fanpage, vào website hoặc đã nhắn tin chưa chốt. Hiện feedback, ảnh đội đã nhận áo, ưu đãi đặt nhóm, dẫn về tin nhắn hoặc form báo giá.</li>
-          <li>Tháng đầu nghiêng về nhận diện, sau đó tăng dần phần bám đuổi khi tệp đã đủ lớn.</li>
+          <li>Mức tiếp cận nhanh: <b>1–2 triệu/tháng</b>. Tháng đầu nghiêng về nhận diện, sau đó tăng dần phần bám đuổi khi tệp đã đủ lớn.</li>
         </ul>
         <p class="muted"><b>Điều kiện:</b> website đã gắn Pixel Meta và TikTok; có sẵn video thật (từ hướng 1 hoặc tự quay).</p>
         <p class="muted"><b>Đo bằng:</b> chi phí mỗi lượt xem video, quy mô tệp bám đuổi, chi phí mỗi tin nhắn hoặc form báo giá, đơn đội chốt được.</p>
@@ -654,67 +698,140 @@ td.c{text-align:center}
     </div>
   </section>
 
+  <!-- 2.1 luồng đơn -->
+  <section class="sec" id="luong-don">
+    <h2><span class="n">2.1</span>Khách mua qua đâu, đơn chạy thế nào</h2>
+    <p class="lead">Hai đường đơn. Mọi đơn ngoài sàn đều gom về <b>web hệ thống</b> để quản lý một chỗ, không mất phí sàn. Đơn trên Shopee, TikTok Shop để sàn tự quản lý, phí sàn đã tính sẵn trong giá bán trên sàn.</p>
+
+    <div class="flow" role="img" aria-label="Sơ đồ luồng đơn: tin nhắn mạng xã hội, website và đơn ngoài sàn gom về web hệ thống; Shopee và TikTok Shop do sàn quản lý; cả hai cùng đi tới khâu đóng gói, giao hàng và chăm sóc sau bán.">
+      <div class="lane own">
+        <p class="lane-t">Đường 1 · Ngoài sàn <span class="pill main">Phí sàn 0%</span></p>
+        <div class="srcs">
+          <div class="src"><b>Nhắn tin mạng xã hội</b><span>Facebook, Instagram, TikTok, Zalo. Chat tư vấn, báo giá, khách chốt thì lên đơn trên web hệ thống.</span></div>
+          <div class="src"><b>Đặt trên website</b><span>Khách tự đặt hàng lẻ, hoặc gửi form báo giá đơn đội.</span></div>
+          <div class="src"><b>Đơn ngoài khác</b><span>Gọi điện, CLB, người quen giới thiệu, giải đấu. Nhập vào web hệ thống.</span></div>
+        </div>
+        <div class="arr" aria-hidden="true">↓</div>
+        <div class="hub"><b>Web hệ thống Hana</b><span>Quản lý đơn, khách hàng, tồn kho, trạng thái đơn. Một chỗ cho mọi đơn ngoài sàn.</span>
+          <ul class="rules2"><li>Phí giao hàng: <b>người mua trả</b>, báo khi chốt đơn</li><li><b>Từ 10 áo</b>: Hana miễn phí giao hàng</li></ul>
+        </div>
+      </div>
+      <div class="lane mkt">
+        <p class="lane-t">Đường 2 · Trên sàn <span class="pill">Phí sàn tự trừ</span></p>
+        <div class="srcs">
+          <div class="src"><b>Shopee</b><span>Khách tìm, đặt và thanh toán trên sàn. Phí sàn khoảng 27% giá bán.</span></div>
+          <div class="src"><b>TikTok Shop</b><span>Khách mua từ video, livestream, Affiliate. Phí sàn khoảng 30% giá bán.</span></div>
+        </div>
+        <div class="arr" aria-hidden="true">↓</div>
+        <div class="hub"><b>Sàn tự quản lý đơn</b><span>Đơn, thanh toán, vận chuyển theo quy định sàn. Hana chỉ xác nhận và đóng gói.</span>
+          <ul class="rules2"><li>Giá trên sàn đặt cao hơn giá web để bù phí</li><li>Khách sàn hỏi đơn đội: mời sang nhắn tin để báo giá riêng</li></ul>
+        </div>
+      </div>
+      <div class="merge">
+        <div class="arr" aria-hidden="true">↓</div>
+        <div class="hub ops"><b>Vận hành chung</b><span>Đóng gói · giao đơn vị vận chuyển · đối soát tiền · xử lý đổi trả. Đội Hana làm giai đoạn đầu; khi đơn ổn định có thể chuyển cho Onflow Fulfillment.</span></div>
+        <div class="arr" aria-hidden="true">↓</div>
+        <div class="hub after"><b>Sau bán</b><span>Xin ảnh đội mặc áo và đánh giá · nhắc CLB đặt lại mùa sau · dùng ảnh làm nội dung và quảng cáo bám đuổi.</span></div>
+      </div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Đường đơn</th><th>Ai xử lý</th><th>Phí sàn</th><th>Phí giao hàng</th></tr></thead>
+        <tbody>
+          <tr><td><b>Nhắn tin mạng xã hội</b></td><td>Chat tư vấn, chốt rồi lên đơn trên web</td><td>0</td><td>Người mua trả · từ 10 áo miễn phí</td></tr>
+          <tr><td><b>Website</b></td><td>Khách tự đặt, Hana xác nhận</td><td>0</td><td>Người mua trả · từ 10 áo miễn phí</td></tr>
+          <tr><td><b>Đơn ngoài khác</b></td><td>Nhập vào web hệ thống</td><td>0</td><td>Người mua trả · từ 10 áo miễn phí</td></tr>
+          <tr><td><b>Shopee</b></td><td>Sàn quản lý, Hana đóng gói</td><td>~27%</td><td>Theo chính sách sàn</td></tr>
+          <tr><td><b>TikTok Shop</b></td><td>Sàn quản lý, Hana đóng gói</td><td>~30%</td><td>Theo chính sách sàn</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Mục tiêu vận hành: <b>kéo càng nhiều đơn về đường 1 càng tốt</b>, nhất là đơn đội. Sàn dùng để khách lạ tìm thấy Hana và để có đánh giá; khách đã quen thì mời đặt lại qua tin nhắn hoặc web.</p>
+  </section>
+
   <!-- 3 -->
   <section class="sec" id="ngan-sach">
-    <h2><span class="n">3</span>Dự toán ngân sách khởi tạo</h2>
-    <p class="lead">Tổng 15.000.000đ: 10 triệu website, 5 triệu setup các kênh. Đây là cơ cấu đề xuất để làm việc với đơn vị triển khai, chưa phải báo giá đã xác nhận.</p>
+    <h2><span class="n">3</span>Kinh phí hệ thống bán hàng online</h2>
+    <p class="lead">Kinh phí chỉ có hai khoản: <b>15 triệu mỗi năm</b> cho cả hệ thống, và <b>quảng cáo 1–2 triệu mỗi tháng</b> khi cần, bật theo từng giai đoạn. Phí sàn không phải khoản chi riêng: sàn tự trừ trên từng đơn.</p>
 
-    <div class="bbar" role="img" aria-label="Website 10 triệu, Facebook 1 triệu, TikTok Shop 1,5 triệu, Shopee 1,5 triệu, liên kết cấu hình 1 triệu">
-      <i style="flex:10;background:var(--accent)"></i>
-      <i style="flex:1;background:#3E8FC4"></i>
-      <i style="flex:1.5;background:var(--lime)"></i>
-      <i style="flex:1.5;background:#E58A3A"></i>
-      <i style="flex:1;background:var(--muted)"></i>
-    </div>
-    <div class="legend">
-      <span><i style="background:var(--accent)"></i>Website</span>
-      <span><i style="background:#3E8FC4"></i>Facebook</span>
-      <span><i style="background:var(--lime)"></i>TikTok Shop</span>
-      <span><i style="background:#E58A3A"></i>Shopee</span>
-      <span><i style="background:var(--muted)"></i>Liên kết, cấu hình</span>
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card"><span class="pill">Cố định</span><h3 style="margin-top:8px">Hệ thống</h3><p class="num" style="font-size:1.25rem;font-weight:800;margin-top:4px">15 triệu/năm</p><p class="muted">Website, 3 kênh, Duy chăm nội dung và vận hành Marketing.</p></div>
+      <div class="card"><span class="pill main">Bật tắt theo tháng</span><h3 style="margin-top:8px">Quảng cáo</h3><p class="num" style="font-size:1.25rem;font-weight:800;margin-top:4px">1 – 2 triệu/tháng</p><p class="muted">Chỉ chạy ở giai đoạn cần tiếp cận nhanh.</p></div>
+      <div class="card"><span class="pill">Theo đơn sàn</span><h3 style="margin-top:8px">Phí sàn</h3><p class="num" style="font-size:1.25rem;font-weight:800;margin-top:4px">27% · 30%</p><p class="muted">Shopee, TikTok Shop. Đã tính trong giá bán trên sàn.</p></div>
+      <div class="card"><span class="pill">Theo đơn ngoài sàn</span><h3 style="margin-top:8px">Phí giao hàng</h3><p class="num" style="font-size:1.25rem;font-weight:800;margin-top:4px">Người mua trả</p><p class="muted">Từ 10 áo Hana miễn phí giao hàng.</p></div>
     </div>
 
+    <h3 class="sub3" style="margin-top:32px">15 triệu mỗi năm gồm những gì</h3>
     <div class="tw">
       <table>
-        <thead><tr><th>Hạng mục</th><th>Gồm</th><th class="r">Dự toán (đ)</th></tr></thead>
+        <thead><tr><th>Hạng mục</th><th>Gồm</th><th class="r">Dự toán (đ/năm)</th></tr></thead>
         <tbody>
-          <tr><td>Thiết kế và phát triển website</td><td>Giới thiệu, danh mục theo môn, trang chi tiết mẫu, trang đặt đội, form báo giá, SEO cơ bản, gắn Pixel Meta và TikTok</td><td class="r">10.000.000</td></tr>
-          <tr><td>Setup Facebook Fanpage</td><td>Ảnh bìa, thông tin, album, tin nhắn tự động, nút liên hệ</td><td class="r">1.000.000</td></tr>
-          <tr><td>Setup TikTok Shop</td><td>Đăng ký, xác minh, gian hàng, đăng sản phẩm ban đầu</td><td class="r">1.500.000</td></tr>
-          <tr><td>Setup Shopee</td><td>Gian hàng, bộ nhận diện, đăng sản phẩm, phân loại</td><td class="r">1.500.000</td></tr>
-          <tr><td>Chuẩn hóa và liên kết các kênh</td><td>Đồng bộ logo, mô tả, chính sách; nối các kênh về website và Zalo</td><td class="r">1.000.000</td></tr>
-          <tr class="total"><td>Tổng</td><td></td><td class="r">15.000.000</td></tr>
+          <tr><td><b>Website · web hệ thống</b></td><td>Thiết kế, phát triển, duy trì cả năm: giới thiệu, danh mục theo môn, trang chi tiết mẫu, trang đặt đội, form báo giá, quản lý đơn ngoài sàn, SEO cơ bản, gắn Pixel Meta và TikTok</td><td class="r">10.000.000</td></tr>
+          <tr><td><b>Kênh online · vận hành Marketing</b></td><td>Setup Fanpage, TikTok Shop, Shopee và liên kết các kênh; Duy chăm nội dung (4 bài Facebook, 3 video mỗi tuần, bài SEO website), vận hành quảng cáo, báo cáo tuần và tháng</td><td class="r">5.000.000</td></tr>
+          <tr class="total"><td>Tổng hệ thống</td><td></td><td class="r">15.000.000</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note warn"><b>Chưa gồm:</b> tiền quảng cáo (trả thẳng cho nền tảng), giá vốn áo, áo tặng KOC (chi phí sản phẩm do Founder quyết số lượng), phí sàn theo đơn, phí giao hàng khi miễn phí cho đơn từ 10 áo, và phí kho vận Onflow nếu sau này chuyển sang.</p>
 
-    <p class="note warn"><b>15 triệu là chi phí dựng nền, chưa phải ngân sách Marketing.</b> Không nên đổ tiền quảng cáo lớn khi chưa có bộ ảnh, video, bảng giá đội và quy trình nhận đơn.</p>
-
-    <h3 style="margin-top:28px;font-size:1.1rem">Các khoản cần tách riêng</h3>
+    <h3 class="sub3" style="margin-top:32px">Quảng cáo theo giai đoạn</h3>
     <div class="tw">
       <table>
-        <thead><tr><th>Khoản mục</th><th>Tính chất</th><th>Nằm trong 15 triệu?</th></tr></thead>
+        <thead><tr><th>Giai đoạn</th><th>Mục tiêu</th><th class="r">Quảng cáo/tháng (đ)</th></tr></thead>
         <tbody>
-          <tr><td>Website và setup kênh</td><td>Một lần</td><td class="c">Có</td></tr>
-          <tr><td>Chụp ảnh, quay video sản phẩm</td><td>Sản xuất nội dung</td><td class="c">Không</td></tr>
-          <tr><td>Áo tặng KOC (tính theo giá vốn)</td><td>Hướng đẩy mạnh 1</td><td class="c">Không</td></tr>
-          <tr><td>Quảng cáo nhận diện, bám đuổi</td><td>Hướng đẩy mạnh 2</td><td class="c">Không</td></tr>
-          <tr><td>Mẫu thử, sản phẩm mẫu</td><td>Chi phí sản phẩm</td><td class="c">Không</td></tr>
-          <tr><td>Nhân sự vận hành</td><td>Định kỳ hằng tháng</td><td class="c">Không</td></tr>
-          <tr><td>Phí sàn, vận chuyển, khuyến mãi</td><td>Theo từng đơn</td><td class="c">Không</td></tr>
-          <tr><td>Tên miền, hosting năm sau</td><td>Gia hạn hằng năm</td><td class="c">Không</td></tr>
+          <tr><td>Tháng 1 · dựng nền</td><td>Làm web, setup kênh, chụp áo mẫu. Chưa chạy</td><td class="r">0</td></tr>
+          <tr><td>Tháng 2 · ra mắt</td><td>Nhận diện: video ngắn tới người chơi trong khu vực</td><td class="r">1.000.000</td></tr>
+          <tr><td>Tháng 3–4 · tiếp cận nhanh</td><td>Nhận diện và bám đuổi, dồn cho mùa giải, đợt CLB đặt áo</td><td class="r">2.000.000</td></tr>
+          <tr><td>Các tháng sau · duy trì</td><td>Bám đuổi người đã xem, đã nhắn tin; tăng lại khi vào mùa</td><td class="r">1.000.000 – 2.000.000</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note">Với 1–2 triệu/tháng, nên dồn cho một khu vực và một môn mỗi đợt (ví dụ pickleball tại TP.HCM). Đây là tiền trả thẳng cho Facebook, TikTok, chưa gồm thuế, phí nền tảng ghi trên hóa đơn. Tháng nào số liệu không tốt thì dừng, không mất gì ngoài tiền đã chạy.</p>
 
-    <h3 style="margin-top:28px;font-size:1.1rem">Đầu tư theo 3 giai đoạn</h3>
+    <!-- Theo đơn -->
+    <h3 class="sub3" style="margin-top:32px">Lãi mỗi áo theo đường đơn</h3>
     <div class="tw">
       <table>
-        <thead><tr><th>Giai đoạn</th><th>Nội dung</th><th class="r">Ngân sách</th></tr></thead>
+        <thead><tr><th>Mỗi áo</th><th class="r">Shopee</th><th class="r">TikTok Shop</th><th class="r">Đơn đội 21–50 áo<br>(nhắn tin, web)</th></tr></thead>
         <tbody>
-          <tr><td><b>GĐ1</b></td><td>Xây nền tảng online</td><td class="r">15 triệu</td></tr>
-          <tr><td><b>GĐ2</b></td><td>Đẩy mạnh: KOC bằng sản phẩm và/hoặc Ads nhận diện, bám đuổi (<a href="#hai-huong">chi tiết</a>)</td><td class="r">Chốt theo hướng chọn</td></tr>
-          <tr><td><b>GĐ3</b></td><td>Mở rộng quảng cáo, Affiliate, cộng đồng, bán hàng</td><td class="r">Theo kết quả GĐ2</td></tr>
+          <tr><td>Giá bán</td><td class="r">180.000</td><td class="r">180.000</td><td class="r">170.000</td></tr>
+          <tr><td>Giá vốn</td><td class="r">−90.000</td><td class="r">−90.000</td><td class="r">−90.000</td></tr>
+          <tr><td>Phí sàn trên giá bán</td><td class="r">27% · −48.600</td><td class="r">30% · −54.000</td><td class="r">0</td></tr>
+          <tr><td>Phí giao hàng</td><td class="r">Theo sàn</td><td class="r">Theo sàn</td><td class="r">Hana trả (từ 10 áo), chia ra mỗi áo rất nhỏ</td></tr>
+          <tr class="total"><td>Còn lại trước quảng cáo, vận hành</td><td class="r">41.400 · 23%</td><td class="r">36.000 · 20%</td><td class="r">~80.000 · 47%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note warn">Giá bán, giá vốn là số giả định từ <a href="#p-gia">yếu tố Giá bán</a>; sẽ tính lại khi Founder chốt giá thật. Hai điều rút ra: <b>giá trên sàn phải cao hơn giá web</b> để bù 27–30% phí, và <b>một đơn đội 30 áo cho lãi bằng gần 60 đơn lẻ trên sàn</b>.</p>
+
+    <!-- Máy tính -->
+    <h3 class="sub3" style="margin-top:32px" id="tinh-kinh-phi">Bảng tính kinh phí 12 tháng</h3>
+    <p class="muted" style="font-size:14px;margin-top:4px">Chọn một kế hoạch có sẵn, rồi chỉnh mức quảng cáo từng tháng. Tổng tự cập nhật.</p>
+
+    <div class="calcbox">
+      <div class="presets" role="group" aria-label="Kế hoạch có sẵn">
+        <button type="button" class="tab" data-p="none">Không quảng cáo</button>
+        <button type="button" class="tab" data-p="stage">Theo giai đoạn · đề xuất</button>
+        <button type="button" class="tab" data-p="full">2 triệu mọi tháng</button>
+      </div>
+      <div class="months" id="months"></div>
+      <div class="result" aria-live="polite">
+        <div class="rcell"><span>Hệ thống</span><b class="num">15.000.000đ</b></div>
+        <div class="rcell"><span>Quảng cáo 12 tháng</span><b class="num" id="rAds">0</b></div>
+        <div class="rcell big"><span>Tổng năm đầu</span><b class="num" id="rTot">0</b></div>
+      </div>
+      <p class="muted" style="font-size:13px" id="rAvg"></p>
+    </div>
+
+    <h3 class="sub3" style="margin-top:32px">Đầu tư theo 3 giai đoạn</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Giai đoạn</th><th>Nội dung</th><th class="r">Kinh phí</th></tr></thead>
+        <tbody>
+          <tr><td><b>GĐ1</b></td><td>Dựng hệ thống, ra mắt, Duy vận hành nội dung</td><td class="r">15 triệu/năm</td></tr>
+          <tr><td><b>GĐ2</b></td><td>Đẩy mạnh: Ads nhận diện, bám đuổi; KOC bằng sản phẩm (<a href="#hai-huong">chi tiết</a>)</td><td class="r">Ads 1–2 triệu/tháng</td></tr>
+          <tr><td><b>GĐ3</b></td><td>Mở rộng quảng cáo, Affiliate, cộng đồng; chuyển kho vận sang Onflow khi đơn ổn định</td><td class="r">Theo kết quả GĐ2</td></tr>
         </tbody>
       </table>
     </div>
@@ -923,9 +1040,9 @@ td.c{text-align:center}
       <div class="ci"><span class="bx"></span><div><b>Sản xuất</b><span>Năng lực, số lượng tối thiểu cho đơn đội, thời gian hoàn thành.</span></div></div>
       <div class="ci"><span class="bx"></span><div><b>Thương hiệu</b><span>Logo, màu sắc, định vị và thông điệp Hana.</span></div></div>
       <div class="ci"><span class="bx"></span><div><b>Khách hàng</b><span>Đã chốt: đội nhóm là chính. Cần thêm danh sách CLB quen biết để tiếp cận trước.</span></div></div>
-      <div class="ci"><span class="bx"></span><div><b>Ngân sách</b><span>15 triệu khởi tạo; chọn hướng đẩy mạnh và ngân sách cho hướng đó; chi phí vận hành tháng.</span></div></div>
+      <div class="ci"><span class="bx"></span><div><b>Ngân sách</b><span>15 triệu/năm hệ thống; quảng cáo 1–2 triệu/tháng bật theo giai đoạn; số áo tặng KOC.</span></div></div>
       <div class="ci"><span class="bx"></span><div><b>Nhân sự</b><span>Ai tư vấn, báo giá, chốt đơn, đóng gói, chăm sóc khách.</span></div></div>
-      <div class="ci"><span class="bx"></span><div><b>Chính sách</b><span>Đổi trả, bảo hành, đặt cọc, giao hàng, xử lý đơn thiết kế riêng.</span></div></div>
+      <div class="ci"><span class="bx"></span><div><b>Chính sách</b><span>Đổi trả, bảo hành, đặt cọc, xử lý đơn thiết kế riêng. Đã chốt: phí giao hàng người mua trả, từ 10 áo miễn phí.</span></div></div>
     </div>
   </section>
 
@@ -935,13 +1052,13 @@ td.c{text-align:center}
     <div class="princ">
       <div class="card"><div><h3>Không làm Marketing chỉ để có mặt trên Internet</h3><p class="muted">Mỗi kênh phải gắn với một mục tiêu kinh doanh và một con số đo được.</p></div></div>
       <div class="card"><div><h3>Bán giải pháp đồng phục cho cộng đồng thể thao</h3><p class="muted">Một CLB hài lòng mang lại đơn lặp lại mỗi mùa và giới thiệu sang CLB khác.</p></div></div>
-      <div class="card"><div><h3>Đo được hiệu quả đầu tư</h3><p class="muted">15 triệu không chỉ mua một website và ba gian hàng, mà là nền để tiếp tục tăng doanh thu.</p></div></div>
+      <div class="card"><div><h3>Đo được hiệu quả đầu tư</h3><p class="muted">15 triệu mỗi năm không chỉ mua một website và ba gian hàng, mà là nền để tiếp tục tăng doanh thu.</p></div></div>
     </div>
   </section>
 
   <div class="close">
     <h2>Đề xuất</h2>
-    <p>Duyệt ngân sách 15.000.000đ để xây nền tảng; chọn hướng đẩy mạnh (KOC bằng sản phẩm, Ads nhận diện và bám đuổi, hoặc cả hai) và chốt ngân sách sau khi cùng chấm điểm thực trạng; duyệt chủ trương triển khai Marketing theo lộ trình 8 tuần, lấy đồng phục đội nhóm làm hướng doanh thu chính. Duy phụ trách định hướng, điều phối và báo cáo tiến độ cùng Founder. Sau 8 tuần, quyết định bước tiếp theo dựa trên số liệu thật.</p>
+    <p>Duyệt kinh phí hệ thống 15.000.000đ/năm (website, 3 kênh, Duy vận hành nội dung và Marketing), quảng cáo 1–2 triệu/tháng bật theo giai đoạn, và luồng đơn gom về web hệ thống. Lấy đồng phục đội nhóm làm hướng doanh thu chính. Duy phụ trách định hướng, điều phối và báo cáo tiến độ cùng Founder. Sau 8 tuần, quyết định bước tiếp theo dựa trên số liệu thật.</p>
   </div>
 
   <p class="foot">Duy Web · Zalo 0938 415 218 · duyweb.info.vn · Bản đề xuất nội bộ, số liệu ngân sách là dự toán chưa phải báo giá xác nhận.</p>
@@ -998,6 +1115,32 @@ td.c{text-align:center}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("Đã sao chép. Dán vào Zalo gửi Duy.")},fallback)}else fallback()};
   document.getElementById("sReset").onclick=function(){if(!confirm("Xóa toàn bộ điểm đã chấm?"))return;S={};save();paint()};
   paint();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('months'); if(!box)return;
+  var LV=[0,1000000,1500000,2000000];
+  var P={none:[0,0,0,0,0,0,0,0,0,0,0,0],stage:[0,1000000,2000000,2000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000],full:[2000000,2000000,2000000,2000000,2000000,2000000,2000000,2000000,2000000,2000000,2000000,2000000]};
+  var f=function(n){return Math.round(n).toLocaleString('vi-VN')};
+  var sel=[];
+  for(var m=0;m<12;m++){
+    var w=document.createElement('label');w.className='mo';
+    var t=document.createElement('span');t.textContent='Tháng '+(m+1);w.appendChild(t);
+    var s=document.createElement('select');s.setAttribute('aria-label','Quảng cáo tháng '+(m+1));
+    LV.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v?f(v):'Không chạy';s.appendChild(o)});
+    s.addEventListener('change',calc);w.appendChild(s);box.appendChild(w);sel.push(s);
+  }
+  function calc(){
+    var ads=0,on=0;sel.forEach(function(s){var v=+s.value;ads+=v;if(v)on++;s.parentNode.classList.toggle('on',v>0)});
+    document.getElementById('rAds').textContent=f(ads)+'đ';
+    document.getElementById('rTot').textContent=f(15000000+ads)+'đ';
+    document.getElementById('rAvg').textContent='Chạy quảng cáo '+on+'/12 tháng. Bình quân cả năm khoảng '+f((15000000+ads)/12)+'đ/tháng. Chưa gồm giá vốn áo, áo KOC, phí sàn theo đơn và phí giao hàng cho đơn từ 10 áo.';
+    var cur=null;Object.keys(P).forEach(function(k){if(P[k].every(function(v,i){return +sel[i].value===v}))cur=k});
+    document.querySelectorAll('.presets .tab').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===cur?'true':'false')});
+  }
+  document.querySelectorAll('.presets .tab').forEach(function(b){b.onclick=function(){P[b.dataset.p].forEach(function(v,i){sel[i].value=v});calc()}});
+  P.stage.forEach(function(v,i){sel[i].value=v});calc();
 })();
 </script>
 <script src="/quote-track.js" data-version="v2" defer></script>
