@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://hoatuoiangel.com/views/plugins/skd-seo/assets/main-sitemap.xsl"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=page</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=post-category</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=post-1</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=product-category</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=product-1</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=product-2</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=product-3</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=product-4</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=product-5</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+<sitemap>
+<loc>https://hoatuoiangel.com/sitemap.xml?p=product-6</loc>
+<lastmod>2026-12-11T09:16:29+07:00</lastmod>
+</sitemap>
+</sitemapindex>

@@ -1,0 +1,22 @@
+{
+  "url": "https://cbenergy.vn/",
+  "above_fold": {
+    "h1_visible": true,
+    "cta_visible": false,
+    "hero_image": "https://cbenergy.vn/thumbs/106x72x1/upload/photo/logo-nen-trang-1788004289.png.webp"
+  },
+  "mobile": {
+    "viewport_meta": true,
+    "horizontal_scroll": false,
+    "touch_targets_ok": true
+  },
+  "layout": {
+    "overlapping_elements": [],
+    "text_overflow": []
+  },
+  "fonts": {
+    "base_size": 14,
+    "readable": false
+  },
+  "error": null
+}

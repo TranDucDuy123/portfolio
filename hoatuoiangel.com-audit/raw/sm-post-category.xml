@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://hoatuoiangel.com/views/plugins/skd-seo/assets/main-sitemap.xsl"?>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://hoatuoiangel.com/tin-tuc</loc>
+<lastmod>2026-12-11T09:16:34+07:00</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://hoatuoiangel.com/chinh-sach</loc>
+<lastmod>2026-12-11T09:16:34+07:00</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://hoatuoiangel.com/chu-de</loc>
+<lastmod>2026-12-11T09:16:34+07:00</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://hoatuoiangel.com/dich-vu</loc>
+<lastmod>2026-12-11T09:16:34+07:00</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.5</priority>
+</url>
+<url>
+<loc>https://hoatuoiangel.com/y-nghia-hoa</loc>
+<lastmod>2026-12-11T09:16:34+07:00</lastmod>
+<changefreq>weekly</changefreq>
+<priority>0.5</priority>
+</url>
+</urlset>

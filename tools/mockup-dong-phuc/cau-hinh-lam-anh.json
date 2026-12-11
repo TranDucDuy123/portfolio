@@ -1,0 +1,31 @@
+{
+  "form": ["polo-truoc", "polo-sau", "thun-truoc", "thun-sau"],
+  "nen": "#ffffff",
+  "thu_muc_ra": "ket-qua/lam-anh",
+  "mau": [
+    {"ten": "01-trang-xanh-reu", "than": "#f7f7f4", "tay": "#06452f", "co": "#06452f", "bo_tay": "#c9923f",
+     "logo": [{"file": "logo/lam-anh.png", "vi_tri": "nguc_trai", "rong": 165},
+              {"file": "logo/lam-anh.png", "vi_tri": "tay_phai", "rong": 90, "mau": "#ffffff"},
+              {"file": "logo/lam-anh.png", "vi_tri": "lung_tren", "rong": 380}]},
+    {"ten": "02-xanh-reu-vang", "than": "#06452f", "co": "#c9923f", "bo_tay": "#c9923f",
+     "logo": [{"file": "logo/lam-anh.png", "vi_tri": "nguc_trai", "rong": 165, "mau": "#ffffff"},
+              {"file": "logo/lam-anh.png", "vi_tri": "tay_phai", "rong": 90, "mau": "#c9923f"},
+              {"file": "logo/lam-anh.png", "vi_tri": "lung_tren", "rong": 380, "mau": "#c9923f"}]},
+    {"ten": "03-kem-xanh-reu", "than": "#f1e8d6", "tay": "#06452f", "co": "#06452f", "bo_tay": "#c9923f",
+     "logo": [{"file": "logo/lam-anh.png", "vi_tri": "nguc_trai", "rong": 165},
+              {"file": "logo/lam-anh.png", "vi_tri": "tay_phai", "rong": 90, "mau": "#c9923f"},
+              {"file": "logo/lam-anh.png", "vi_tri": "lung_tren", "rong": 380}]},
+    {"ten": "04-chuyen-mau-xanh", "than": {"kieu": "chuyen", "mau": ["#06452f", "#0f7a55", "#2bb37a"], "goc": 70}, "co": "#c9923f", "bo_tay": "#c9923f",
+     "logo": [{"file": "logo/lam-anh.png", "vi_tri": "nguc_trai", "rong": 165, "mau": "#ffffff"},
+              {"file": "logo/lam-anh.png", "vi_tri": "tay_phai", "rong": 90, "mau": "#ffffff"},
+              {"file": "logo/lam-anh.png", "vi_tri": "lung_tren", "rong": 380, "mau": "#ffffff"}]},
+    {"ten": "05-cham-bi-xanh", "than": {"kieu": "cham", "mau": ["#f7f7f4", "#0f7a55"], "co": 26, "goc": 90}, "tay": "#06452f", "co": "#06452f", "bo_tay": "#c9923f",
+     "logo": [{"file": "logo/lam-anh.png", "vi_tri": "nguc_trai", "rong": 165},
+              {"file": "logo/lam-anh.png", "vi_tri": "tay_phai", "rong": 90, "mau": "#ffffff"},
+              {"file": "logo/lam-anh.png", "vi_tri": "lung_tren", "rong": 380}]},
+    {"ten": "06-soc-cheo-vang", "than": {"kieu": "soc", "mau": ["#f7f7f4", "#ecd9b4"], "rong": 64, "goc": 35}, "tay": "#06452f", "co": "#06452f", "bo_tay": "#c9923f",
+     "logo": [{"file": "logo/lam-anh.png", "vi_tri": "nguc_trai", "rong": 165},
+              {"file": "logo/lam-anh.png", "vi_tri": "tay_phai", "rong": 90, "mau": "#ffffff"},
+              {"file": "logo/lam-anh.png", "vi_tri": "lung_tren", "rong": 380}]}
+  ]
+}

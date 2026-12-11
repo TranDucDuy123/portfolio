@@ -1,0 +1,266 @@
+{
+ "summary": {
+  "health_score": 42,
+  "business_type": "Dịch vụ địa phương + bán thiết bị (lắp đặt điện mặt trời, Đức Linh – Lâm Đồng & Hòa Hội – Vũng Tàu)",
+  "top_findings": [
+   "195/394 trang có thẻ title rỗng",
+   "354/394 trang thiếu meta description",
+   "53 URL trong sitemap trả 404; namespace sitemap sai",
+   "Trang chủ desktop 24,8 MB, LCP lab mobile ~33,6 s, CLS desktop 0,70",
+   "Ghi chú nội bộ '(Đánh mạnh vào khách B2B/Nông nghiệp)' hiển thị trên trang chủ"
+  ],
+  "quick_wins": [
+   "Fallback title trong CMS",
+   "Fallback meta description",
+   "Làm sạch sitemap + khai báo trong robots.txt",
+   "Bỏ lazy-load ảnh banner, thêm fetchpriority=high",
+   "Sửa schema Organization, thêm LocalBusiness"
+  ]
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 55,
+   "what_works": [
+    "HTTPS và redirect 301 chuẩn",
+    "404 thật",
+    "Nội dung render từ server",
+    "Canonical tự trỏ trên 381/394 trang"
+   ],
+   "findings": [
+    {
+     "title": "53 URL sitemap trả 404",
+     "severity": "Critical",
+     "description": "Các URL đèn, quạt, san-pham-pin-1-* trong sitemap trả 404.",
+     "recommendation": "Gỡ khỏi sitemap hoặc redirect 301."
+    },
+    {
+     "title": "Namespace sitemap sai",
+     "severity": "High",
+     "description": "xmlns dùng https://www.sitemaps.org thay vì http://.",
+     "recommendation": "Sửa namespace."
+    },
+    {
+     "title": "Link nội bộ hỏng",
+     "severity": "High",
+     "description": "Địa chỉ bị gắn thành link; /giai-phap, /dien-mat-troi-co-luu-tru trả 404.",
+     "recommendation": "Sửa hoặc redirect."
+    },
+    {
+     "title": "Phân trang canonical về trang 1",
+     "severity": "Medium",
+     "description": "/san-pham?page=N canonical về /san-pham.",
+     "recommendation": "Canonical tự trỏ."
+    },
+    {
+     "title": "robots.txt thiếu Sitemap",
+     "severity": "Medium",
+     "description": "Không có dòng Sitemap.",
+     "recommendation": "Thêm Sitemap: https://cbenergy.vn/sitemap.xml."
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 55,
+   "what_works": [
+    "Không có trang mỏng, trung vị 2.135 chữ",
+    "Có trạm kỹ thuật, dự án, thương hiệu cụ thể",
+    "13 bài blog đúng nhu cầu tìm kiếm"
+   ],
+   "findings": [
+    {
+     "title": "Ghi chú nội bộ lộ ra trang chủ",
+     "severity": "Critical",
+     "description": "'(Đánh mạnh vào khách B2B/Nông nghiệp)'.",
+     "recommendation": "Gỡ ngay."
+    },
+    {
+     "title": "Blog thiếu tác giả và ngày",
+     "severity": "High",
+     "description": "Không có byline, ngày đăng, ngày cập nhật.",
+     "recommendation": "Thêm tác giả kỹ sư và ngày."
+    },
+    {
+     "title": "Bài chi phí không có con số",
+     "severity": "High",
+     "description": "Không có bảng giá hay đơn giá/kWp.",
+     "recommendation": "Thêm bảng giá theo quy mô và ví dụ dự án thật."
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 30,
+   "what_works": [
+    "Title trang chủ nhắm đúng từ khóa địa phương"
+   ],
+   "findings": [
+    {
+     "title": "Title rỗng",
+     "severity": "Critical",
+     "description": "195/394 trang có <title></title>.",
+     "recommendation": "Fallback title trong template."
+    },
+    {
+     "title": "Meta description rỗng",
+     "severity": "Critical",
+     "description": "354/394 trang.",
+     "recommendation": "Fallback description."
+    },
+    {
+     "title": "H1 trang chủ không có từ khóa, không có H2",
+     "severity": "High",
+     "description": "H1 = 'CB Energy Technology'.",
+     "recommendation": "Đổi H1, dùng H2 cho các section."
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 30,
+   "what_works": [
+    "Organization + BreadcrumbList toàn site"
+   ],
+   "findings": [
+    {
+     "title": "Organization sai địa phương",
+     "severity": "High",
+     "description": "addressLocality Ho Chi Minh, country 'vi'.",
+     "recommendation": "Sửa thành Đức Linh, Lâm Đồng, VN."
+    },
+    {
+     "title": "Thiếu LocalBusiness",
+     "severity": "High",
+     "description": "Không có schema cho 2 cơ sở.",
+     "recommendation": "Thêm LocalBusiness."
+    },
+    {
+     "title": "Product schema chỉ có 2 trang",
+     "severity": "High",
+     "description": "Khoảng 200 sản phẩm không có.",
+     "recommendation": "Sinh tự động."
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 15,
+   "what_works": [
+    "TTFB khoảng 0,4 s"
+   ],
+   "findings": [
+    {
+     "title": "Trang chủ 24,8 MB",
+     "severity": "High",
+     "description": "46 file trên 150 KB; ảnh .png.webp thực chất là PNG.",
+     "recommendation": "Chuyển sang WebP/AVIF thật, resize."
+    },
+    {
+     "title": "LCP chậm",
+     "severity": "High",
+     "description": "Banner 1,7 MB bị lazy-load; LCP lab mobile ~33,6 s, desktop ~5,7 s.",
+     "recommendation": "Bỏ lazy, fetchpriority=high, nén."
+    },
+    {
+     "title": "CLS desktop 0,70",
+     "severity": "High",
+     "description": "Đo lab.",
+     "recommendation": "Khai báo kích thước ảnh, cố định chiều cao slider."
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 50,
+   "what_works": [
+    "Server-rendered",
+    "Không chặn bot AI"
+   ],
+   "findings": [
+    {
+     "title": "Nội dung khó trích dẫn",
+     "severity": "Medium",
+     "description": "Thiếu đoạn trả lời trực tiếp, bảng số liệu, FAQ.",
+     "recommendation": "Thêm khối trả lời và bảng."
+    },
+    {
+     "title": "Không có llms.txt",
+     "severity": "Low",
+     "description": "404.",
+     "recommendation": "Tùy chọn."
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "score": 45,
+   "what_works": [
+    "Chỉ 8/7.202 ảnh thiếu alt"
+   ],
+   "findings": [
+    {
+     "title": "Ảnh giả WebP, nặng",
+     "severity": "High",
+     "description": "Content-Type image/png, 260–720 KB/ảnh.",
+     "recommendation": "Chuyển đổi thật."
+    },
+    {
+     "title": "23 ảnh thiếu width/height",
+     "severity": "Medium",
+     "description": "Trên trang chủ.",
+     "recommendation": "Thêm kích thước."
+    }
+   ]
+  }
+ ],
+ "action_plan": {
+  "phases": [
+   {
+    "name": "Phase 1: Critical Fixes",
+    "timeframe": "Week 1",
+    "items": [
+     "Gỡ ghi chú nội bộ",
+     "Fallback title",
+     "Fallback description",
+     "Làm sạch sitemap",
+     "Sửa link hỏng"
+    ]
+   },
+   {
+    "name": "Phase 2: High-Impact Improvements",
+    "timeframe": "Weeks 2-3",
+    "items": [
+     "Tối ưu banner LCP",
+     "Chuyển ảnh sang WebP thật",
+     "Sửa CLS",
+     "H1/H2 trang chủ",
+     "Title/description thủ công cho 20 trang chính",
+     "LocalBusiness + Product schema"
+    ]
+   },
+   {
+    "name": "Phase 3: Content & Authority",
+    "timeframe": "Month 2",
+    "items": [
+     "Tác giả + ngày cho blog",
+     "Viết lại bài chi phí có bảng giá",
+     "Trang địa phương",
+     "Bằng chứng cho con số 5000+/50+/300+"
+    ]
+   },
+   {
+    "name": "Phase 4: Monitoring & Iteration",
+    "timeframe": "Ongoing",
+    "items": [
+     "Kết nối Search Console + PageSpeed API",
+     "Crawl lại hàng tháng"
+    ]
+   }
+  ]
+ },
+ "artifacts": {
+  "findings_dir": "findings/",
+  "screenshots_dir": "screenshots/"
+ }
+}

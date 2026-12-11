@@ -1,0 +1,310 @@
+{
+ "mobile_throttled": {
+  "ttfb": 852.8999999999069,
+  "fcp": 5600,
+  "dcl": 8320.19999999972,
+  "load": 0,
+  "lcp": 33556,
+  "lcp_el": "IMG https://cbenergy.vn/thumbs/768x320x1/upload/photo/slider-1770108413.webp.webp",
+  "cls": 0.08391361849146604,
+  "requests": 94,
+  "transfer_kb": 5556,
+  "by_type": {
+   "script": {
+    "n": 20,
+    "kb": 237.806640625
+   },
+   "link": {
+    "n": 21,
+    "kb": 186.8759765625
+   },
+   "img": {
+    "n": 36,
+    "kb": 3916.205078125
+   },
+   "css": {
+    "n": 14,
+    "kb": 1187.2890625
+   },
+   "fetch": {
+    "n": 2,
+    "kb": 0
+   }
+  },
+  "big_resources": [
+   [
+    "https://cbenergy.vn/assets/images/br_giaiphap.webp",
+    196
+   ],
+   [
+    "https://cbenergy.vn/assets/images/br_nhantin.webp",
+    187
+   ],
+   [
+    "https://cbenergy.vn/assets/images/br_social.webp",
+    219
+   ],
+   [
+    "https://cbenergy.vn/assets/fonts/awesome/fa-solid-900.woff2",
+    320
+   ],
+   [
+    "https://cbenergy.vn/thumbs/768x320x1/upload/photo/slider-1770108413.webp.webp",
+    341
+   ],
+   [
+    "oad/product/tam-pin-nang-luong-mat-troi-longi-650w-hi-mo-x10-1789100027.png.webp",
+    495
+   ],
+   [
+    "tam-pin-nang-luong-mat-troi-canadian-solar-715w-2-mat-kinh-2-1789098600.png.webp",
+    587
+   ],
+   [
+    "tan-inverter-deye-12kw-3-phase-hybrid-sun-12k-sg05lp3-eu-sm2-1789558547.png.webp",
+    487
+   ],
+   [
+    "tan-inverter-hybrid-sigenergy-12kw-1-pha-sigenstor-ec-120-sp-1789442783.png.webp",
+    476
+   ],
+   [
+    "upload/product/bien-tan-inverter-hybrid-senergy-6k-eco-6kw-1-1789443418.png.webp",
+    481
+   ],
+   [
+    "tan-inverter-hybrid-sigenergy-12kw-3-pha-sigentor-ec-12-tp-1-1789442905.png.webp",
+    476
+   ],
+   [
+    "tan-inverter-hybrid-sigenergy-15kw-3-pha-sigentor-ec-15-tp-1-1789443001.png.webp",
+    459
+   ]
+  ],
+  "dom_nodes": 3190
+ },
+ "desktop": {
+  "ttfb": 2877.100000000093,
+  "fcp": 3540,
+  "dcl": 3754,
+  "load": 6589,
+  "lcp": 5664,
+  "lcp_el": "IMG https://cbenergy.vn/thumbs/1400x583x1/upload/photo/slider-1770108413.webp.webp",
+  "cls": 0.6980639683345629,
+  "requests": 148,
+  "transfer_kb": 24826,
+  "by_type": {
+   "script": {
+    "n": 21,
+    "kb": 586
+   },
+   "link": {
+    "n": 22,
+    "kb": 187.701171875
+   },
+   "img": {
+    "n": 86,
+    "kb": 22770.5634765625
+   },
+   "css": {
+    "n": 16,
+    "kb": 1253.4130859375
+   },
+   "fetch": {
+    "n": 1,
+    "kb": 0
+   },
+   "iframe": {
+    "n": 1,
+    "kb": 0
+   }
+  },
+  "big_resources": [
+   [
+    "https://cbenergy.vn/assets/images/br_giaiphap.webp",
+    196
+   ],
+   [
+    "https://cbenergy.vn/assets/images/br_nhantin.webp",
+    187
+   ],
+   [
+    "https://cbenergy.vn/assets/images/br_social.webp",
+    219
+   ],
+   [
+    "https://cbenergy.vn/assets/fonts/awesome/fa-solid-900.woff2",
+    320
+   ],
+   [
+    "https://cbenergy.vn/thumbs/1400x583x1/upload/photo/slider-1770108413.webp.webp",
+    985
+   ],
+   [
+    "-pin-nang-luong-mat-troi-longi-solar-615w-himo-x7-2-mat-kinh-1789100474.png.webp",
+    172
+   ],
+   [
+    "tam-pin-nang-luong-mat-troi-canadian-solar-715w-2-mat-kinh-2-1789098600.png.webp",
+    168
+   ],
+   [
+    "product/tam-pin-nang-luong-mat-troi-ae-solar-620w-2-mat-kinh-1788615825.png.webp",
+    206
+   ],
+   [
+    "rks/400x400x1/upload/product/pin-nang-luong-jinko-solar-450w-1788615565.png.webp",
+    203
+   ],
+   [
+    "product/tam-pin-nang-luong-mat-troi-ae-solar-580w-2-mat-kinh-1788615700.png.webp",
+    237
+   ],
+   [
+    "https://cbenergy.vn/thumbs/540x420x1/upload/news/cb-1787996891.png.webp",
+    448
+   ],
+   [
+    "ergy.vn/thumbs/950x570x1/upload/product/hoat-dong-tong-hop-3-1787881150.png.webp",
+    1017
+   ],
+   [
+    "energy.vn/thumbs/950x570x1/upload/product/hoat-dong-tong-hop-1787881007.png.webp",
+    980
+   ],
+   [
+    "ps://cbenergy.vn/thumbs/950x570x1/upload/product/hoat-dong-2-1787880451.jpg.webp",
+    408
+   ],
+   [
+    "ttps://cbenergy.vn/thumbs/950x570x1/upload/product/hoat-dong-1787880391.jpg.webp",
+    421
+   ],
+   [
+    "-pin-nang-luong-mat-troi-longi-solar-615w-himo-x7-2-mat-kinh-1789100474.png.webp",
+    645
+   ],
+   [
+    "oad/product/tam-pin-nang-luong-mat-troi-longi-650w-hi-mo-x10-1789100027.png.webp",
+    495
+   ],
+   [
+    "tam-pin-nang-luong-mat-troi-canadian-solar-715w-2-mat-kinh-2-1789098600.png.webp",
+    587
+   ],
+   [
+    "tam-pin-nang-luong-mat-troi-canadian-solar-715w-2-mat-kinh-1-1789097898.png.webp",
+    631
+   ],
+   [
+    "t/tam-pin-nang-luong-mat-troi-canadian-solar-715w-2-mat-kinh-1789097261.png.webp",
+    595
+   ],
+   [
+    "product/tam-pin-nang-luong-mat-troi-ae-solar-620w-2-mat-kinh-1788616081.png.webp",
+    755
+   ],
+   [
+    "product/tam-pin-nang-luong-mat-troi-ae-solar-620w-2-mat-kinh-1788615825.png.webp",
+    755
+   ],
+   [
+    "product/tam-pin-nang-luong-mat-troi-ae-solar-580w-2-mat-kinh-1788615700.png.webp",
+    834
+   ],
+   [
+    "rks/800x800x1/upload/product/pin-nang-luong-jinko-solar-450w-1788615565.png.webp",
+    720
+   ],
+   [
+    "tan-inverter-deye-12kw-3-phase-hybrid-sun-12k-sg05lp3-eu-sm2-1789558547.png.webp",
+    487
+   ],
+   [
+    "upload/product/bien-tan-inverter-hybrid-senergy-6k-eco-6kw-1-1789443418.png.webp",
+    481
+   ],
+   [
+    "tan-inverter-hybrid-sigenergy-12kw-1-pha-sigenstor-ec-120-sp-1789442783.png.webp",
+    476
+   ],
+   [
+    "tan-inverter-hybrid-sigenergy-12kw-3-pha-sigentor-ec-12-tp-1-1789442905.png.webp",
+    476
+   ],
+   [
+    "tan-inverter-hybrid-sigenergy-15kw-3-pha-sigentor-ec-15-tp-1-1789443001.png.webp",
+    459
+   ],
+   [
+    "tan-inverter-hybrid-sigenergy-20kw-3-pha-sigentor-ec-20-tp-1-1789443081.png.webp",
+    474
+   ],
+   [
+    "n-tan-inverter-hybrid-sigenergy-25kw-3-pha-sigentor-ec-25-tp-1789443304.png.webp",
+    495
+   ],
+   [
+    "oad/product/bien-tan-inverter-hybrid-sungrow-5kw-1-pha-mg5rl-1789439353.png.webp",
+    486
+   ],
+   [
+    "oad/product/bien-tan-inverter-hybrid-sungrow-6kw-1-pha-mg6rl-1789439139.png.webp",
+    446
+   ],
+   [
+    "800x800x1/upload/product/pin-luu-tru-huawei-luna2000-10kw-c1-1789717979.png.webp",
+    501
+   ],
+   [
+    "ad/product/cap-luu-tru-nang-luong-solar-dc-leader-16mm2-awg5-1789717679.png.webp",
+    529
+   ],
+   [
+    "ad/product/cap-luu-tru-nang-luong-solar-dc-leader-25mm2-awg3-1789717345.png.webp",
+    534
+   ],
+   [
+    "ad/product/cap-luu-tru-nang-luong-solar-dc-leader-35mm2-awg2-1789707395.png.webp",
+    471
+   ],
+   [
+    "pload/product/rack-pin-luu-tru-ap-cao-solax-power-tsys-hr140-1789706150.png.webp",
+    524
+   ],
+   [
+    "roduct/solax-power-bms-tbms-r15-bms-cho-he-pin-tb-hr140-ip20-1789705933.png.webp",
+    506
+   ],
+   [
+    "duct/pin-luu-tru-battery-gigabox-156kwh-305ah-512v-model-16s-1789705671.png.webp",
+    263
+   ],
+   [
+    "product/pin-luu-tru-gigabox-battery-5kwh-100ah-512v-model-5e-1789705496.png.webp",
+    498
+   ],
+   [
+    "ct/pin-luu-tru-battery-gigabox-1434-kwh-280ah-512v-model-15e-1789705329.png.webp",
+    262
+   ],
+   [
+    "s://www.gstatic.com/recaptcha/releases/bSuJ2xBC8cFy7pM4Z3Hu9boH/recaptcha__en.js",
+    348
+   ],
+   [
+    "800x1/upload/product/pin-nang-luong-ae-solar-720w-2-mat-kinh-1788615387.png.webp",
+    718
+   ],
+   [
+    "oad/product/bien-tan-inverter-hybrid-sungrow-8kw-1-pha-mg8rl-1789438961.png.webp",
+    495
+   ],
+   [
+    "product/pin-luu-tru-gigabox-battery-5kwh-110ah-512v-model-5s-1789705130.png.webp",
+    534
+   ]
+  ],
+  "dom_nodes": 3219
+ }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>2 hướng hợp tác</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--red:#BC0202;--red-soft:#FBEAEA;--ink:#1a1d21;--muted:#5d646d;--line:#e4e6ea;--bg:#ffffff;--paper:#f6f6f4;--teal:#0d6e64;--teal-soft:#e4f2f0}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1350px}
+body>*{flex-shrink:0}
+body{background:var(--paper);font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);padding:56px 56px 48px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.head img{height:40px}
+.eyebrow{font-size:20px;font-weight:600;color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:58px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.sub{font-size:24px;color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:210px 1fr 1fr;background:var(--bg);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.grid>div{padding:14px 20px;border-bottom:1px solid var(--line);font-size:21px;line-height:1.35;display:flex;align-items:center}
+.grid .lab{font-size:18px;font-weight:600;color:var(--muted);background:#fafafa}
+.grid .h{flex-direction:column;align-items:flex-start;gap:4px;padding:22px 20px;border-bottom:0}
+.h .num{font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.h b{font-size:29px;line-height:1.15;font-weight:800}
+.h span{font-size:18px;opacity:.85}
+.h1c{background:var(--red);color:#fff}
+.h1c .num{background:rgba(255,255,255,.18)}
+.h2c{background:var(--teal);color:#fff}
+.h2c .num{background:rgba(255,255,255,.18)}
+.corner{background:#fafafa}
+.c1{border-left:1px solid var(--line)}
+.c2{border-left:1px solid var(--line)}
+.key{font-weight:700}
+.hl1{background:var(--red-soft)}
+.hl2{background:var(--teal-soft)}
+.grid>div:nth-last-child(-n+3){border-bottom:0}
+.flow{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:grid;gap:14px}
+.flow .t{font-size:19px;font-weight:700;color:var(--teal)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{background:var(--teal-soft);border-radius:14px;padding:12px 14px;font-size:18px;line-height:1.3;position:relative}
+.st i{font-style:normal;display:block;font-size:15px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:auto}
+.ask{font-size:21px;line-height:1.45}
+.ask b{color:var(--red)}
+.ask ol{padding-left:26px;margin-top:4px}
+.contact{font-size:18px;color:var(--muted);text-align:right;white-space:nowrap}
+.contact b{display:block;color:var(--ink);font-size:21px}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div>
+      <div class="eyebrow">Đề xuất hợp tác</div>
+      <h1>2 hướng hợp tác</h1>
+      <div class="sub">Anh chọn một hướng, hoặc kết hợp cả hai.</div>
+    </div>
+    <img src="../../public/brand/duyweb-lockup-horizontal-light.svg" alt="Duy Web">
+  </div>
+
+  <div class="grid">
+    <div class="corner"></div>
+    <div class="h h1c"><span class="num">Hướng 1</span><b>Anh bán hàng,<br>em dựng kênh</b><span>Em khởi tạo và kèm 3 tháng</span></div>
+    <div class="h h2c"><span class="num">Hướng 2</span><b>Em làm đại lý,<br>tự bán hàng</b><span>Lấy hàng theo giá đại lý của anh</span></div>
+
+    <div class="lab">Em làm gì</div>
+    <div class="c1">Mở TikTok Shop, Shopee, chăm thêm website anh đang có</div>
+    <div class="c2">Tự bỏ chi phí, tự chạy marketing và bán hàng</div>
+
+    <div class="lab">Anh làm gì</div>
+    <div class="c1">Vận hành toàn bộ: lên đơn, chăm khách, đóng gói</div>
+    <div class="c2">Đóng gói và giao các đơn em đưa về</div>
+
+    <div class="lab">Chi phí marketing</div>
+    <div class="c1">Bên anh</div>
+    <div class="c2 hl2 key">Em chịu, anh 0đ</div>
+
+    <div class="lab">Anh trả em</div>
+    <div class="c1 hl1 key">Phí khởi tạo + 3 tháng hướng dẫn</div>
+    <div class="c2">Không có</div>
+
+    <div class="lab">Anh nhận về</div>
+    <div class="c1 key">Toàn bộ doanh thu</div>
+    <div class="c2 key">Tiền hàng theo giá đại lý + phí kho …% mỗi đơn</div>
+
+    <div class="lab">Tài khoản, khách</div>
+    <div class="c1">Đứng tên anh, anh giữ</div>
+    <div class="c2">Kênh của em, hàng của anh</div>
+
+    <div class="lab">Hợp với anh khi</div>
+    <div class="c1">Anh có người làm và muốn tự chủ kênh bán lâu dài</div>
+    <div class="c2">Anh muốn thêm đơn mà chưa muốn bỏ tiền quảng cáo</div>
+  </div>
+
+  <div class="flow">
+    <div class="t">Một đơn ở Hướng 2 chạy thế nào</div>
+    <div class="steps">
+      <div class="st"><i>1 · Khách</i>Đặt hàng trên kênh em chạy</div>
+      <div class="st"><i>2 · Em</i>Nhận đơn, chuyển sang kho anh</div>
+      <div class="st"><i>3 · Kho anh</i>Đóng gói, giao cho vận chuyển</div>
+      <div class="st"><i>4 · Đối soát</i>Em trả anh giá đại lý + …% phí kho</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="ask"><b>Để em tính chi phí chính xác, anh gửi em:</b>
+      <ol><li>Hướng anh chọn (1, 2 hoặc cả hai)</li><li>Bảng giá đại lý và mức % phí kho đóng gói</li></ol>
+    </div>
+    <div class="contact">Duy Web<b>Zalo 0938 415 218</b>duyweb.info.vn</div>
+  </div>
+</body>
+</html>

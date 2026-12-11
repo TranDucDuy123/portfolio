@@ -1,0 +1,39 @@
+{
+ "ten": "polo-sau",
+ "kich_thuoc": 1600,
+ "vung": [
+  "than",
+  "co",
+  "nep",
+  "trong",
+  "tay",
+  "bo_tay"
+ ],
+ "vi_tri_logo": {
+  "gay": [
+   800,
+   400,
+   220
+  ],
+  "lung_tren": [
+   800,
+   520,
+   520
+  ],
+  "lung_giua": [
+   800,
+   820,
+   560
+  ],
+  "tay_trai": [
+   310,
+   590,
+   110
+  ],
+  "tay_phai": [
+   1290,
+   590,
+   110
+  ]
+ }
+}

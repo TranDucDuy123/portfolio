@@ -1,0 +1,39 @@
+{
+ "ten": "thun-truoc",
+ "kich_thuoc": 1600,
+ "vung": [
+  "than",
+  "co",
+  "trong",
+  "nep",
+  "tay",
+  "bo_tay"
+ ],
+ "vi_tri_logo": {
+  "nguc_trai": [
+   965,
+   560,
+   170
+  ],
+  "nguc_phai": [
+   635,
+   560,
+   170
+  ],
+  "giua_nguc": [
+   800,
+   700,
+   420
+  ],
+  "tay_trai": [
+   1290,
+   590,
+   110
+  ],
+  "tay_phai": [
+   310,
+   590,
+   110
+  ]
+ }
+}

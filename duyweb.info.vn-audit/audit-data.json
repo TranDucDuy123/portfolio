@@ -1,0 +1,225 @@
+{
+  "summary": {
+    "health_score": 55,
+    "business_type": "Dịch vụ chuyên môn cá nhân (web, SEO, marketing cho chủ doanh nghiệp nhỏ), React SPA trên Vercel",
+    "top_findings": [
+      "21 trang trả HTML trang chủ, canonical về trang chủ",
+      "Soft 404",
+      "Chỉ 7/42 trang được lập chỉ mục",
+      "12 tiêu đề dài 64-100 ký tự",
+      "Tên thương hiệu lệch"
+    ],
+    "quick_wins": [
+      "HTML riêng 21 trang",
+      "404 thật + 301",
+      "Rút gọn tiêu đề",
+      "Yêu cầu lập chỉ mục 10 trang/ngày",
+      "llms.txt + header bảo mật"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 45,
+      "what_works": [
+        "HTTPS+HSTS",
+        "Sitemap 42 link",
+        "23 trang có HTML sẵn"
+      ],
+      "findings": [
+        {
+          "title": "21 trang chung HTML trang chủ",
+          "severity": "Critical",
+          "description": "canonical /, h1=0",
+          "recommendation": "Mở rộng staticPages.ts"
+        },
+        {
+          "title": "Soft 404",
+          "severity": "Critical",
+          "description": "link lạ trả 200",
+          "recommendation": "404 thật"
+        },
+        {
+          "title": "Link cũ trên Google",
+          "severity": "High",
+          "description": "/chien-luoc/tu-van-hosting.html",
+          "recommendation": "301"
+        },
+        {
+          "title": "www 307",
+          "severity": "Low",
+          "description": "tạm thời",
+          "recommendation": "308"
+        },
+        {
+          "title": "Thiếu header bảo mật",
+          "severity": "Low",
+          "description": "chỉ HSTS",
+          "recommendation": "thêm header"
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 55,
+      "what_works": [
+        "Giọng dễ hiểu",
+        "Cẩm nang có FAQ"
+      ],
+      "findings": [
+        {
+          "title": "Không phủ nỗi lo chính",
+          "severity": "High",
+          "description": "thiếu bài quảng cáo, AI, chi phí",
+          "recommendation": "kế hoạch 5 cụm"
+        },
+        {
+          "title": "Bài mỏng",
+          "severity": "Medium",
+          "description": "10/12 bài <550 chữ",
+          "recommendation": "mở rộng"
+        },
+        {
+          "title": "Hứa quá đà",
+          "severity": "Medium",
+          "description": "Top Maps 30 ngày",
+          "recommendation": "viết lại"
+        },
+        {
+          "title": "E-E-A-T yếu",
+          "severity": "Medium",
+          "description": "không tác giả",
+          "recommendation": "trang tác giả"
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 50,
+      "what_works": [
+        "Bài có meta riêng"
+      ],
+      "findings": [
+        {
+          "title": "Tiêu đề trùng",
+          "severity": "High",
+          "description": "21 trang",
+          "recommendation": "như kỹ thuật"
+        },
+        {
+          "title": "Tiêu đề dài",
+          "severity": "High",
+          "description": "12 bài",
+          "recommendation": "rút gọn"
+        },
+        {
+          "title": "Mô tả lệch",
+          "severity": "Medium",
+          "description": "7 trang",
+          "recommendation": "140-160 ký tự"
+        }
+      ]
+    },
+    {
+      "name": "Schema",
+      "score": 70,
+      "what_works": [
+        "BlogPosting, Breadcrumb, FAQ"
+      ],
+      "findings": [
+        {
+          "title": "Thiếu Person, Service",
+          "severity": "Medium",
+          "description": "",
+          "recommendation": "bổ sung"
+        }
+      ]
+    },
+    {
+      "name": "Performance",
+      "score": 70,
+      "what_works": [
+        "LCP 0.83s desktop, CLS 0.001"
+      ],
+      "findings": [
+        {
+          "title": "JS 745KB, màn chào 1.6s",
+          "severity": "Medium",
+          "description": "",
+          "recommendation": "tách code"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 45,
+      "what_works": [
+        "Robots mở"
+      ],
+      "findings": [
+        {
+          "title": "Thiếu llms.txt, trang chính cần JS",
+          "severity": "Medium",
+          "description": "",
+          "recommendation": "prerender + llms.txt"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 75,
+      "what_works": [
+        "Ảnh bìa nén"
+      ],
+      "findings": [
+        {
+          "title": "1 ảnh thiếu alt",
+          "severity": "Low",
+          "description": "",
+          "recommendation": "alt rỗng"
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "HTML 21 trang",
+          "404 + 301",
+          "Tên thương hiệu"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "Tiêu đề",
+          "Mô tả",
+          "Lập chỉ mục"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Trang tác giả",
+          "16 bài theo kế hoạch"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "Search Console hằng tuần"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

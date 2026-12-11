@@ -1,0 +1,16 @@
+{
+  "form": ["polo-truoc", "polo-sau", "thun-truoc"],
+  "nen": "#ffffff",
+  "logo": [
+    {"file": "logo/logo-tam.png", "vi_tri": "nguc_trai", "rong": 150},
+    {"file": "logo/logo-tam.png", "vi_tri": "tay_phai", "rong": 95},
+    {"file": "logo/logo-tam.png", "vi_tri": "lung_tren", "rong": 360}
+  ],
+  "mau": [
+    {"ten": "trang-xanh-la", "than": "#f7f7f5", "tay": "#1f8f4e", "co": "#1f8f4e"},
+    {"ten": "xanh-navy-cam", "than": "#1d2b4f", "co": "#ff7a1a", "bo_tay": "#ff7a1a"},
+    {"ten": "chuyen-mau-xanh", "than": {"kieu": "chuyen", "mau": ["#0ea5e9", "#22c55e", "#facc15"], "goc": 60}, "co": "#0b3b5c"},
+    {"ten": "cham-bi-neon", "than": {"kieu": "cham", "mau": ["#1e40af", "#a3e635"], "co": 26, "goc": 90}, "tay": "#1e40af", "co": "#a3e635"},
+    {"ten": "soc-cheo-hong", "than": {"kieu": "soc", "mau": ["#ffffff", "#f9a8d4"], "rong": 70, "goc": 35}, "co": "#be185d"}
+  ]
+}

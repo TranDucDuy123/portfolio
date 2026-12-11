@@ -1,0 +1,69 @@
+# duyweb.info.vn trên hosting Apache/LiteSpeed (DirectAdmin) — thay cho vercel.json
+# Vite chép file này vào dist/ mỗi lần build, upload cùng các file khác vào public_html.
+
+Options -Indexes
+DirectoryIndex index.html
+# /blog vừa là thư mục vừa có blog.html: không để Apache tự thêm dấu / rồi báo lỗi
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Đã viết lại nội bộ rồi thì không xử lý lần hai
+RewriteCond %{ENV:REDIRECT_STATUS} .
+RewriteRule ^ - [L]
+
+# --- Đánh dấu trang không cho Google lập chỉ mục (header gắn ở cuối file)
+RewriteRule ^video$ - [E=NOINDEX_SOFT:1]
+RewriteRule ^(mat-kinh-long-an|gio-qua-trai-cay-350)$ - [E=NOINDEX:1]
+RewriteRule ^(ke-hoach|de-xuat|mkla|bao-gia-kh|noi-bo)/ - [E=NOINDEX:1]
+RewriteRule ^noi-bo/ - [E=NOIBO:1]
+RewriteRule ^kh-data/ - [E=NOINDEX:1,E=NOCACHE:1]
+RewriteRule ^assets/ - [E=IMMUTABLE:1]
+
+# --- Chuyển hướng 301 cũ
+RewriteRule ^pricing/?$ /bao-gia [R=301,L]
+RewriteRule ^chien-luoc/tu-van-hosting(\.html)?$ /cafe-so/hosting-la-gi [R=301,L]
+
+# --- URL sạch: bỏ .html và dấu / cuối (giống Vercel)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteRule ^ %1 [R=301,L]
+
+# --- /blog → blog.html, /cafe-so/seo-la-gi → cafe-so/seo-la-gi.html
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ /$1.html [L]
+
+# --- Trang chỉ chạy bằng React (không có file HTML riêng) → index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(projects|ke-hoach|bao-gia-kh)/[^/]+$ /index.html [L]
+RewriteRule ^(video|bao-gia/coach-tran-cong|bao-gia-tran-cong|tu-van-mks|tu-van-hosting-mks|de-xuat-mks|van-tai-mks)$ /index.html [L]
+
+# Còn lại không khớp file nào → 404.html kèm mã 404 thật
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex" env=NOINDEX_SOFT
+Header set X-Robots-Tag "noindex" env=REDIRECT_NOINDEX_SOFT
+Header set X-Robots-Tag "noindex, nofollow, noarchive" env=NOINDEX
+Header set X-Robots-Tag "noindex, nofollow, noarchive" env=REDIRECT_NOINDEX
+Header set Cache-Control "no-cache" env=NOCACHE
+# Trang nội bộ: không cache, không cho nhúng iframe
+Header set Cache-Control "no-store" env=NOIBO
+Header set Cache-Control "no-store" env=REDIRECT_NOIBO
+Header set X-Frame-Options "DENY" env=NOIBO
+Header set X-Frame-Options "DENY" env=REDIRECT_NOIBO
+Header set Referrer-Policy "no-referrer" env=NOIBO
+Header set Referrer-Policy "no-referrer" env=REDIRECT_NOIBO
+Header set Cache-Control "public, max-age=31536000, immutable" env=IMMUTABLE
+</IfModule>
+
+# Nén gzip HTML/CSS/JS/JSON/SVG
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
