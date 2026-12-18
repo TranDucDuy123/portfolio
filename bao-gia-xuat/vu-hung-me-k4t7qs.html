@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1F4FA8">
+<title>Website cho M&amp;E Vũ Hưng · Gửi anh Vũ</title>
+<meta name="description" content="Ba nhóm khách của M&amp;E Vũ Hưng, câu chuyện website nên kể và đề xuất của Duy Web.">
+<link rel="icon" href="/duyweb-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F9; --paper:#fff; --ink:#14181f; --muted:#5a6270; --line:#e1e6ee;
+  --accent:#1F4FA8; --accent-dark:#163a7c; --soft:#eaf0fb; --orange:#F08A24;
+  --ok:#15803d; --ok-soft:#ecfdf3; --mid:#b45309; --mid-soft:#fff7ed;
+  --radius:14px;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 var(--font)}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding-left:1.2em}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0 4px;font-size:13.5px;color:var(--muted)}
+.top b{color:#BC0202;font-weight:800;letter-spacing:.02em}
+
+.hero{margin-top:10px;padding:28px 22px;border-radius:20px;background:linear-gradient(135deg,#0f2a5c,#1F4FA8);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--orange);opacity:.28}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffc58a;position:relative}
+.hero h1{margin-top:8px;font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.22;font-weight:800;position:relative;max-width:24ch}
+.hero p{margin-top:12px;color:#dbe5f7;max-width:62ch;position:relative}
+
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.nav a{font-size:13px;font-weight:600;text-decoration:none;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.nav a:hover{color:var(--accent);border-color:var(--accent)}
+
+.sec{margin-top:36px;scroll-margin-top:56px}
+.sec>h2{font-size:clamp(1.2rem,3.6vw,1.5rem);line-height:1.3;font-weight:800;display:flex;gap:10px;align-items:baseline}
+.sec>h2 .n{font-size:.8em;color:var(--orange)}
+.lead{margin-top:6px;color:var(--muted);max-width:66ch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}
+
+.goods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media (max-width:640px){.goods{grid-template-columns:1fr}}
+.good{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:var(--radius);padding:14px 16px}
+.good h3{font-size:15.5px;font-weight:700}
+.good p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.good .src{display:block;margin-top:6px;font-size:12.5px;color:#8a919c}
+
+.tier{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);margin-top:14px;overflow:hidden}
+.tier-head{display:flex;gap:12px;align-items:center;padding:14px 18px;background:var(--soft)}
+.tier-no{flex:0 0 38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.tier-head h3{font-size:1.08rem;font-weight:800;line-height:1.3}
+.tier-head small{display:block;color:var(--muted);font-size:13.5px;font-weight:500}
+.tier-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px 18px}
+@media (max-width:640px){.tier-body{grid-template-columns:1fr}}
+.tier-body h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:4px}
+.tier-body ul{font-size:14.5px}
+.tier-body li{margin:3px 0}
+.tier-foot{margin:0 18px 16px;padding:10px 14px;border-radius:10px;background:#f7f8fb;font-size:14px;color:var(--muted)}
+.tier-foot b{color:var(--ink)}
+
+.story{counter-reset:s;display:grid;gap:10px;margin-top:14px}
+.chap{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 60px;position:relative}
+.chap:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.chap h3{font-size:15.5px;font-weight:700}
+.chap p{margin-top:3px;font-size:14.5px;color:var(--muted)}
+.chap .have{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:2px 10px}
+.chap .ask{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--mid);background:var(--mid-soft);border-radius:999px;padding:2px 10px}
+.quote{margin-top:14px;padding:14px 18px;border-left:4px solid var(--orange);background:var(--paper);border-radius:0 var(--radius) var(--radius) 0;font-weight:600}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:stretch}
+.step{flex:1 1 140px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.step b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--orange)}
+.step span{display:block;font-weight:700;margin-top:2px}
+.step p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.step.hl{border:2px solid var(--accent);background:var(--soft)}
+
+.q{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px}
+.q h3{font-size:15.5px;font-weight:700}
+.q .seen{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.q .ask{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--soft);font-weight:600;font-size:14.5px}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:14.2px;background:var(--paper);border-radius:var(--radius);overflow:hidden;margin-top:14px;border:1px solid var(--line)}
+.cmp th,.cmp td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{background:#0f2a5c;color:#fff;border-top:0;font-size:13.5px}
+.cmp thead th:last-child{background:var(--accent)}
+.cmp td:first-child{font-weight:700;width:24%}
+.cmp td:last-child{background:#f6f9ff}
+@media (max-width:640px){.cmp td:first-child{width:auto}.cmp th,.cmp td{padding:8px}}
+
+.offer{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:12px}
+.offer .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+.offer h3{font-size:1.05rem;font-weight:800;margin-top:2px}
+.offer .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;font-size:14.5px}
+@media (max-width:640px){.offer .cols{grid-template-columns:1fr}}
+.offer .cols h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+
+.meet{margin-top:14px;background:#0f2a5c;color:#e6edf9;border-radius:var(--radius);padding:20px}
+.meet h3{color:#fff;font-size:1.05rem;font-weight:800}
+.meet ol{margin-top:8px}
+.meet li{margin:5px 0}
+.meet .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-block;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14.5px}
+.btn.pri{background:var(--orange);color:#fff}
+.btn.sec{background:transparent;color:#fff;border:1px solid #5b77ad}
+
+.note{margin-top:30px;padding:14px 16px;border:1px dashed #c4ccd8;border-radius:var(--radius);font-size:13.5px;color:var(--muted)}
+footer{margin:26px 0 40px;font-size:13px;color:var(--muted);text-align:center}
+@media print{.nav{display:none}.hero{background:#fff;color:#000;border:1px solid #ccc}.hero p{color:#333}.meet{background:#fff;color:#000;border:1px solid #ccc}.meet h3{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>DUY WEB</b><span>Gửi anh Vũ · 18/12/2026</span></div>
+
+  <header class="hero">
+    <div class="eyebrow">Ghi chép riêng cho Công ty TNHH M&amp;E Vũ Hưng</div>
+    <h1>Công trình anh làm đã đủ lớn. Giờ cần một chỗ để khách mới kiểm tra.</h1>
+    <p>Chiller 125HP, nhà cao tầng có cẩu tháp, năm sau thi công ở TP.HCM, Đồng Nai, An Giang. Khi người được giới thiệu tới tra tên "M&amp;E Vũ Hưng", họ nên thấy đúng những thứ đó. Em gom lại vài ý để mình nói chuyện: khách của anh là ai, mỗi nhóm cần thấy gì trước khi gọi, và website kể câu chuyện gì cho công ty.</p>
+  </header>
+
+  <nav class="nav">
+    <a href="#thay">1. Em thấy gì</a>
+    <a href="#khach">2. Ba nhóm khách</a>
+    <a href="#chuyen">3. Câu chuyện</a>
+    <a href="#hoi">4. Câu muốn hỏi</a>
+    <a href="#khac">5. Khác ở đâu</a>
+    <a href="#de-xuat">6. Đề xuất</a>
+    <a href="#gap">7. Nói chuyện</a>
+  </nav>
+
+  <section class="sec" id="thay">
+    <h2><span class="n">01</span>Những gì em thấy anh đã làm tốt</h2>
+    <p class="lead">Em xem trang Facebook "Hưng Điều Hoà Havc" ngày 18/12/2026. Phần lớn thứ một website công ty cần, anh đã có sẵn, chỉ đang nằm rải rác.</p>
+    <div class="goods">
+      <div class="good">
+        <h3>Đã có nhận diện riêng</h3>
+        <p>Logo VH Company · HVAC – ME dùng thống nhất ở ảnh đại diện, ảnh bìa và danh thiếp. Công ty mới mà có logo chỉn chu từ đầu là lợi thế lớn khi làm web.</p>
+        <span class="src">Ảnh đại diện, ảnh bìa Facebook</span>
+      </div>
+      <div class="good">
+        <h3>Ảnh công trình thật, có ngày giờ</h3>
+        <p>Ảnh thi công ở tòa nhà cao tầng có cẩu tháp (15/12), đội lắp trên xe nâng ngoài mặt tòa nhà (13/12), ảnh có đóng dấu ngày và vị trí. Đây là bằng chứng mà khách lớn tin hơn mọi lời giới thiệu.</p>
+        <span class="src">Bài đăng 13/12 và 15/12/2026</span>
+      </div>
+      <div class="good">
+        <h3>Tay nghề với hệ lớn</h3>
+        <p>Video thay nhớt cho hệ chiller 125HP (03/12). Người làm nhà xưởng, tòa nhà nhìn vào là hiểu đội anh xử lý được hệ trung tâm, không chỉ máy lạnh treo tường.</p>
+        <span class="src">Bài đăng 03/12/2026</span>
+      </div>
+      <div class="good">
+        <h3>Làm theo bản vẽ, chia đợt</h3>
+        <p>Ảnh bản vẽ mặt bằng có khoanh "Khu vực thi công đợt này". Chủ đầu tư và nhà thầu chính rất cần thấy cách làm có kế hoạch như vậy.</p>
+        <span class="src">Album ảnh</span>
+      </div>
+      <div class="good">
+        <h3>Đội đang lớn</h3>
+        <p>Bài tuyển 4 bạn làm điều hòa không khí trong nhóm HVAC VIET NAM (09/11), và kế hoạch năm sau ở ba tỉnh thành. Công ty đang ở đúng lúc cần một bộ mặt chung cho cả đội.</p>
+        <span class="src">Nhóm HVAC VIET NAM, bài 15/12</span>
+      </div>
+      <div class="good">
+        <h3>Đã có người theo dõi</h3>
+        <p>Trang cá nhân 6,1 nghìn người theo dõi, bật chế độ người sáng tạo nội dung. Anh đã quen đăng việc thật, nên nội dung cho web không phải làm lại từ đầu.</p>
+        <span class="src">Trang cá nhân Facebook</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="khach">
+    <h2><span class="n">02</span>Ba nhóm khách, mỗi nhóm quan tâm một chuyện</h2>
+    <p class="lead">Danh thiếp ghi: thi công hệ thống lạnh – điện nước cho nhà phố, nhà xưởng, công trình, nhà ở. Đó là ba kiểu khách rất khác nhau. Một website tốt trả lời đúng câu hỏi của từng nhóm, thay vì nói chung cho tất cả.</p>
+
+    <div class="tier">
+      <div class="tier-head"><div class="tier-no">1</div><h3>Nhà ở, nhà phố, cửa hàng<small>Lắp máy lạnh, vệ sinh, sửa, đi điện nước</small></h3></div>
+      <div class="tier-body">
+        <div><h4>Họ lo gì</h4><ul><li>Gọi có tới nhanh không</li><li>Giá có rõ trước không</li><li>Thợ có đàng hoàng, gọn gàng không</li><li>Hư thì ai bảo hành</li></ul></div>
+        <div><h4>Website cần cho họ thấy</h4><ul><li>Nút gọi và Zalo bấm một lần</li><li>Khu vực phục vụ</li><li>Giá tham khảo các việc thường gặp</li><li>Ảnh đội thợ thật, mặc đồng phục</li></ul></div>
+      </div>
+      <div class="tier-foot"><b>Giá trị cho anh:</b> việc nhỏ nhưng đều, và đây là nhóm hay giới thiệu thêm người quen. Họ tìm bằng Google Maps và câu "sửa máy lạnh gần đây".</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head"><div class="tier-no">2</div><h3>Nhà xưởng, văn phòng, nhà hàng<small>Điều hòa trung tâm, âm trần, thông gió, điện nước cho cả công trình</small></h3></div>
+      <div class="tier-body">
+        <div><h4>Họ lo gì</h4><ul><li>Tư vấn đúng công suất, khỏi chạy tốn điện</li><li>Báo giá trọn gói, có hóa đơn VAT</li><li>Làm đúng tiến độ, không ảnh hưởng sản xuất</li><li>Bảo trì định kỳ sau này</li></ul></div>
+        <div><h4>Website cần cho họ thấy</h4><ul><li>Công trình tương tự, có ảnh trước và sau</li><li>Quy trình: khảo sát → báo giá → thi công → bảo trì</li><li>Chỗ gửi bản vẽ hoặc ảnh mặt bằng</li><li>Gói bảo trì hằng năm</li></ul></div>
+      </div>
+      <div class="tier-foot"><b>Giá trị cho anh:</b> hợp đồng vừa, và có thể thành khách bảo trì mỗi năm. Họ thường xem web trước rồi mới gọi.</div>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head"><div class="tier-no">3</div><h3>Nhà thầu chính, chủ đầu tư dự án<small>Gói M&amp;E cho tòa nhà cao tầng, dự án ở nhiều tỉnh</small></h3></div>
+      <div class="tier-body">
+        <div><h4>Họ lo gì</h4><ul><li>Công ty có pháp nhân, có thật không</li><li>Đã làm công trình cỡ nào</li><li>Đội có kỹ sư, đủ người theo tiến độ không</li><li>Hồ sơ năng lực gửi được ngay không</li></ul></div>
+        <div><h4>Website cần cho họ thấy</h4><ul><li>Hồ sơ năng lực xem trên web và tải PDF</li><li>Danh mục dự án có quy mô, hạng mục</li><li>Đội ngũ, thiết bị, chứng chỉ</li><li>Email theo tên công ty, không dùng Gmail</li></ul></div>
+      </div>
+      <div class="tier-foot"><b>Giá trị cho anh:</b> ít khách nhưng hợp đồng lớn. Web không tự kéo hợp đồng về, nhưng là nơi họ kiểm tra lại sau khi được giới thiệu. Không tìm thấy gì thì anh mất điểm trước khi được gặp.</div>
+    </div>
+  </section>
+
+  <section class="sec" id="chuyen">
+    <h2><span class="n">03</span>Website kể câu chuyện gì cho Vũ Hưng</h2>
+    <p class="lead">Công ty mới thường bị hỏi "thành lập bao lâu rồi?". Câu trả lời tốt nhất là số năm làm nghề của đội, không phải ngày ghi trên giấy phép. Câu chuyện đó anh có sẵn, chỉ cần sắp lại theo thứ tự.</p>
+    <div class="story">
+      <div class="chap"><h3>Gốc nghề</h3><p>Anh bắt đầu với điện lạnh từ đâu, đi lên từ thợ hay từ kỹ sư, đã theo bao nhiêu công trình trước khi mở công ty.</p><span class="ask">Em sẽ hỏi anh</span></div>
+      <div class="chap"><h3>Vì sao lên công ty</h3><p>Công trình lớn cần pháp nhân, hóa đơn, đội ngũ có tổ chức. Anh lên công ty để nhận được những việc đó, và chịu trách nhiệm tới cùng với chúng.</p><span class="ask">Anh kể bằng lời của anh</span></div>
+      <div class="chap"><h3>Công trình thật</h3><p>Mỗi công trình là một câu chuyện ngắn: khách gặp chuyện gì, đội làm gì, kết quả ra sao. Ảnh có ngày giờ anh đang chụp chính là chất liệu tốt nhất.</p><span class="have">Anh đã có: ảnh cao tầng, chiller 125HP, bản vẽ</span></div>
+      <div class="chap"><h3>Đội ngũ đang lớn</h3><p>Người thật, việc thật. Đội đang tuyển thêm cho thấy công ty có việc và có kế hoạch, đúng điều nhà thầu chính muốn biết.</p><span class="have">Anh đã có: bài tuyển dụng, ảnh đội thi công</span></div>
+      <div class="chap"><h3>Cam kết</h3><p>Bảo hành bao lâu, có sự cố thì bao lâu có người tới, ai là người chịu trách nhiệm. Một câu cam kết rõ ràng đáng giá hơn nhiều câu quảng cáo.</p><span class="ask">Mình chốt trong buổi nói chuyện</span></div>
+    </div>
+    <p class="quote">Facebook kể chuyện theo ngày. Website kể chuyện theo hồ sơ: ai mở ra lúc nào cũng thấy đủ, không bị trôi.</p>
+  </section>
+
+  <section class="sec" id="hoi">
+    <h2><span class="n">04</span>Ba chỗ em muốn hỏi anh</h2>
+    <p class="lead">Em chỉ nhìn được từ bên ngoài, nên có thể có lý do em chưa biết.</p>
+    <div class="q">
+      <h3>Khi người ta tra tên công ty</h3>
+      <p class="seen">Ngày 18/12/2026 em tìm "Công ty TNHH M&amp;E Vũ Hưng" trên Google, chưa thấy trang nào của công ty hiện ra.</p>
+      <p class="ask">Khi một chủ đầu tư ở Đồng Nai hay An Giang được giới thiệu tới anh, anh muốn họ tra ra cái gì đầu tiên?</p>
+    </div>
+    <div class="q">
+      <h3>Hồ sơ công trình và chuyện riêng đang ở chung</h3>
+      <p class="seen">Ảnh công trình đang đăng trên trang cá nhân, xen với chuyện gia đình và video tin tức.</p>
+      <p class="ask">Anh có muốn tách một chỗ riêng cho công ty, để gửi link cho khách lớn mà không phải lo họ lướt sang chuyện riêng không?</p>
+    </div>
+    <div class="q">
+      <h3>Quảng cáo sẽ dẫn người xem tới đâu</h3>
+      <p class="seen">Anh đang muốn làm quảng cáo cho mảng điều hòa không khí và M&amp;E.</p>
+      <p class="ask">Người bấm vào quảng cáo, anh muốn họ gọi ngay, nhắn Zalo, hay gửi bản vẽ để báo giá? Mỗi nhóm khách sẽ cần một trang đích khác nhau.</p>
+    </div>
+
+    <div class="flow">
+      <div class="step"><b>Thấy</b><span>Quảng cáo, giới thiệu</span><p>Người lạ biết tới Vũ Hưng</p></div>
+      <div class="step hl"><b>Tin</b><span>Website</span><p>Kiểm tra công trình, pháp nhân, đội ngũ</p></div>
+      <div class="step"><b>Hỏi</b><span>Gọi, Zalo, gửi bản vẽ</span><p>Một chạm từ web</p></div>
+      <div class="step"><b>Làm</b><span>Khảo sát, báo giá, thi công</span><p>Phần anh làm tốt nhất</p></div>
+      <div class="step"><b>Quay lại</b><span>Bảo trì định kỳ</span><p>Vệ sinh, thay nhớt, kiểm tra hằng năm</p></div>
+    </div>
+    <p class="lead" style="margin-top:10px">Quảng cáo trả tiền cho từng lượt người tới xem. Website quyết định người đó có gọi hay không. Chạy quảng cáo khi chưa có chỗ để khách tin là tốn tiền ở bước "Tin".</p>
+  </section>
+
+  <section class="sec" id="khac">
+    <h2><span class="n">05</span>Cùng là website, khác nhau ở đâu</h2>
+    <p class="lead">Chắc anh đã tham khảo vài nơi và có khái niệm về giá. Em không so giá, chỉ để anh thấy mình đang mua cái gì.</p>
+    <table class="cmp">
+      <thead><tr><th></th><th>Web dựng nhanh theo mẫu</th><th>Web Duy làm cho Vũ Hưng</th></tr></thead>
+      <tbody>
+        <tr><td>Nội dung</td><td>Chữ mẫu chung cho ngành điện lạnh</td><td>Viết riêng cho 3 nhóm khách và câu chuyện của anh</td></tr>
+        <tr><td>Công trình</td><td>Thường dùng ảnh minh họa</td><td>Ảnh thật của anh, mỗi công trình một trang</td></tr>
+        <tr><td>Hồ sơ năng lực</td><td>Thường chưa có</td><td>Trang hồ sơ năng lực và bản PDF để gửi nhà thầu</td></tr>
+        <tr><td>Kênh</td><td>Web đứng riêng</td><td>Nối web, Facebook, Zalo, Google Maps thành một đường cho khách</td></tr>
+        <tr><td>Quảng cáo</td><td>Chạy về trang chủ</td><td>Mỗi nhóm khách có trang đích riêng</td></tr>
+        <tr><td>Đứng tên</td><td>Có khi tên miền nằm ở bên làm web</td><td>Tên miền, hosting, fanpage đứng tên công ty anh</td></tr>
+        <tr><td>Sau khi giao</td><td>Anh tự lo</td><td>Một đầu mối. Đối tác kỹ thuật NASANI lo hosting, email, sao lưu, bảo mật</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec" id="de-xuat">
+    <h2><span class="n">06</span>Em đề xuất, đi từ việc nhỏ nhất</h2>
+    <div class="offer">
+      <div class="tag">Bước 1 · làm được ngay</div>
+      <h3>Giữ tên Vũ Hưng trên mạng</h3>
+      <div class="cols">
+        <div><h4>Em làm gì</h4>Kiểm tra và đăng ký tên miền theo tên công ty, tạo fanpage công ty và hồ sơ Google Maps, tất cả đứng tên công ty anh. Tạo email theo tên miền cho anh và đội.</div>
+        <div><h4>Anh được gì</h4>Không ai giữ mất tên. Khách tra Google thấy công ty có thật, có địa chỉ, có số gọi. Danh thiếp mới in thêm được địa chỉ web và email công ty.</div>
+      </div>
+    </div>
+    <div class="offer">
+      <div class="tag">Bước 2</div>
+      <h3>Website hồ sơ năng lực cho M&amp;E Vũ Hưng</h3>
+      <div class="cols">
+        <div><h4>Em làm gì</h4>Trang chủ kể câu chuyện công ty, ba trang dịch vụ theo ba nhóm khách, trang công trình từ ảnh anh đang có, trang hồ sơ năng lực kèm PDF, trang tuyển dụng. Gọn, nhanh, xem tốt trên điện thoại.</div>
+        <div><h4>Anh được gì</h4>Đi gặp nhà thầu, chỉ cần gửi một đường link. Khách được giới thiệu tới tự kiểm tra được trước khi gọi. Bài tuyển dụng có chỗ dẫn về, ứng viên thấy công ty làm ăn nghiêm túc.</div>
+      </div>
+    </div>
+    <div class="offer">
+      <div class="tag">Bước 3 · khi anh sẵn sàng chạy quảng cáo</div>
+      <h3>Trang đích và đường dẫn khách cho quảng cáo</h3>
+      <div class="cols">
+        <div><h4>Em làm gì</h4>Làm trang đích riêng cho từng nhóm khách, gắn nút gọi, Zalo, gửi bản vẽ, đếm được bao nhiêu người gọi từ đâu. Thiết lập và theo dõi quảng cáo cùng anh.</div>
+        <div><h4>Anh được gì</h4>Biết tiền quảng cáo đang mang về cuộc gọi nào, để tăng hay dừng có căn cứ. Ngân sách quảng cáo anh trả trực tiếp cho Google, Facebook.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gap">
+    <h2><span class="n">07</span>Mình nói chuyện tiếp</h2>
+    <div class="meet">
+      <h3>Năm câu em muốn nghe anh kể</h3>
+      <ol>
+        <li>Anh làm nghề điện lạnh bao lâu rồi, đội hiện có mấy người?</li>
+        <li>Năm tới anh muốn nhóm khách nào chiếm phần lớn: nhà ở, nhà xưởng hay nhận thầu dự án?</li>
+        <li>Công trình nào anh tự hào nhất, và đã có ảnh chưa?</li>
+        <li>Khách lớn hiện nay tới với anh bằng cách nào?</li>
+        <li>Ngoài anh, còn ai cùng quyết định chuyện làm web và quảng cáo?</li>
+      </ol>
+      <p style="margin-top:12px">Sau buổi nói chuyện, em phác trang chủ với logo và ảnh công trình của anh để anh xem trước khi quyết định.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://zalo.me/0938415218">Nhắn Zalo cho Duy</a>
+        <a class="btn sec" href="tel:0938415218">Gọi 0938 415 218</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">Trang này em soạn từ thông tin hẹn gặp và trang Facebook công khai của anh, xem ngày 18/12/2026. Em chưa xem được hồ sơ công ty, danh sách công trình hay kênh nào khác, nên có chỗ có thể chưa đúng. Anh thấy chỗ nào khác thì nói em sửa. Trang không hiện trên Google, anh muốn gỡ thì em gỡ ngay.</p>
+  <footer>Duy Web · duyweb.info.vn · Zalo 0938 415 218</footer>
+</div>
+</body>
+</html>
