@@ -6,6 +6,7 @@ import { startHereItems } from "../data/knowledge";
 import { videoFeed } from "../data/videoFeed";
 import { socialConfig } from "../config/social";
 import Meta from "../components/Meta";
+import { OrbitHero } from "../components/ui/orbit-cards-hero";
 
 export default function Home() {
   const latestPosts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
@@ -18,46 +19,7 @@ export default function Home() {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 sm:py-28 bg-white border-b border-gray-100">
-        {/* Clean grid lines pattern background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-sm text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-primary/5 border border-brand-primary/20 mb-8 font-mono">
-              👋 Mình là Đức Duy, làm website và hệ thống công nghệ cho doanh nghiệp
-            </span>
-
-            <h1 className="font-display font-black text-[28px] sm:text-5xl md:text-6xl text-brand-dark tracking-tighter uppercase leading-[1.05] mb-8">
-              Chuyện web, kể cho <span className="text-brand-primary relative inline-block border-b-4 border-brand-secondary px-1 mb-2 sm:mb-3">chủ doanh nghiệp</span> <span className="whitespace-nowrap">dễ hiểu.</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Bạn không cần biết code. Nhưng nên hiểu đủ để không bị hớ khi làm web, không phụ thuộc vào người làm web, và không mất trắng khi một tài khoản mạng xã hội bị khoá.
-            </p>
-
-            <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
-              <a
-                href="#bat-dau"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-sm text-xs font-bold uppercase tracking-widest text-white bg-brand-primary hover:bg-brand-secondary transition-colors shadow-sm"
-                style={{ minHeight: "48px" }}
-              >
-                Đọc 3 bài đầu tiên
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
-              <a
-                href={socialConfig.zalo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-sm text-xs font-bold uppercase tracking-widest text-brand-dark bg-gray-50 hover:bg-gray-100 transition-colors border border-gray-300"
-                style={{ minHeight: "48px" }}
-              >
-                Hỏi Duy qua Zalo
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <OrbitHero secondaryHref={socialConfig.zalo} />
 
       {/* Bắt đầu từ đây */}
       <section id="bat-dau" className="py-20 bg-white border-b border-gray-200 scroll-mt-24">
