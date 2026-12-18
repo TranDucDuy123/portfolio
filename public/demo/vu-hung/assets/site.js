@@ -22,8 +22,8 @@
   <footer class="ft" id="lien-he"><div class="wrap">
     <div class="ft-g">
       <div><img src="${B}assets/img/logo.png" alt="" width="56" height="56" style="border-radius:8px">
-        <p class="co">CÔNG TY TNHH VŨ HƯNG HVAC - M&amp;E</p>
-        <p>[Địa chỉ], Củ Chi, TP.HCM<br>MST: [xx]</p>
+        <p class="co">CÔNG TY TNHH M&amp;E VŨ HƯNG</p>
+        <p>299/10/1A Đường 89, Ấp Cây Da A, Xã Củ Chi, TP.HCM<br>MST: 0319675448</p>
         <p style="margin-top:14px"><a class="btn btn-ol" href="${B}gioi-thieu.html">Xem hồ sơ năng lực</a></p></div>
       <div><h4>Dịch vụ</h4><ul><li>Điều hòa VRV/VRF</li><li>Chiller, ống gió</li><li>Cơ điện M&amp;E nhà xưởng</li><li>Điện nước nhà phố</li><li>Bảo trì, sửa chữa</li></ul></div>
       <div><h4>Liên hệ</h4><ul><li>Hotline: 09xx xxx xxx</li><li>Zalo: 09xx xxx xxx</li><li>lienhe@[tenmien].vn</li><li>Hỗ trợ ngoài giờ, cuối tuần</li></ul></div>
@@ -33,10 +33,10 @@
         <select class="inp"><option>Khu vực công trình</option><option>TP.HCM</option><option>Đồng Nai</option><option>An Giang</option><option>Khác</option></select>
         <button class="btn btn-nv">Gọi lại cho tôi</button><div class="ok-msg">Bản demo: form chưa gửi đi đâu. Khi chạy thật, kỹ thuật sẽ gọi lại.</div></form></div>
     </div>
-    <div class="ft-b"><span>© 2026 Công ty TNHH Vũ Hưng HVAC - M&amp;E</span><span>Bản demo giao diện · thiết kế bởi Duy Web</span></div>
+    <div class="ft-b"><span>© 2026 Công ty TNHH M&amp;E Vũ Hưng · Vũ Hưng HVAC - M&amp;E</span><span>Bản demo giao diện · thiết kế bởi Duy Web</span></div>
   </div></footer>
   <div class="fab"><button class="up" id="up" aria-label="Lên đầu trang">↑</button><a class="zalo" href="#lien-he" aria-label="Chat Zalo">Zalo</a><a class="call" href="tel:0900000000" aria-label="Gọi điện">☎</a></div>
-  <div class="demo-tag"><b>Bản demo</b> · số liệu [xx], tên khách và ảnh là nội dung mẫu, sẽ thay bằng dữ liệu thật của Vũ Hưng. <a href="${B}thuyet-minh.html" style="color:#8EC5FF;text-decoration:underline">Xem thuyết minh thiết kế</a></div>`);
+  <div class="demo-tag"><b>Bản demo</b> · ảnh là công trình thật của Vũ Hưng; số liệu [xx] và tên khách là nội dung mẫu. <a href="${B}thuyet-minh.html" style="color:#8EC5FF;text-decoration:underline">Xem thuyết minh thiết kế</a></div>`);
 
   /* đường gió (lấy từ nét vút logo) */
   const swoosh = (dark) => {
@@ -120,4 +120,15 @@
 
   /* form demo */
   $$("form[data-demo]").forEach((f) => f.addEventListener("submit", (e) => { e.preventDefault(); f.classList.add("sent"); }));
+
+  /* ảnh công trình thật: nhãn + khung góc + lớp màu */
+  $$('img[src*="/img/real/"]').forEach(function(im){
+    var p=im.parentElement; if(!p||im.closest('.news-l')||im.closest('.pbanner'))return;
+    if(getComputedStyle(p).position==='static')p.style.position='relative';
+    if(!im.closest('.slide')&&!im.closest('.svc-pic'))p.classList.add('rimg');
+    if(im.hasAttribute('data-frame')){['a','b'].forEach(function(k){var i=document.createElement('i');i.className='cm '+k;p.appendChild(i);});}
+    if(p.querySelector(':scope>.rt'))return;
+    var t=document.createElement('span');t.className='rt';
+    t.textContent=im.closest('.slide')?'Ảnh công trình thật · Vũ Hưng':'Ảnh thật';p.appendChild(t);
+  });
 })();

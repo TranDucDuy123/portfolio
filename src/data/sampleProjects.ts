@@ -130,4 +130,91 @@ export const sampleProjects: SampleProject[] = [
     ],
     note: "Bản demo concept. Giá, bài viết và tài khoản trong demo là dữ liệu minh hoạ, không phải kết quả thật.",
   },
+  {
+    slug: "vu-hung-hvac-me",
+    client: "Vũ Hưng HVAC - M&E",
+    title: "Vũ Hưng HVAC - M&E: website hồ sơ năng lực cho nhà thầu điều hòa và cơ điện",
+    industry: "Thi công điều hòa không khí, cơ điện M&E",
+    status: "Concept đề xuất · Demo chạy thật",
+    summary:
+      "Nhà thầu điều hòa VRV/VRF, Chiller, ống gió và cơ điện ở Củ Chi: dựng website hồ sơ năng lực để chủ đầu tư và nhà thầu chính tra tên là thấy pháp nhân, công trình thật có ảnh theo từng đợt và một đường gửi bản vẽ lấy báo giá.",
+    cover: "/du-an-mau/vu-hung-hero.jpg",
+    demoUrl: "/demo/vu-hung/",
+    channels: ["Website", "Zalo", "Google Maps", "Facebook"],
+    context: [
+      "Khách phần lớn đến qua giới thiệu, mở link từ Zalo để kiểm tra trước khi giao việc, nhưng tra tên công ty chưa ra trang nào.",
+      "Có công ty, logo, danh thiếp, mã số thuế và nhiều ảnh công trình thật, nhưng ảnh nằm rải rác trên Facebook cá nhân và Zalo.",
+      "Chủ đầu tư nhà xưởng, tòa nhà cần thấy năng lực và cách làm việc, không chỉ danh sách dịch vụ.",
+    ],
+    goals: [
+      "Người được giới thiệu mở web trên điện thoại trả lời được ngay: làm gì, đã làm gì, liên hệ thế nào.",
+      "Gom ảnh công trình thật thành hồ sơ năng lực gửi được cho nhà thầu chính.",
+      "Mỗi trang đều có đường gửi bản vẽ, gọi hoặc nhắn Zalo để nhận báo giá.",
+    ],
+    phases: [
+      {
+        name: "Câu chuyện và bố cục hồ sơ năng lực",
+        time: "Tuần 1",
+        goal: "Chốt một câu chuyện khách tự kiểm chứng được thay cho các chữ “uy tín, chất lượng”.",
+        work: [
+          "Câu chuyện “Thi công đúng bản vẽ, bàn giao từng đợt”: bản vẽ chia đợt, ảnh có ngày giờ, nghiệm thu từng đợt.",
+          "Wireframe trên Figma, hai phương án để khách chọn: một bản nhiều hiệu ứng, một bản tập trung báo giá.",
+        ],
+        deliverable: "Wireframe 2 phương án và prototype bấm thử",
+      },
+      {
+        name: "Giao diện và hiệu ứng",
+        time: "Tuần 2–3",
+        goal: "Màu theo logo, nền lưới bản vẽ và đường gió tạo chiều sâu, hiệu ứng nào cũng có việc của nó.",
+        work: [
+          "Trang chủ, Giới thiệu và pháp nhân, Dự án theo từng đợt, Bài báo giá mẫu, Khách hàng.",
+          "Ảnh công trình thật chỉnh màu đồng bộ, gắn nhãn “Ảnh thật” và dấu giờ để khách phân biệt với ảnh mẫu trên mạng.",
+          "Nút gọi, Zalo và form gửi bản vẽ luôn trong tầm tay trên điện thoại.",
+        ],
+        deliverable: "Bản demo 5 trang chạy trên máy tính và điện thoại",
+      },
+      {
+        name: "Có mặt khi khách tra tên",
+        time: "Tuần 3–4",
+        goal: "Tra tên công ty hoặc “thi công điều hòa nhà xưởng Củ Chi” là ra đúng Vũ Hưng.",
+        work: [
+          "Hồ sơ Google Maps đúng địa chỉ, ảnh thật, giờ làm việc.",
+          "SEO nền tảng cho trang dịch vụ và khu vực TP.HCM, Đồng Nai, An Giang.",
+        ],
+        deliverable: "Web lên tên miền riêng và hồ sơ Google Maps",
+      },
+      {
+        name: "Bổ sung công trình hằng tháng",
+        time: "Hằng tháng",
+        goal: "Hồ sơ năng lực dày lên theo từng công trình, không phải làm lại.",
+        work: [
+          "Mỗi công trình xong: một bài dự án với ảnh theo đợt và thông số.",
+          "Bài báo giá, kinh nghiệm viết từ câu hỏi thật của chủ đầu tư.",
+        ],
+        deliverable: "Bài dự án mới và báo cáo tháng",
+      },
+    ],
+    weekly: [
+      { day: "Thứ Hai", task: "Gom ảnh công trình tuần trước từ nhóm Zalo đội thi công" },
+      { day: "Thứ Tư", task: "Đăng một bài dự án hoặc một đợt thi công lên web" },
+      { day: "Thứ Sáu", task: "Chia sẻ bài lên Facebook, cập nhật ảnh lên Google Maps" },
+      { day: "Chủ Nhật", task: "Xem lượt gọi, nhắn Zalo và bản vẽ gửi về trong tuần" },
+    ],
+    measure: [
+      { what: "Số cuộc gọi, tin nhắn Zalo, bản vẽ gửi về", why: "Biết web có mang về việc thật hay không" },
+      { what: "Trang dự án nào được xem nhiều", why: "Biết loại công trình nào khách quan tâm để làm thêm nội dung" },
+      { what: "Từ khóa khách dùng khi tìm ra web", why: "Viết trang dịch vụ và khu vực đúng cách khách tìm" },
+    ],
+    roles: [
+      { who: "Vũ Hưng cung cấp", does: ["Ảnh, thông số từng công trình", "Hồ sơ pháp lý, chứng chỉ", "Duyệt nội dung trước khi đăng"] },
+      { who: "Duy Web thực hiện", does: ["Thiết kế và dựng website", "Chỉnh ảnh, viết bài dự án", "Google Maps, SEO và báo cáo hằng tháng"] },
+    ],
+    gallery: [
+      { src: "/du-an-mau/vu-hung-hero.jpg", caption: "Trang chủ: banner ảnh công trình thật, thu nhỏ thành khung bo góc khi cuộn" },
+      { src: "/du-an-mau/vu-hung-tien-do.jpg", caption: "Dự án theo từng đợt: ảnh có ngày giờ và trạng thái nghiệm thu" },
+      { src: "/du-an-mau/vu-hung-anh-that.jpg", caption: "Ảnh công trình thật: chiller, VRV, tháp giải nhiệt, phòng sạch" },
+      { src: "/du-an-mau/vu-hung-mobile.jpg", caption: "Bản điện thoại: nút gọi và Zalo luôn trong tầm tay" },
+    ],
+    note: "Bản demo concept. Ảnh là công trình thật của Vũ Hưng; số liệu [xx], tên khách và lời nhận xét trong demo là nội dung mẫu.",
+  },
 ];
