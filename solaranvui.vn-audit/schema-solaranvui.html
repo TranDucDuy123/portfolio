@@ -1,0 +1,77 @@
+<!--
+  Schema cho solaranvui.vn: thay khối Organization hiện tại (đang sai địa chỉ, addressCountry "vi").
+  Dán vào phần <head> chung của web (Nasani: Cấu hình > mã chèn head) và XOÁ khối Organization cũ để không bị trùng.
+  Trước khi dán: thay các chỗ [CẦN XÁC NHẬN]. Nếu chưa có thông tin thì xoá cả dòng đó, không để nguyên ngoặc.
+  Kiểm tra sau khi dán: https://search.google.com/test/rich-results
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://solaranvui.vn/#org",
+      "name": "Solar An Vui",
+      "alternateName": "CB Energy Technology",
+      "legalName": "CÔNG TY TNHH CÔNG NGHỆ NĂNG LƯỢNG CB VIỆT NAM",
+      "taxID": "0318056364",
+      "url": "https://solaranvui.vn/",
+      "logo": "[CẦN XÁC NHẬN: link ảnh logo vuông, ví dụ https://solaranvui.vn/upload/photo/logo.png]",
+      "telephone": "+84787272772",
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61588001153260",
+        "[CẦN XÁC NHẬN: TikTok @vochongbanmangchua có phải kênh chính thức của Solar An Vui không? Không phải thì xoá dòng này]"
+      ]
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://solaranvui.vn/#duc-linh",
+      "name": "Solar An Vui – Đức Linh",
+      "parentOrganization": { "@id": "https://solaranvui.vn/#org" },
+      "url": "https://solaranvui.vn/solar-an-vui-duc-linh",
+      "telephone": "+84787272772",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Số 3, Đường 27, Thôn 2",
+        "addressLocality": "Xã Đức Linh",
+        "addressRegion": "Lâm Đồng",
+        "addressCountry": "VN"
+      },
+      "areaServed": ["Lâm Đồng", "Bình Thuận"],
+      "openingHours": "[CẦN XÁC NHẬN, ví dụ Mo-Sa 07:30-17:30]"
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://solaranvui.vn/#dong-thanh",
+      "name": "Solar An Vui – Đông Thạnh",
+      "parentOrganization": { "@id": "https://solaranvui.vn/#org" },
+      "url": "https://solaranvui.vn/",
+      "telephone": "+84787272772",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "97/5K, Ấp 88",
+        "addressLocality": "Xã Đông Thạnh",
+        "addressRegion": "TP. Hồ Chí Minh",
+        "addressCountry": "VN"
+      },
+      "areaServed": "TP. Hồ Chí Minh"
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://solaranvui.vn/#hoa-hoi",
+      "name": "Solar An Vui – Hòa Hội",
+      "parentOrganization": { "@id": "https://solaranvui.vn/#org" },
+      "url": "https://solaranvui.vn/",
+      "telephone": "+84787272772",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "233 Tỉnh lộ 328, Ấp 1",
+        "addressLocality": "Xã Hòa Hội",
+        "addressRegion": "TP. Hồ Chí Minh",
+        "addressCountry": "VN"
+      },
+      "areaServed": ["Bà Rịa – Vũng Tàu", "TP. Hồ Chí Minh"]
+    }
+  ]
+}
+</script>
