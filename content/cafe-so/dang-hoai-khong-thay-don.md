@@ -6,6 +6,7 @@ category: "Tiếp thị"
 tags: ["Facebook", "TikTok", "Website", "Khách hàng", "Chủ doanh nghiệp"]
 date: "2026-12-21"
 order: 15
+image: "/blog-images/dang-hoai-khong-thay-don/cover.png"
 ---
 
 Biết là giờ kinh doanh, bán hàng thì phải làm Facebook, TikTok, rồi còn phải tiếp cận AI. Nhiều anh chị chủ cũng làm thật: đăng bài đều, làm video, có lúc làm khùng làm điên cho có người xem, rồi bỏ tiền chạy quảng cáo.
