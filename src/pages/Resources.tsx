@@ -1,13 +1,12 @@
-import { useState, FormEvent } from "react";
-import { CheckSquare, Square, Download, Sparkles, Send, HelpCircle, FileText, CheckCircle } from "lucide-react";
+import { useState } from "react";
+import { CheckSquare, Square, Download, Sparkles, FileText } from "lucide-react";
 import { resourceChecklists } from "../data/resources";
 import Meta from "../components/Meta";
+import ZaloSend from "../components/ZaloSend";
 
 export default function Resources() {
   const [activeChecklist, setActiveChecklist] = useState(resourceChecklists[0]);
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [leadInfo, setLeadInfo] = useState({ name: "", phone: "", email: "", industry: "" });
 
   const toggleItem = (itemId: string) => {
     setCheckedItems((prev) => ({
@@ -22,19 +21,22 @@ export default function Resources() {
     return Math.round((completed / total) * 100);
   };
 
-  const handleDownloadSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!leadInfo.name || !leadInfo.phone || !leadInfo.email) return;
-    
-    // Simulate API registration / PDF dispatch
-    setIsSubmitted(true);
-  };
+  const missing = activeChecklist.items.filter((_, idx) => !checkedItems[`${activeChecklist.id}-${idx}`]);
+  const done = activeChecklist.items.length - missing.length;
+  const message = [
+    `Chào Duy, mình vừa chấm "${activeChecklist.title.replace("Checklist ", "")}": đạt ${done}/${activeChecklist.items.length}.`,
+    missing.length > 0 && "Chưa đạt:",
+    ...missing.map((item) => `- ${item.text}`),
+    missing.length > 0 ? "Duy xem giúp mình nên sửa chỗ nào trước nhé." : "Duy xem giúp mình còn cần làm gì thêm không nhé.",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   return (
     <div className="bg-white min-h-screen">
       <Meta
         title="Trung tâm Tài nguyên & Checklists - Đức Duy Web"
-        description="Đăng ký nhận hoặc thực hành trực tuyến bộ Checklists chuẩn hóa Website, SEO, Google Business và Tài sản số độc quyền hoàn toàn miễn phí."
+        description="Tự chấm website, SEO, Google Business và tài sản số ngay trên trang, hoặc tải miễn phí 4 checklist bản PDF để in ra."
       />
 
       {/* Header Banner */}
@@ -137,82 +139,25 @@ export default function Resources() {
               <div className="absolute top-0 right-0 w-24 h-24 bg-brand-primary/5 rounded-full blur-xl"></div>
               
               <FileText className="h-10 w-10 text-brand-primary mb-3" />
-              <h3 className="font-display font-bold text-base text-brand-dark">Tải về trọn bộ PDF Checklist Độc Quyền</h3>
-              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                Nhập thông tin bên dưới để nhận ngay liên kết tải về bộ tài liệu hướng dẫn và Checklist chi tiết cho thương hiệu của bạn.
+              <h3 className="font-display font-bold text-base text-brand-dark">Tải 4 checklist bản PDF</h3>
+              <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                4 trang A4, in ra chấm tay được. Miễn phí, không cần để lại thông tin.
               </p>
+              <a
+                href="/tai-lieu/duyweb-checklist.pdf"
+                download
+                className="relative mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-primary px-4 py-3 text-base font-bold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
+              >
+                <Download className="h-5 w-5" /> Tải file PDF
+              </a>
+            </div>
 
-              {isSubmitted ? (
-                <div className="mt-6 p-5 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-3 animate-fade-in">
-                  <CheckCircle className="h-10 w-10 text-emerald-500 mx-auto" />
-                  <h4 className="font-display font-bold text-sm text-emerald-900">Gửi thông tin thành công!</h4>
-                  <p className="text-xs text-emerald-700 leading-normal">
-                    Hệ thống đang tự động khởi tạo liên kết tải về và gửi trực tiếp tệp PDF vào email **{leadInfo.email}** của bạn trong vòng vài giây.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleDownloadSubmit} className="mt-6 space-y-3.5">
-                  <div>
-                    <label className="block text-[10px] uppercase font-mono font-bold text-gray-400 mb-1">Họ tên của bạn *</label>
-                    <input
-                      type="text"
-                      required
-                      value={leadInfo.name}
-                      onChange={(e) => setLeadInfo({ ...leadInfo, name: e.target.value })}
-                      placeholder="Nguyễn Văn A"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                      style={{ minHeight: "44px" }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase font-mono font-bold text-gray-400 mb-1">Số điện thoại *</label>
-                    <input
-                      type="tel"
-                      required
-                      value={leadInfo.phone}
-                      onChange={(e) => setLeadInfo({ ...leadInfo, phone: e.target.value })}
-                      placeholder="09xx xxx xxx"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                      style={{ minHeight: "44px" }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase font-mono font-bold text-gray-400 mb-1">Email nhận tài liệu *</label>
-                    <input
-                      type="email"
-                      required
-                      value={leadInfo.email}
-                      onChange={(e) => setLeadInfo({ ...leadInfo, email: e.target.value })}
-                      placeholder="partner@tencongty.com"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                      style={{ minHeight: "44px" }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase font-mono font-bold text-gray-400 mb-1">Ngành nghề của công ty</label>
-                    <input
-                      type="text"
-                      value={leadInfo.industry}
-                      onChange={(e) => setLeadInfo({ ...leadInfo, industry: e.target.value })}
-                      placeholder="Ví dụ: Thi công nội thất, Quảng cáo..."
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                      style={{ minHeight: "44px" }}
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center px-4 py-3.5 rounded-lg text-xs font-bold uppercase text-white bg-brand-primary hover:bg-brand-secondary transition-colors shadow-md cursor-pointer"
-                    style={{ minHeight: "44px" }}
-                  >
-                    Tải về tài nguyên PDF ngay
-                    <Download className="ml-2 h-4 w-4" />
-                  </button>
-                </form>
-              )}
+            <div className="border border-gray-200 rounded-2xl p-6 bg-white shadow-md">
+              <h3 className="font-display font-bold text-base text-brand-dark">Gửi kết quả chấm cho Duy</h3>
+              <p className="mt-1 mb-5 text-sm text-gray-600 leading-relaxed">
+                Chấm xong checklist trên trang, gửi Duy xem nên sửa chỗ nào trước.
+              </p>
+              <ZaloSend message={message} ready={done > 0} notReadyLabel="Đánh dấu ít nhất một mục đã đạt" />
             </div>
           </div>
 

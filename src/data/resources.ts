@@ -19,8 +19,8 @@ export const resourceChecklists: ResourceChecklist[] = [
   {
     id: "chk-seo",
     slug: "seo-checklist",
-    title: "Checklist Tối Ưu SEO On-Page Thống Trị Top Google",
-    description: "Bộ tiêu chí kỹ thuật chuẩn chỉ giúp các công cụ tìm kiếm của Google quét, hiểu và xếp hạng website của bạn ở vị trí đầu tiên.",
+    title: "Checklist Tối Ưu SEO On-Page Cho Website",
+    description: "Những điều căn bản để Google đọc và hiểu đúng nội dung trên website của bạn.",
     items: [
       { text: "Tất cả các trang đều có thẻ tiêu đề (Title Tag) chứa từ khóa chính, độ dài dưới 60 ký tự.", category: "Thẻ Meta" },
       { text: "Thẻ mô tả (Meta Description) hấp dẫn, kích thích lượt click, độ dài dưới 160 ký tự.", category: "Thẻ Meta" },
@@ -35,9 +35,9 @@ export const resourceChecklists: ResourceChecklist[] = [
     id: "chk-gmb",
     slug: "google-business-checklist",
     title: "Checklist Tối Ưu Google Business & Google Maps Địa Phương",
-    description: "Tăng 200% khả năng hiển thị trước mắt khách hàng lân cận đang tìm kiếm dịch vụ trực tiếp quanh khu vực bạn hoạt động.",
+    description: "Để khách ở gần dễ tìm thấy bạn khi họ cần dịch vụ quanh khu vực.",
     items: [
-      { text: "Tên doanh nghiệp chuẩn hóa, chứa lĩnh vực hoạt động (ví dụ: Xưởng Đá Hoa Cương Hoàng Gia).", category: "Hồ sơ" },
+      { text: "Tên trên Google đúng với tên trên bảng hiệu, không nhồi thêm từ khóa hay địa danh.", category: "Hồ sơ" },
       { text: "Đăng ký chính xác danh mục kinh doanh chính và các danh mục phụ liên quan.", category: "Hồ sơ" },
       { text: "Cung cấp địa chỉ thực có thể định vị chính xác trên bản đồ Google Maps để khách ghé thăm.", category: "Địa điểm" },
       { text: "Số điện thoại liên hệ và giờ mở cửa được cập nhật chính xác, trùng khớp với website.", category: "Thông tin" },
