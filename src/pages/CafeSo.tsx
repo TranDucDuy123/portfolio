@@ -10,6 +10,7 @@ import { ArticleToc, ReadingProgress } from "../components/ui/article-reading";
 import { FeaturedPosts } from "../components/ui/blog-posts";
 import Schema from "../components/Schema";
 import { RelatedVideos } from "../components/VideoBlocks";
+import NhuCauZaloForm from "../components/NhuCauZaloForm";
 
 export default function CafeSo() {
   const { slug } = useParams();
@@ -188,6 +189,8 @@ export default function CafeSo() {
               <ArticleToc headings={headings} className="lg:hidden" collapsible />
               <div ref={bodyRef} className="article-body pt-4" dangerouslySetInnerHTML={{ __html: articleHtml }} />
 
+              {activeArticle.form === "nhu-cau-ai" && <div key={activeArticle.slug}><NhuCauZaloForm articleTitle={activeArticle.title} /></div>}
+
               {/* Tags block */}
               <div className="pt-6 border-t border-gray-100 flex flex-wrap gap-2">
                 {activeArticle.tags.map((tag) => (
@@ -199,7 +202,7 @@ export default function CafeSo() {
               </div>
 
               {/* Connect Hub Callout */}
-              <div className="bg-brand-dark text-white p-6 rounded-2xl mt-10">
+              {!activeArticle.form && <div className="bg-brand-dark text-white p-6 rounded-2xl mt-10">
                 <h4 className="font-display font-bold text-base">Bạn chưa thực sự yên tâm về Website của mình?</h4>
                 <p className="text-xs text-gray-400 mt-1 leading-relaxed">
                   Đừng lo lắng. Hãy liên hệ trực tiếp với Đức Duy để nhận một buổi đàm thoại Cafe Số giải đáp trực tiếp 1-1 cho các khúc mắc kỹ thuật của bạn.
@@ -220,7 +223,7 @@ export default function CafeSo() {
                     Cổng Kết Nối
                   </Link>
                 </div>
-              </div>
+              </div>}
             </div>
 
             {/* Sidebar: mục lục dính theo khi cuộn + bài liên quan */}

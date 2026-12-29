@@ -65,6 +65,7 @@ order: 12
 | `updated: "2026-12-01"` | Sửa nội dung đáng kể, để Google biết bài mới cập nhật |
 | `image: "/blog-images/ten-anh.jpg"` | Ảnh chia sẻ riêng (1200×630), đặt file trong `public/blog-images/` |
 | `popular: true` | Đánh dấu bài nổi bật |
+| `form: "nhu-cau-ai"` | Chỉ Cafe Số: gắn form soạn tin gửi Zalo ở cuối bài |
 | `draft: true` | Viết dở, chưa đăng: không hiện trên site, không vào sitemap |
 
 Ảnh trong bài: `![Mô tả ảnh](/blog-images/ten-anh.jpg)`.

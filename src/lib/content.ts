@@ -17,7 +17,12 @@ export interface WithSeo {
 }
 
 export type BlogEntry = BlogPost & WithSeo;
-export type CafeSoEntry = CafeSoArticle & WithSeo & { order: number; date?: string };
+export type CafeSoEntry = CafeSoArticle & WithSeo & {
+  order: number;
+  date?: string;
+  /** Form cuối bài, thay khung liên hệ chung. Hiện có: "nhu-cau-ai" */
+  form?: string;
+};
 
 export function toBlogPost(file: string, raw: string): BlogEntry {
   const { data, body } = parseFrontmatter(raw);
@@ -52,6 +57,7 @@ export function toCafeSoArticle(file: string, raw: string): CafeSoEntry {
     category: str(data.category, "Cơ bản"),
     tags: list(data.tags),
     readingTime: str(data.readingTime, readingTime(body)),
+    form: data.form ? str(data.form) : undefined,
     order: typeof data.order === "number" ? data.order : 999,
     date: data.date ? str(data.date) : undefined,
     image: data.image ? str(data.image) : undefined,
