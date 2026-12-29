@@ -1,19 +1,24 @@
-import { useState, FormEvent } from "react";
-import { Mail, Phone, MessageSquare, Facebook, Youtube, Send, CheckCircle2, QrCode } from "lucide-react";
+import { useState } from "react";
+import { Mail, Phone, MessageSquare, Facebook, Youtube, QrCode } from "lucide-react";
 import { socialConfig } from "../config/social";
 import Meta from "../components/Meta";
+import ZaloSend from "../components/ZaloSend";
 
 export default function Connect() {
-  const [formData, setFormData] = useState({ name: "", phone: "", email: "", note: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [note, setNote] = useState("");
 
-  const handleFormSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone) return;
-
-    // Simulate API registration
-    setSubmitted(true);
-  };
+  const ready = note.trim() !== "";
+  const message = [
+    `Chào Duy, mình${name.trim() ? ` là ${name.trim()},` : ""} cần tư vấn.`,
+    note.trim() && `- Nhu cầu: ${note.trim()}`,
+    phone.trim() && `- Số gọi lại: ${phone.trim()}`,
+    "(Gửi từ trang Kết nối duyweb.info.vn)",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const field = "mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-base font-normal text-brand-dark focus:border-brand-primary focus:outline-hidden focus:ring-1 focus:ring-brand-primary";
 
   const socialCards = [
     {
@@ -82,7 +87,7 @@ export default function Connect() {
     <div className="bg-white min-h-screen">
       <Meta
         title="Cổng Kết Nối Trực Tiếp - Đức Duy Web"
-        description="Kết nối trực tiếp với Đức Duy qua Zalo, Điện thoại, Facebook, YouTube hoặc điền biểu mẫu nhận lịch tư vấn miễn phí."
+        description="Kết nối trực tiếp với Đức Duy qua Zalo, Điện thoại, Facebook, YouTube hoặc soạn sẵn tin nhắn nhu cầu để gửi qua Zalo."
       />
 
       {/* Header Banner */}
@@ -165,80 +170,26 @@ export default function Connect() {
             <div className="border border-gray-200 rounded-2xl p-6 bg-white shadow-md relative overflow-hidden">
               <div className="absolute top-0 right-0 w-24 h-24 bg-brand-primary/5 rounded-full blur-xl"></div>
               
-              <h3 className="font-display font-bold text-base text-brand-dark">Đăng ký nhận lịch tư vấn</h3>
-              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                Để lại yêu cầu và thông tin liên hệ của bạn, tôi sẽ trực tiếp nghiên cứu sơ bộ thương hiệu của bạn và gọi lại tư vấn trong vòng 2 giờ làm việc.
+              <h3 className="font-display font-bold text-base text-brand-dark">Nhắn nhu cầu qua Zalo</h3>
+              <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                Ghi vài dòng, trang soạn sẵn tin nhắn để anh chị gửi Duy.
               </p>
 
-              {submitted ? (
-                <div className="mt-6 p-5 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-3 animate-fade-in">
-                  <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto" />
-                  <h4 className="font-display font-bold text-sm text-emerald-900 font-bold">Gửi yêu cầu thành công!</h4>
-                  <p className="text-xs text-emerald-700 leading-normal">
-                    Chào **{formData.name}**, tôi đã ghi nhận yêu cầu của bạn. Tôi sẽ gọi điện liên hệ trực tiếp cho bạn qua số điện thoại **{formData.phone}** trong thời gian sớm nhất.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleFormSubmit} className="mt-6 space-y-3.5">
-                  <div>
-                    <label className="block text-[10px] uppercase font-mono font-bold text-gray-400 mb-1">Họ tên của bạn *</label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Nguyễn Văn A"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                      style={{ minHeight: "44px" }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase font-mono font-bold text-gray-400 mb-1">Số điện thoại *</label>
-                    <input
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="09xx xxx xxx"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                      style={{ minHeight: "44px" }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase font-mono font-bold text-gray-400 mb-1">Hộp thư điện tử (Email)</label>
-                    <input
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="partner@gmail.com"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                      style={{ minHeight: "44px" }}
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] uppercase font-mono font-bold text-gray-400 mb-1">Ghi chú về dự án của bạn</label>
-                    <textarea
-                      rows={3}
-                      value={formData.note}
-                      onChange={(e) => setFormData({ ...formData, note: e.target.value })}
-                      placeholder="Mô tả sơ qua về lĩnh vực của bạn hoặc các vấn đề website đang gặp phải..."
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                    ></textarea>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center px-4 py-3.5 rounded-lg text-xs font-bold uppercase text-white bg-brand-primary hover:bg-brand-secondary transition-colors shadow-md cursor-pointer"
-                    style={{ minHeight: "48px" }}
-                  >
-                    Gửi yêu cầu đăng ký tư vấn
-                    <Send className="ml-2 h-4 w-4" />
-                  </button>
-                </form>
-              )}
+              <div className="relative mt-5 space-y-4">
+                <label className="block text-sm font-semibold text-brand-dark">
+                  Anh chị cần gì?
+                  <textarea className={field} rows={4} maxLength={600} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ví dụ: tiệm bánh, cần website để khách xem giá và đặt bánh" />
+                </label>
+                <label className="block text-sm font-semibold text-brand-dark">
+                  Tên anh chị
+                  <input className={field} autoComplete="name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder="Không bắt buộc" />
+                </label>
+                <label className="block text-sm font-semibold text-brand-dark">
+                  Số gọi lại
+                  <input className={field} type="tel" autoComplete="tel" maxLength={20} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Nếu khác số Zalo" />
+                </label>
+                <ZaloSend message={message} ready={ready} notReadyLabel="Ghi nhu cầu ở trên trước" />
+              </div>
             </div>
           </div>
 
