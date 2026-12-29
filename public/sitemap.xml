@@ -57,6 +57,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://duyweb.info.vn/du-an-mau/dong-phuc-lam-anh</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://duyweb.info.vn/du-an-mau/solar-an-vui</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://duyweb.info.vn/du-an-mau/prohealthcare</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://duyweb.info.vn/projects</loc>
     <lastmod>2026-06-25</lastmod>
     <changefreq>weekly</changefreq>
