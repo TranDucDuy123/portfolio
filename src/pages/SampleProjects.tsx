@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, Eye, Gauge, Layers, MonitorSmartphone, Users } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, Eye, Gauge, Info, Layers, MonitorSmartphone, Users } from "lucide-react";
 import { sampleProjects, type SampleProject } from "../data/sampleProjects";
 import { socialConfig } from "../config/social";
 import Meta from "../components/Meta";
@@ -27,7 +27,7 @@ function ProjectCard({ project }: { project: SampleProject; key?: string }) {
           ))}
         </div>
         <span className="mt-5 inline-flex items-center border-t border-gray-100 pt-3 text-sm font-bold text-brand-primary">
-          Xem cách vận hành chiến dịch →
+          {project.phases ? "Xem cách vận hành chiến dịch" : "Xem thông tin dự án"} →
         </span>
       </div>
     </Link>
@@ -47,6 +47,7 @@ function SectionTitle({ icon, eyebrow, title }: { icon: ReactNode; eyebrow: stri
 }
 
 function ProjectDetail({ project }: { project: SampleProject }) {
+  const liveUrl = project.demoUrl ?? project.siteUrl;
   return (
     <div className="space-y-14">
       <Link to="/du-an-mau" className="inline-flex items-center text-sm font-semibold text-brand-primary hover:text-brand-secondary" style={{ minHeight: "44px" }}>
@@ -58,17 +59,17 @@ function ProjectDetail({ project }: { project: SampleProject }) {
       <div className="grid gap-8 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <a
-            href={project.demoUrl}
+            href={liveUrl}
             target="_blank"
             rel="noopener"
             className="group relative block overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-md"
           >
-            <img src={project.cover} alt={`Demo ${project.client}`} className="aspect-[1440/860] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
-            {project.demoUrl && (
+            <img src={project.cover} alt={`Website ${project.client}`} className="aspect-[1440/860] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            {liveUrl && (
               <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/25">
                 <span className="flex items-center rounded-lg bg-white/95 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-brand-dark opacity-0 shadow-md transition-opacity group-hover:opacity-100">
                   <Eye className="mr-1.5 h-4 w-4 text-brand-primary" />
-                  Mở demo chạy thật
+                  {project.demoUrl ? "Mở demo chạy thật" : "Mở website"}
                 </span>
               </span>
             )}
@@ -79,7 +80,7 @@ function ProjectDetail({ project }: { project: SampleProject }) {
           <p className="text-base leading-relaxed text-gray-700">{project.summary}</p>
           <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-gray-200 p-5 text-sm">
             <div>
-              <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-400">Khách hàng</dt>
+              <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-400">{project.demoUrl ? "Khách hàng" : "Thương hiệu"}</dt>
               <dd className="mt-0.5 font-semibold text-brand-dark">{project.client}</dd>
             </div>
             <div>
@@ -87,7 +88,7 @@ function ProjectDetail({ project }: { project: SampleProject }) {
               <dd className="mt-0.5 font-semibold text-brand-dark">{project.industry}</dd>
             </div>
             <div className="col-span-2">
-              <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-400">Kênh triển khai</dt>
+              <dt className="font-mono text-[10px] font-bold uppercase tracking-wider text-gray-400">{project.demoUrl ? "Kênh triển khai" : "Kênh đang dùng"}</dt>
               <dd className="mt-1.5 flex flex-wrap gap-1.5">
                 {project.channels.map((channel) => (
                   <span key={channel} className="rounded-md bg-gray-100 px-2.5 py-1 text-xs text-gray-700">{channel}</span>
@@ -95,23 +96,37 @@ function ProjectDetail({ project }: { project: SampleProject }) {
               </dd>
             </div>
           </dl>
-          {project.demoUrl && (
+          {liveUrl && (
             <a
-              href={project.demoUrl}
+              href={liveUrl}
               target="_blank"
               rel="noopener"
               className="inline-flex w-full items-center justify-center rounded-xl bg-brand-primary px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-secondary"
             >
-              Xem demo website <ArrowUpRight className="ml-1.5 h-4 w-4" />
+              {project.demoUrl ? "Xem demo website" : "Xem website đang chạy"} <ArrowUpRight className="ml-1.5 h-4 w-4" />
             </a>
           )}
         </div>
       </div>
 
+      {project.facts && (
+        <section>
+          <SectionTitle icon={<Info className="h-4 w-4" />} eyebrow="Thông tin chung" title={`${project.client} là ai`} />
+          <dl className="grid gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-3">
+            {project.facts.map((fact) => (
+              <div key={fact.label} className="bg-white p-5">
+                <dt className="text-sm text-gray-500">{fact.label}</dt>
+                <dd className="mt-1 font-display text-base font-bold text-brand-dark">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* Bối cảnh & mục tiêu */}
       <section className="grid gap-6 md:grid-cols-2">
         <div className="rounded-2xl bg-brand-light p-6">
-          <h3 className="font-display text-lg font-bold text-brand-dark">Bối cảnh</h3>
+          <h3 className="font-display text-lg font-bold text-brand-dark">{project.contextTitle ?? "Bối cảnh"}</h3>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-gray-700">
             {project.context.map((item) => (
               <li key={item} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-brand-primary" />{item}</li>
@@ -119,7 +134,7 @@ function ProjectDetail({ project }: { project: SampleProject }) {
           </ul>
         </div>
         <div className="rounded-2xl border border-gray-200 p-6">
-          <h3 className="font-display text-lg font-bold text-brand-dark">Mục tiêu</h3>
+          <h3 className="font-display text-lg font-bold text-brand-dark">{project.goalsTitle ?? "Mục tiêu"}</h3>
           <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-gray-700">
             {project.goals.map((item) => (
               <li key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-emerald-500" />{item}</li>
@@ -129,6 +144,7 @@ function ProjectDetail({ project }: { project: SampleProject }) {
       </section>
 
       {/* Lộ trình chiến dịch */}
+      {project.phases && (
       <section>
         <SectionTitle icon={<Layers className="h-4 w-4" />} eyebrow="Lộ trình" title="Chiến dịch chạy qua từng giai đoạn" />
         <ol className="relative space-y-5 border-l-2 border-brand-primary/15 pl-6 sm:pl-8">
@@ -156,8 +172,10 @@ function ProjectDetail({ project }: { project: SampleProject }) {
           ))}
         </ol>
       </section>
+      )}
 
       {/* Vận hành hằng tuần + đo lường */}
+      {project.weekly && project.measure && (
       <section className="grid gap-8 lg:grid-cols-2">
         <div>
           <SectionTitle icon={<CalendarDays className="h-4 w-4" />} eyebrow="Vận hành" title="Một tuần làm việc trông thế nào" />
@@ -182,8 +200,10 @@ function ProjectDetail({ project }: { project: SampleProject }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* Ai làm gì */}
+      {project.roles && (
       <section>
         <SectionTitle icon={<Users className="h-4 w-4" />} eyebrow="Phân vai" title="Ai làm phần nào" />
         <div className="grid gap-5 md:grid-cols-2">
@@ -199,10 +219,11 @@ function ProjectDetail({ project }: { project: SampleProject }) {
           ))}
         </div>
       </section>
+      )}
 
       {/* Ảnh màn hình */}
       <section>
-        <SectionTitle icon={<MonitorSmartphone className="h-4 w-4" />} eyebrow="Màn hình demo" title="Xem nhanh giao diện" />
+        <SectionTitle icon={<MonitorSmartphone className="h-4 w-4" />} eyebrow={project.demoUrl ? "Màn hình demo" : "Màn hình website"} title="Xem nhanh giao diện" />
         <div className="grid gap-5 sm:grid-cols-2">
           {project.gallery.map((shot) => (
             <figure key={shot.src} className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
@@ -214,7 +235,7 @@ function ProjectDetail({ project }: { project: SampleProject }) {
       </section>
 
       <section className="rounded-2xl bg-brand-primary p-8 text-center text-white">
-        <h2 className="font-display text-2xl font-extrabold">Muốn một lộ trình như thế cho thương hiệu của bạn?</h2>
+        <h2 className="font-display text-2xl font-extrabold">{project.phases ? "Muốn một lộ trình như thế cho thương hiệu của bạn?" : "Muốn một website như thế cho thương hiệu của bạn?"}</h2>
         <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">
           Gửi Duy vài dòng về sản phẩm và kênh bạn đang bán. Duy phác thảo lộ trình và một màn hình demo theo ngành của bạn.
         </p>
@@ -256,7 +277,7 @@ export default function SampleProjects() {
             </h1>
             {!project && (
               <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
-                Mỗi dự án mẫu có một bản demo chạy thật, lộ trình từng giai đoạn, lịch làm việc hằng tuần và những gì được đo. Bạn hình dung được toàn bộ cách làm trước khi quyết định.
+                Có dự án là bản demo kèm lộ trình từng giai đoạn, lịch làm việc hằng tuần và những gì được đo. Có dự án là website đang chạy để bạn tham khảo. Xem để hình dung cách làm trước khi quyết định.
               </p>
             )}
           </div>

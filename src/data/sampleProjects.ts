@@ -18,13 +18,20 @@ export interface SampleProject {
   summary: string;
   cover: string;
   demoUrl?: string;
+  /** Website thật đang chạy của doanh nghiệp (dự án tham khảo, không phải demo) */
+  siteUrl?: string;
+  /** Thông tin chung dạng nhãn + giá trị */
+  facts?: { label: string; value: string }[];
   channels: string[];
   context: string[];
   goals: string[];
-  phases: SampleProjectPhase[];
-  weekly: { day: string; task: string }[];
-  measure: { what: string; why: string }[];
-  roles: { who: string; does: string[] }[];
+  /** Đổi tên hai khung Bối cảnh / Mục tiêu khi là dự án tham khảo */
+  contextTitle?: string;
+  goalsTitle?: string;
+  phases?: SampleProjectPhase[];
+  weekly?: { day: string; task: string }[];
+  measure?: { what: string; why: string }[];
+  roles?: { who: string; does: string[] }[];
   gallery: { src: string; caption: string }[];
   note: string;
 }
@@ -216,5 +223,47 @@ export const sampleProjects: SampleProject[] = [
       { src: "/du-an-mau/vu-hung-mobile.jpg", caption: "Bản điện thoại: nút gọi và Zalo luôn trong tầm tay" },
     ],
     note: "Bản demo concept. Ảnh là công trình thật của Vũ Hưng; số liệu [xx], tên khách và lời nhận xét trong demo là nội dung mẫu.",
+  },
+  {
+    slug: "bifood",
+    client: "Ngọc Nhân Bifood",
+    title: "Ngọc Nhân Bifood: website bán hàng cho thương hiệu thức ăn chim cảnh và thú cưng",
+    industry: "Thức ăn chim cảnh, thú cưng",
+    status: "Tham khảo · Website đang chạy",
+    summary:
+      "Một thương hiệu đi lên từ cộng đồng chơi chim, giờ bán thêm thức ăn cho chó, mèo và cá cảnh. Website gom sản phẩm, bài kiến thức, đại lý và tin hội thi về một chỗ.",
+    cover: "/du-an-mau/bifood-trang-chu.jpg",
+    siteUrl: "https://bifood.com.vn/",
+    channels: ["Website", "Facebook", "YouTube", "TikTok", "Zalo"],
+    facts: [
+      { label: "Người sáng lập", value: "Nghệ nhân Ngọc Nhân" },
+      { label: "Thương hiệu", value: "Bifood (chim cảnh), Orio (chó, mèo, cá cảnh)" },
+      { label: "Kinh nghiệm", value: "Hơn 15 năm" },
+      { label: "Fanpage", value: "Hơn 23.000 người theo dõi" },
+      { label: "TikTok", value: "Hơn 13.800 người theo dõi" },
+      { label: "YouTube", value: "Hơn 8.550 người đăng ký" },
+    ],
+    contextTitle: "Trên website có gì",
+    context: [
+      "Sản phẩm chia theo loài: chim, chó mèo, cá cảnh. Riêng chim chia tiếp theo từng loại như chào mào, chòe, họa mi, cu gáy.",
+      "Trang sản phẩm có giá, khối lượng, nút mua ngay và giỏ hàng.",
+      "Blog kiến thức chăm chim, chó, mèo, viết theo câu hỏi người nuôi hay gặp.",
+      "Danh sách đại lý, chính sách cho cộng tác viên giới thiệu sản phẩm.",
+      "Tin hội thi chim và hướng dẫn thủ tục tổ chức.",
+    ],
+    goalsTitle: "Điểm đáng tham khảo",
+    goals: [
+      "Chia danh mục theo con vật khách đang nuôi, không theo tên nội bộ của sản phẩm.",
+      "Có nội dung cho cộng đồng, nên người chơi chim có lý do ghé lại cả khi chưa cần mua.",
+      "Thương hiệu mới (Orio) đứng cạnh thương hiệu đã quen (Bifood) trên cùng một website.",
+      "Số điện thoại và nút chat luôn trong tầm tay ở mọi trang.",
+    ],
+    gallery: [
+      { src: "/du-an-mau/bifood-trang-chu.jpg", caption: "Trang chủ: vào thẳng nhóm sản phẩm theo từng loài" },
+      { src: "/du-an-mau/bifood-danh-muc.jpg", caption: "Danh mục thức ăn cho chim: ảnh, tên, giá và nút thêm vào giỏ" },
+      { src: "/du-an-mau/bifood-san-pham.jpg", caption: "Trang sản phẩm: giá, khối lượng, mua ngay hoặc thêm vào giỏ" },
+      { src: "/du-an-mau/bifood-blog.jpg", caption: "Blog kiến thức cho người nuôi chó, mèo, chim" },
+    ],
+    note: "Thông tin và số liệu theo bifood.com.vn công bố, xem ngày 29/12/2026.",
   },
 ];
