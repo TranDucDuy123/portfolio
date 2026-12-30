@@ -16,7 +16,6 @@ export const chatbotAiGuide: Guide = {
   updated: "21/11/2026",
   date: "2026-11-21",
   readingTime: "8 phút",
-  topic: "Chiến lược & chốt khách",
   blocks: [
     {
       kind: "cards",

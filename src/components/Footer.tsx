@@ -40,9 +40,9 @@ export default function Footer() {
           {
             title: "Đọc & dùng thử",
             links: [
-              { label: "Thư viện kiến thức", href: "/kien-thuc" },
-              { label: "Cafe Số: hiểu web trong 5 phút", href: "/cafe-so" },
-              { label: "Blog chiến lược & SEO", href: "/blog" },
+              { label: "Kiến thức: tìm bài theo chủ đề", href: "/kien-thuc" },
+              { label: "Cafe Số: hiểu web bằng ví dụ", href: "/cafe-so" },
+              { label: "Blog: cách làm, kinh nghiệm", href: "/blog" },
               { label: "Checklist tự kiểm tra website", href: "/resources" },
             ],
           },

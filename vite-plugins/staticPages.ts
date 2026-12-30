@@ -5,6 +5,7 @@ import { buildBlog, buildCafeSo, type BlogEntry, type CafeSoEntry } from "../src
 import { inline, markdownToHtml } from "../src/lib/markdown";
 import { guides } from "../src/data/guides";
 import type { Guide } from "../src/data/guideTypes";
+import { groupByTopic, topicOf } from "../src/data/topics";
 
 /*
   Site là SPA: không có bước này, mọi link bài viết trả về cùng một HTML của trang chủ
@@ -129,11 +130,22 @@ function relatedList(title: string, items: { href: string; title: string; summar
 
 /* ---------- từng loại trang ---------- */
 
-function blogPage(post: BlogEntry, all: BlogEntry[]): PageSpec {
+const KNOWLEDGE = { name: "Kiến thức", href: "/kien-thuc" };
+
+interface ListItem { slug: string; category?: string; source: string; href: string; title: string; summary: string }
+
+/** Bài cùng chủ đề, bắt đầu từ bài nên đọc kế tiếp (giống khung SameTopic trên trang React) */
+function sameTopicList(slug: string, category: string | undefined, all: ListItem[]) {
+  const topic = topicOf(slug, category);
+  const list = groupByTopic(all).find((g) => g.topic.id === topic.id)?.items ?? [];
+  const at = list.findIndex((i) => i.slug === slug);
+  return relatedList(`Cùng chủ đề ${topic.label}`, [...list.slice(at + 1), ...list.slice(0, Math.max(at, 0))].slice(0, 5));
+}
+
+function blogPage(post: BlogEntry, all: ListItem[]): PageSpec {
   const route = `blog/${post.slug}`;
-  const meta = [post.category, viDate(post.date), `${post.readingTime} đọc`].filter(Boolean).join(" · ");
-  const related = all.filter((p) => p.slug !== post.slug).slice(0, 4).map((p) => ({ href: `/blog/${p.slug}`, title: p.title, summary: p.summary }));
-  const trail = [{ name: "Trang chủ", href: "/" }, { name: "Blog", href: "/blog" }, { name: post.title, href: `/${route}` }];
+  const meta = [topicOf(post.slug, post.category).label, viDate(post.date), `${post.readingTime} đọc`].filter(Boolean).join(" · ");
+  const trail = [{ name: "Trang chủ", href: "/" }, KNOWLEDGE, { name: "Blog", href: "/blog" }, { name: post.title, href: `/${route}` }];
   return {
     route,
     title: post.title,
@@ -145,7 +157,7 @@ function blogPage(post: BlogEntry, all: BlogEntry[]): PageSpec {
     modified: post.updated,
     jsonLd: [articleLd({ ...post, description: post.summary, route, published: post.date, modified: post.updated }), crumbLd(trail)],
     body: shell(
-      crumbs([trail[0], trail[1], { name: post.title }]) +
+      crumbs([...trail.slice(0, 3), { name: post.title }]) +
         `<article><header style="margin-top:20px"><p class="text-xs text-gray-500">${esc(meta)}</p>` +
         `<h1 class="font-display font-extrabold text-3xl" style="margin-top:8px">${esc(post.title)}</h1>` +
         `<p class="text-gray-600" style="margin-top:12px">${esc(post.summary)}</p></header>` +
@@ -153,16 +165,14 @@ function blogPage(post: BlogEntry, all: BlogEntry[]): PageSpec {
         `<div class="article-body" style="margin-top:24px">${markdownToHtml(post.content)}</div>` +
         (post.tags.length ? `<p class="text-xs text-gray-500" style="margin-top:24px">${post.tags.map((t) => `#${esc(t)}`).join(" ")}</p>` : "") +
         `</article>` +
-        relatedList("Bài viết khác", related),
+        sameTopicList(post.slug, post.category, all),
     ),
   };
 }
 
-function cafePage(a: CafeSoEntry, all: CafeSoEntry[]): PageSpec {
+function cafePage(a: CafeSoEntry, all: ListItem[]): PageSpec {
   const route = `cafe-so/${a.slug}`;
-  const idx = all.findIndex((x) => x.slug === a.slug);
-  const related = [...all.slice(idx + 1), ...all.slice(0, idx)].slice(0, 4).map((x) => ({ href: `/cafe-so/${x.slug}`, title: x.title, summary: x.summary }));
-  const trail = [{ name: "Trang chủ", href: "/" }, { name: "Cafe Số", href: "/cafe-so" }, { name: a.title, href: `/${route}` }];
+  const trail = [{ name: "Trang chủ", href: "/" }, KNOWLEDGE, { name: "Cafe Số", href: "/cafe-so" }, { name: a.title, href: `/${route}` }];
   return {
     route,
     title: a.title,
@@ -174,15 +184,15 @@ function cafePage(a: CafeSoEntry, all: CafeSoEntry[]): PageSpec {
     modified: a.updated,
     jsonLd: [articleLd({ ...a, description: a.summary, route, published: a.date, modified: a.updated }), crumbLd(trail)],
     body: shell(
-      crumbs([trail[0], trail[1], { name: a.title }]) +
-        `<article><header style="margin-top:20px"><p class="text-xs text-gray-500">${esc([a.category, `${a.readingTime} đọc`].join(" · "))}</p>` +
+      crumbs([...trail.slice(0, 3), { name: a.title }]) +
+        `<article><header style="margin-top:20px"><p class="text-xs text-gray-500">${esc([topicOf(a.slug, a.category).label, `${a.readingTime} đọc`].join(" · "))}</p>` +
         `<h1 class="font-display font-extrabold text-3xl" style="margin-top:8px">${esc(a.title)}</h1>` +
         `<p class="text-gray-600" style="margin-top:12px">${esc(a.summary)}</p></header>` +
 (a.image ? `<img src="${esc(a.image)}" alt="${esc(a.title)}" width="1200" height="630" style="width:100%;height:auto;margin-top:20px;border-radius:16px" />` : "") +
         (a.analogy ? `<div class="article-body" style="margin-top:20px"><blockquote><p><strong>Ví dụ đời thực:</strong> ${inline(a.analogy)}</p></blockquote></div>` : "") +
         `<div class="article-body" style="margin-top:24px">${markdownToHtml(a.content)}</div>` +
         `</article>` +
-        relatedList("Đọc tiếp trong Cafe Số", related),
+        sameTopicList(a.slug, a.category, all),
     ),
   };
 }
@@ -208,9 +218,9 @@ function guideBlocks(g: Guide) {
     .join("\n");
 }
 
-function guidePage(g: Guide): PageSpec {
+function guidePage(g: Guide, all: ListItem[]): PageSpec {
   const route = `kien-thuc/${g.slug}`;
-  const trail = [{ name: "Trang chủ", href: "/" }, { name: "Kiến thức", href: "/kien-thuc" }, { name: g.breadcrumb, href: `/${route}` }];
+  const trail = [{ name: "Trang chủ", href: "/" }, KNOWLEDGE, { name: g.breadcrumb, href: `/${route}` }];
   const faq = g.blocks.find((b) => b.kind === "faq");
   const ld: object[] = [articleLd({ title: g.title, description: g.description, route, published: g.date, tags: g.keywords }), crumbLd(trail)];
   if (faq && faq.kind === "faq") {
@@ -234,13 +244,15 @@ function guidePage(g: Guide): PageSpec {
         `<h1 class="font-display font-extrabold text-3xl" style="margin-top:8px">${esc(g.title)}</h1>` +
         `<p class="text-gray-600" style="margin-top:12px">${esc(g.intro)}</p></header>` +
         `<div class="article-body" style="margin-top:24px">${guideBlocks(g)}<h2>${esc(g.closing.title)}</h2><p>${esc(g.closing.text)}</p></div>` +
-        `</article>`,
+        `</article>` +
+        sameTopicList(g.slug, undefined, all),
     ),
   };
 }
 
-function listPage(route: string, title: string, description: string, heading: string, items: { href: string; title: string; summary: string; meta?: string }[]): PageSpec {
-  const trail = [{ name: "Trang chủ", href: "/" }, { name: heading, href: `/${route}` }];
+function listPage(route: string, title: string, description: string, heading: string, items: ListItem[]): PageSpec {
+  const trail = [{ name: "Trang chủ", href: "/" }, ...(route === "kien-thuc" ? [] : [KNOWLEDGE]), { name: heading, href: `/${route}` }];
+  const groups = groupByTopic(items);
   return {
     route,
     title,
@@ -254,15 +266,21 @@ function listPage(route: string, title: string, description: string, heading: st
         name: heading,
         description,
         url: `${SITE}/${route}`,
-        hasPart: items.map((i) => ({ "@type": "BlogPosting", headline: i.title, url: `${SITE}${i.href}` })),
+        hasPart: groups.flatMap((g) => g.items).map((i) => ({ "@type": "BlogPosting", headline: i.title, url: `${SITE}${i.href}` })),
       },
     ],
     body: shell(
-      crumbs([trail[0], { name: heading }]) +
+      crumbs([...trail.slice(0, -1), { name: heading }]) +
         `<h1 class="font-display font-extrabold text-3xl" style="margin-top:20px">${esc(heading)}</h1><p class="text-gray-600" style="margin-top:12px">${esc(description)}</p>` +
-        `<ul style="margin-top:24px">${items
-          .map((i) => `<li style="margin-top:18px">${i.meta ? `<span class="text-xs text-gray-500">${esc(i.meta)}</span><br />` : ""}<a href="${i.href}"><strong>${esc(i.title)}</strong></a><br /><span class="text-sm text-gray-600">${esc(i.summary)}</span></li>`)
-          .join("")}</ul>`,
+        `<ul style="margin-top:16px">${groups.map(({ topic }) => `<li><a href="#${topic.id}">${esc(topic.question)}</a></li>`).join("")}</ul>` +
+        groups
+          .map(
+            ({ topic, items: list }) =>
+              `<section id="${topic.id}" style="margin-top:40px"><h2 class="font-display font-bold text-2xl">${esc(topic.question)}</h2><p class="text-gray-600">${esc(topic.hint)}</p><ul>${list
+                .map((i) => `<li style="margin-top:18px"><span class="text-xs text-gray-500">${esc(i.source)}</span><br /><a href="${i.href}"><strong>${esc(i.title)}</strong></a><br /><span class="text-sm text-gray-600">${esc(i.summary)}</span></li>`)
+                .join("")}</ul></section>`,
+          )
+          .join(""),
     ),
   };
 }
@@ -311,20 +329,19 @@ export default function staticPages(): Plugin {
       const blog = buildBlog(readDir(path.resolve(config.root, "content/blog")));
       const cafe = buildCafeSo(readDir(path.resolve(config.root, "content/cafe-so")));
 
+      // Kiến thức gồm ba kiểu bài, cùng xếp theo chủ đề ở src/data/topics.ts
+      const blogItems: ListItem[] = blog.map((p) => ({ slug: p.slug, category: p.category, source: "Blog", href: `/blog/${p.slug}`, title: p.title, summary: p.summary }));
+      const cafeItems: ListItem[] = cafe.map((a) => ({ slug: a.slug, category: a.category, source: "Cafe Số", href: `/cafe-so/${a.slug}`, title: a.title, summary: a.summary }));
+      const guideItems: ListItem[] = guides.map((g) => ({ slug: g.slug, source: "Cẩm nang", href: `/kien-thuc/${g.slug}`, title: g.title, summary: g.summary }));
+      const all = [...guideItems, ...cafeItems, ...blogItems];
+
       const pages: PageSpec[] = [
-        listPage("blog", "Blog Chiến Lược & Tài Sản Số", "Bài chia sẻ về tối ưu SEO, xây dựng website và tư duy tích luỹ tài sản số lâu dài cho doanh nghiệp.", "Blog",
-          blog.map((p) => ({ href: `/blog/${p.slug}`, title: p.title, summary: p.summary, meta: [p.category, viDate(p.date)].filter(Boolean).join(" · ") }))),
-        ...blog.map((p) => blogPage(p, blog)),
-        listPage("cafe-so", "Cafe Số - Hiểu web bằng ví dụ đời thường", "Giải mã website, hosting, tên miền, source code và SEO bằng các ví dụ đời thực dễ hiểu. Website là nền móng tài sản số.", "Cafe Số",
-          cafe.map((a) => ({ href: `/cafe-so/${a.slug}`, title: a.title, summary: a.summary, meta: a.category }))),
-        ...cafe.map((a) => cafePage(a, cafe)),
-        listPage("kien-thuc", "Kiến thức web cho chủ doanh nghiệp", "Thư viện bài viết giải thích website, tên miền, hosting, SEO, Google Maps bằng lời dễ hiểu, giúp chủ doanh nghiệp tự quyết định đúng mà không cần biết code.", "Kiến thức",
-          [
-            ...guides.map((g) => ({ href: `/kien-thuc/${g.slug}`, title: g.title, summary: g.summary, meta: "Cẩm nang" })),
-            ...cafe.map((a) => ({ href: `/cafe-so/${a.slug}`, title: a.title, summary: a.summary, meta: "Cafe Số" })),
-            ...blog.map((p) => ({ href: `/blog/${p.slug}`, title: p.title, summary: p.summary, meta: "Blog" })),
-          ]),
-        ...guides.map(guidePage),
+        listPage("blog", "Blog Chiến Lược & Tài Sản Số", "Bài chia sẻ về tối ưu SEO, xây dựng website và tư duy tích luỹ tài sản số lâu dài cho doanh nghiệp.", "Blog", blogItems),
+        ...blog.map((p) => blogPage(p, all)),
+        listPage("cafe-so", "Cafe Số - Hiểu web bằng ví dụ đời thường", "Giải mã website, hosting, tên miền, source code và SEO bằng các ví dụ đời thực dễ hiểu. Website là nền móng tài sản số.", "Cafe Số", cafeItems),
+        ...cafe.map((a) => cafePage(a, all)),
+        listPage("kien-thuc", "Kiến thức web cho chủ doanh nghiệp", "Thư viện bài viết giải thích website, tên miền, hosting, SEO, Google Maps bằng lời dễ hiểu, giúp chủ doanh nghiệp tự quyết định đúng mà không cần biết code.", "Kiến thức", all),
+        ...guides.map((g) => guidePage(g, all)),
       ];
 
       for (const p of pages) {

@@ -1,5 +1,3 @@
-import type { KnowledgeTopic } from "./knowledge";
-
 // Khung dữ liệu chung cho các trang cẩm nang tại /kien-thuc/<slug>.
 // Mỗi cẩm nang là một danh sách khối (block); GuidePage tự dựng giao diện theo loại khối.
 
@@ -49,7 +47,6 @@ export interface Guide {
   updated: string; // Ghi dạng hiển thị, vd "27/10/2026"
   date: string; // ISO, cho schema
   readingTime: string;
-  topic?: KnowledgeTopic; // Chủ đề trong thư viện Kiến thức, mặc định "Chọn kênh"
   blocks: GuideBlock[];
   closing: { title: string; text: string; links: { label: string; href: string }[]; zaloLabel?: string };
   sources: { label: string; href: string }[];

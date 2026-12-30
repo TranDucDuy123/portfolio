@@ -4,8 +4,10 @@ Mỗi bài là **một file Markdown**. Không có database: GitHub là nơi lư
 
 | Thư mục | Hiện ở | Thứ tự |
 |---|---|---|
-| `content/blog/` | `/blog/<tên-file>` | Ngày mới nhất lên đầu |
-| `content/cafe-so/` | `/cafe-so/<tên-file>` | Theo số `order` (nhỏ lên trước) |
+| `content/blog/` | `/blog/<tên-file>` | Theo chủ đề |
+| `content/cafe-so/` | `/cafe-so/<tên-file>` | Theo chủ đề |
+
+Cả hai nằm trong mục Kiến thức (`/kien-thuc`), xếp theo 6 chủ đề ở `src/data/topics.ts`. **Có bài mới thì thêm slug vào đúng chủ đề trong file đó**, đặt ở vị trí nên đọc. Quên thì bài vẫn hiện, web tự đoán chủ đề theo `category` và xếp cuối nhóm.
 
 Tên file là đường dẫn bài: `seo-la-gi.md` → `/cafe-so/seo-la-gi`. Chỉ dùng chữ thường không dấu, số và dấu `-`. Đổi tên file là đổi link, link cũ sẽ hỏng.
 

@@ -1,24 +1,19 @@
 import { useState, useMemo, useEffect, useRef } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
-import { Search, Filter, BookOpen, Clock, Tag, X, Calendar, ArrowLeft, ArrowUpRight, Copy, Check, Share2 } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { Clock, Tag, Calendar, ArrowLeft, Copy, Check, Share2 } from "lucide-react";
 import { blogPosts } from "../data/blog";
-import type { BlogPost } from "../types";
-import type { BlogEntry } from "../lib/content";
-import { socialConfig } from "../config/social";
 import Meta from "../components/Meta";
 import { markdownToHtml, headingsOf, embeddedYouTubeIds, enableYouTubeEmbeds } from "../lib/markdown";
 import { ArticleToc, ReadingProgress } from "../components/ui/article-reading";
-import { FeaturedPosts } from "../components/ui/blog-posts";
+import KnowledgeLibrary, { SameTopic } from "../components/KnowledgeLibrary";
+import { topicOf } from "../data/topics";
 import Schema from "../components/Schema";
 import { RelatedVideos } from "../components/VideoBlocks";
 
 export default function Blog() {
   const { slug } = useParams();
-  const navigate = useNavigate();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("Tất cả");
-  const [selectedTag, setSelectedTag] = useState<string>("");
-  const [activePost, setActivePost] = useState<BlogEntry | null>(null);
+  // Bài đang đọc lấy thẳng từ đường dẫn. Không có slug (hoặc slug lạ) thì hiện danh sách
+  const activePost = blogPosts.find((a) => a.slug === slug);
   const [copied, setCopied] = useState(false);
 
   const handleCopyLink = () => {
@@ -27,89 +22,51 @@ export default function Blog() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  // Synchronize activePost with URL slug
-  useEffect(() => {
-    if (slug) {
-      const post = blogPosts.find((p) => p.slug === slug);
-      if (post) {
-        setActivePost(post);
-        window.scrollTo(0, 0);
-      } else {
-        setActivePost(null);
-      }
-    } else {
-      setActivePost(null);
-    }
-  }, [slug]);
-
   const articleHtml = useMemo(() => (activePost ? markdownToHtml(activePost.content) : ""), [activePost]);
   const headings = useMemo(() => (activePost ? headingsOf(activePost.content) : []), [activePost]);
   const bodyRef = useRef<HTMLDivElement>(null);
   const embeddedVideos = useMemo(() => (activePost ? embeddedYouTubeIds(activePost.content) : []), [activePost]);
   useEffect(() => (bodyRef.current ? enableYouTubeEmbeds(bodyRef.current) : undefined), [articleHtml]);
 
-  const categories = ["Tất cả", "Website", "SEO", "Digital Assets", "Business Strategy", "Conversion", "Content Marketing", "Lead Generation"];
+  if (!activePost) return (
+    <>
+      <Meta
+        title="Blog Chiến Lược & Tài Sản Số"
+        description="Bài chia sẻ về tối ưu SEO, xây dựng website và tư duy tích luỹ tài sản số lâu dài cho doanh nghiệp."
+        slug="blog"
+      />
+      <KnowledgeLibrary
+        source="Blog"
+        kicker="Kiến thức / Blog"
+        title="Cách làm và kinh nghiệm thực tế"
+        intro="Bài dài hơn Cafe Số một chút: từng bước làm, lỗi hay gặp và cách mình xử lý khi làm web, bán hàng, vận hành."
+      />
+    </>
+  );
 
-  const tags = useMemo(() => {
-    const list = new Set<string>();
-    blogPosts.forEach((post) => post.tags.forEach((t) => list.add(t)));
-    return Array.from(list);
-  }, []);
-
-  const filteredPosts = useMemo(() => {
-    return blogPosts.filter((post) => {
-      const matchesSearch =
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.summary.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.content.toLowerCase().includes(searchQuery.toLowerCase());
-
-      const matchesCategory =
-        selectedCategory === "Tất cả" || post.category === selectedCategory;
-
-      const matchesTag = !selectedTag || post.tags.includes(selectedTag);
-
-      return matchesSearch && matchesCategory && matchesTag;
-    });
-  }, [searchQuery, selectedCategory, selectedTag]);
-
-  const handleSelectPost = (post: BlogPost) => {
-    navigate(`/blog/${post.slug}`);
-  };
-
-  const handleBackToList = () => {
-    navigate("/blog");
-  };
+  const topic = topicOf(activePost.slug, activePost.category);
 
   return (
     <div className="bg-white min-h-screen">
       {/* Meta tags for dynamic SEO */}
-      {activePost ? (
-        <Meta
-          title={activePost.title}
-          description={activePost.summary}
-          keywords={activePost.tags}
-          slug={`blog/${activePost.slug}`}
-        />
-      ) : (
-        <Meta
-          title="Blog Chiến Lược & Tài Sản Số - Đức Duy Web"
-          description="Khám phá các bài chia sẻ chuyên sâu về tối ưu hóa SEO, xây dựng website chuẩn chỉ và tư duy tích lũy giá trị thương mại lâu dài."
-        />
-      )}
+      <Meta
+        title={activePost.title}
+        description={activePost.summary}
+        keywords={activePost.tags}
+        slug={`blog/${activePost.slug}`}
+      />
 
       {/* Article Schema */}
-      {activePost && (
-        <Schema
-          type="Article"
-          data={{
-            id: activePost.id,
-            title: activePost.title,
-            summary: activePost.summary,
-            slug: activePost.slug,
-            date: activePost.date
-          }}
-        />
-      )}
+      <Schema
+        type="Article"
+        data={{
+          id: activePost.id,
+          title: activePost.title,
+          summary: activePost.summary,
+          slug: activePost.slug,
+          date: activePost.date
+        }}
+      />
 
       {/* Header Banner */}
       <section className="bg-brand-light py-12 border-b border-gray-100">
@@ -119,45 +76,32 @@ export default function Blog() {
               📝 BLOG CHIẾN LƯỢC SỐ HÓA
             </span>
             <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark mt-1 tracking-tight">
-              {activePost ? activePost.title : "Cẩm Nang Chiến Lược Số & Bản Đồ Tài Sản Doanh Nghiệp"}
+              {activePost.title}
             </h1>
             <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-              {activePost
-                ? `Chuyên mục tư duy: ${activePost.category}`
-                : "Các bài viết đúc kết kinh nghiệm làm việc trực tiếp, sửa chữa các lỗi sai kinh điển giúp website của quý khách bứt phá doanh số tự nhiên."}
+              {activePost.summary}
             </p>
           </div>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {!activePost && (
-          <FeaturedPosts
-            title="Bài mới nhất"
-            description="Ba bài mình vừa viết. Đọc bài trên cùng trước nếu bạn chỉ có 5 phút."
-            backgroundLabel="BLOG"
-            className="mb-10"
-            posts={blogPosts.slice(0, 3).map((p) => ({ id: p.id, title: p.title, category: p.category, href: `/blog/${p.slug}`, readTime: p.readingTime, date: p.date, summary: p.summary }))}
-          />
-        )}
-        {activePost ? (
-          /* READ BLOG POST */
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Core article content */}
             <div className="lg:col-span-2 space-y-6">
-              <button
-                onClick={handleBackToList}
-                className="inline-flex items-center text-sm font-semibold text-brand-primary hover:text-brand-secondary cursor-pointer pb-2"
+              <Link
+                to={`/kien-thuc#${topic.id}`}
+                className="inline-flex items-center text-sm font-semibold text-brand-primary hover:text-brand-secondary pb-2"
                 style={{ minHeight: "44px" }}
               >
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Quay lại danh sách bài viết
-              </button>
+                Các bài về {topic.label}
+              </Link>
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-4">
                 <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
                   <span className="bg-brand-primary/10 text-brand-primary px-2.5 py-1 rounded-md font-semibold font-mono">
-                    {activePost.category}
+                    {topic.label}
                   </span>
                   <span className="flex items-center">
                     <Calendar className="h-3.5 w-3.5 mr-1 text-gray-400" />
@@ -265,138 +209,9 @@ export default function Blog() {
             {/* Sidebar info: mục lục dính theo khi cuộn */}
             <div className="space-y-6 lg:sticky lg:top-24 lg:self-start">
               <ArticleToc headings={headings} className="hidden lg:block" />
-              <div className="border border-gray-200 rounded-2xl p-5 bg-gray-50">
-                <h3 className="font-display font-bold text-sm text-brand-dark mb-4 uppercase tracking-wider">Bài viết phổ biến</h3>
-                <div className="space-y-4">
-                  {blogPosts
-                    .filter((p) => p.id !== activePost.id)
-                    .slice(0, 3)
-                    .map((item) => (
-                      <button
-                        key={item.id}
-                        onClick={() => handleSelectPost(item)}
-                        className="w-full text-left group cursor-pointer"
-                      >
-                        <span className="text-[10px] text-brand-secondary font-bold font-mono uppercase">{item.category}</span>
-                        <h4 className="font-display font-semibold text-xs text-brand-dark group-hover:text-brand-primary transition-colors leading-tight mt-0.5">
-                          {item.title}
-                        </h4>
-                        <p className="text-[11px] text-gray-400 mt-1 line-clamp-1">{item.summary}</p>
-                      </button>
-                    ))}
-                </div>
-              </div>
+              <SameTopic href={`/blog/${activePost.slug}`} />
             </div>
           </div>
-        ) : (
-          /* BLOG LISTING VIEW */
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            {/* Filters sidebar */}
-            <div className="space-y-6">
-              {/* Search */}
-              <div className="relative">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <input
-                  type="text"
-                  placeholder="Tìm kiếm bài viết..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-gray-200 focus:outline-hidden focus:ring-1 focus:ring-brand-primary"
-                  style={{ minHeight: "44px" }}
-                />
-              </div>
-
-              {/* Categories */}
-              <div className="border border-gray-200 rounded-xl p-4">
-                <h3 className="font-display font-bold text-xs uppercase tracking-wider text-brand-dark mb-3 flex items-center">
-                  <Filter className="h-4 w-4 text-brand-primary mr-1.5" />
-                  Chuyên mục
-                </h3>
-                <div className="space-y-1">
-                  {categories.map((cat) => (
-                    <button
-                      key={cat}
-                      onClick={() => setSelectedCategory(cat)}
-                      className={`w-full text-left px-3 py-2 text-xs rounded-lg transition-all ${
-                        selectedCategory === cat
-                          ? "bg-brand-primary text-white font-bold"
-                          : "text-gray-600 hover:bg-gray-50 hover:text-brand-primary"
-                      }`}
-                      style={{ minHeight: "44px" }}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Tags */}
-              <div className="border border-gray-200 rounded-xl p-4">
-                <h3 className="font-display font-display font-bold text-xs uppercase tracking-wider text-brand-dark mb-3">Tags phổ biến</h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {tags.map((tag) => (
-                    <button
-                      key={tag}
-                      onClick={() => setSelectedTag(selectedTag === tag ? "" : tag)}
-                      className={`px-2.5 py-1 text-[10px] font-mono rounded-md transition-all ${
-                        selectedTag === tag
-                          ? "bg-brand-secondary text-white font-bold"
-                          : "bg-gray-50 text-gray-500 hover:bg-gray-100"
-                      }`}
-                      style={{ minHeight: "32px" }}
-                    >
-                      #{tag}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Post cards list */}
-            <div className="lg:col-span-3 space-y-6">
-              {filteredPosts.length === 0 ? (
-                <div className="text-center py-16 border border-dashed border-gray-200 rounded-2xl">
-                  <BookOpen className="h-10 w-10 text-gray-300 mx-auto mb-3" />
-                  <p className="text-gray-500 text-sm font-medium">Không tìm thấy bài viết chiến lược nào khớp.</p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {filteredPosts.map((post) => (
-                    <div
-                      key={post.id}
-                      className="bg-white border border-gray-200 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex justify-between items-center text-[10px] uppercase font-mono font-bold text-brand-secondary">
-                          <span>{post.category}</span>
-                          <span className="text-gray-400">{post.date}</span>
-                        </div>
-                        <h3 className="font-display font-bold text-base text-brand-dark mt-2 leading-snug">
-                          {post.title}
-                        </h3>
-                        <p className="text-xs text-gray-500 mt-3 line-clamp-3 leading-relaxed">
-                          {post.summary}
-                        </p>
-                      </div>
-
-                      <div className="mt-6 pt-3.5 border-t border-gray-100 flex items-center justify-between text-xs">
-                        <span className="text-gray-400 font-mono">{post.readingTime}</span>
-                        <button
-                          onClick={() => handleSelectPost(post)}
-                          className="inline-flex items-center text-xs font-bold uppercase text-brand-primary hover:text-brand-secondary cursor-pointer"
-                          style={{ minHeight: "44px" }}
-                        >
-                          Đọc tiếp
-                          <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

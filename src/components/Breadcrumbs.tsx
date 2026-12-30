@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
 import Schema from "./Schema";
 import { guides } from "../data/guides";
+import { knowledgeItems } from "../data/knowledge";
 
 interface BreadcrumbItem {
   name: string;
@@ -18,6 +19,7 @@ export default function Breadcrumbs() {
   const routeNameMap: Record<string, string> = {
     "about": "Về Duy",
     "kien-thuc": "Kiến thức",
+    ...Object.fromEntries(knowledgeItems.map((i) => [i.slug, i.title])),
     ...Object.fromEntries(guides.map((g) => [g.slug, g.breadcrumb])),
     "videos": "Video",
     "cafe-so": "Cafe Số",
@@ -42,6 +44,9 @@ export default function Breadcrumbs() {
   const breadcrumbs: BreadcrumbItem[] = [
     { name: "Trang chủ", url: "/" }
   ];
+
+  // Cafe Số và Blog nằm trong mục Kiến thức
+  if (["cafe-so", "blog"].includes(pathnames[0])) breadcrumbs.push({ name: "Kiến thức", url: "/kien-thuc" });
 
   let currentUrl = "";
   pathnames.forEach((p) => {
@@ -71,7 +76,7 @@ export default function Breadcrumbs() {
                   className="flex items-center text-gray-600 hover:text-brand-secondary transition-colors duration-150"
                 >
                   {index === 0 && <Home className="h-4 w-4 mr-1 flex-shrink-0" />}
-                  <span>{crumb.name}</span>
+                  <span className={index === 0 && breadcrumbs.length > 3 ? "sr-only sm:not-sr-only" : ""}>{crumb.name}</span>
                 </Link>
               )}
             </div>

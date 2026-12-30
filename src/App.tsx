@@ -94,7 +94,7 @@ export function AppShell() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             
-            {/* Thư viện kiến thức gộp Cafe Số + Blog */}
+            {/* Kiến thức là mục cha; /cafe-so và /blog là hai kiểu bài bên trong, chung giao diện và chủ đề (data/topics.ts) */}
             <Route path="/kien-thuc" element={<KienThuc />} />
             <Route path="/kien-thuc/:slug" element={<GuidePage />} />
 

@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { AlertTriangle, ArrowRight, Bot, CalendarDays, CheckSquare, ExternalLink, HelpCircle, LifeBuoy, MessageCircle, ShieldCheck, Square, Users } from "lucide-react";
 import Meta from "../components/Meta";
 import Schema from "../components/Schema";
+import { SameTopic } from "../components/KnowledgeLibrary";
 import { socialConfig } from "../config/social";
 import { findGuide } from "../data/guides";
 import { ALWAYS_TAG, type GuideBlock, type GuideIcon } from "../data/guideTypes";
@@ -85,6 +86,8 @@ export default function GuidePage() {
             ))}
             .
           </p>
+
+          <SameTopic href={`/kien-thuc/${guide.slug}`} limit={4} />
         </div>
       </div>
     </div>
