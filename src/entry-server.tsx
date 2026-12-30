@@ -23,6 +23,7 @@ export const routes = [
   "/cach-lam-viec",
   "/kenh-cua-anh-chi",
   "/kenh-cua-duy",
+  "/quyen-rieng-tu-ung-dung",
   "/case-study",
   ...caseStudies.map((c) => `/case-study/${c.slug}`),
   "/solutions",

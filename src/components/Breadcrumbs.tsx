@@ -31,6 +31,7 @@ export default function Breadcrumbs() {
     "blog": "Blog",
     "resources": "Tài nguyên tải về",
     "connect": "Cổng kết nối",
+    "quyen-rieng-tu-ung-dung": "Quyền riêng tư ứng dụng",
     "services": "Làm việc cùng Duy",
     
     // Sub-routes or tags (optional, generic translation if not matched)

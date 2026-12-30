@@ -28,6 +28,7 @@ import VideoFeed from "./pages/VideoFeed";
 import Videos from "./pages/Videos";
 import GuidePage from "./pages/GuidePage";
 import NotFound from "./pages/NotFound";
+import QuyenRiengTuUngDung from "./pages/QuyenRiengTuUngDung";
 
 // Báo giá riêng từng khách: tách chunk, chỉ tải khi mở đúng link
 const BaoGiaKhachHang = lazy(() => import("./pages/BaoGiaKhachHang"));
@@ -132,6 +133,7 @@ export function AppShell() {
             <Route path="/cach-lam-viec" element={<CachLamViec />} />
             <Route path="/kenh-cua-anh-chi" element={<KenhCuaAnhChi />} />
             <Route path="/kenh-cua-duy" element={<KenhCuaDuy />} />
+            <Route path="/quyen-rieng-tu-ung-dung" element={<QuyenRiengTuUngDung />} />
             <Route path="/bao-gia" element={<Pricing />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/bao-gia/coach-tran-cong" element={<BaoGiaTranCong />} />
